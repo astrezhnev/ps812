@@ -256,6 +256,8 @@ theme_md <- theme_minimal(base_size = 18) +
 
 ## What each team did
 
+::: {.team-table}
+
 | Who | Targets | Weighting variables | Likely voters | Estimate |
 |:--|:--|:--|:--|--:|
 | Franklin | Census | age, sex, educ., race | "Almost certain" | Clinton +3 |
@@ -263,6 +265,8 @@ theme_md <- theme_minimal(base_size = 18) +
 | Omero et al. | Voter file | party reg., gender, race | All but self-reported unlikely | Clinton +4 |
 | Corbett-Davies et al. | Voter file | a model (MrP) | Vote history | Trump +1 |
 | Siena | Voter file | age, race, gender, party reg., region, turnout | Self-report + turnout score | Clinton +1 |
+
+:::
 
 ::: {.incremental}
 
@@ -554,21 +558,21 @@ poll |> summarize(passes = iter, registered_voters = margin(vote, w_rake),
 
 ```{r}
 #| label: rake-survey
-pop_margin <- function(v, tgts, n = nrow(poll)) {     # one data frame per margin: a column named for the variable + population counts in Freq
+# The format rake() wants: one data frame per margin, a column named for the variable + population counts in Freq
+pop_margin <- function(v, tgts, n = nrow(poll)) {
   tgts |> filter(variable == v) |> transmute(!!v := level, Freq = n * pct / sum(pct))
 }
 poll_des <- svydesign(ids = ~1, weights = ~1, data = poll)
 siena_rake <- rake(poll_des, sample.margins = map(siena_vars, reformulate),
                    population.margins = map(siena_vars, pop_margin, tgts = l2))
-poll <- poll |> mutate(w_rake_svy = weights(siena_rake))
-poll |> summarize(max_abs_diff = format(max(abs(w_rake_svy - w_rake)), digits = 2)) |>
-  results_table()
+poll |> mutate(w_rake_svy = weights(siena_rake)) |>
+  summarize(registered_voters = margin(vote, w_rake_svy),
+            likely_voters     = margin(vote, w_rake_svy * lv_prob)) |>
+  results_table(margins = everything())
 ```
 
 
 ## Raking doesn't match the joint distribution
-
-- Rake to the **marginal** distributions of gender and education among registered voters (CPS 2012)
 
 ```{r}
 #| label: rake-joint
@@ -774,7 +778,6 @@ srs <- poll |> summarize(clinton = weighted.mean(vote == "Clinton", siena_lv_wei
 deff <- nrow(poll) / ess(poll$siena_lv_weight)                             # Kish design effect
 ses <- bind_rows(
   "Unweighted"                           = lv_margin(poll_des),
-  "Reported: SRS, one share"             = tibble(est = srs$est, se = 100 * sqrt(0.25 / nrow(poll))),
   "SRS, for the lead"                    = srs |> select(est, se),
   "Kish design effect"                   = srs |> transmute(est, se = se * sqrt(deff)),
   "Linearization, weights fixed"         = lv_margin(fixed_des),
@@ -802,14 +805,11 @@ ses |>
   geom_vline(xintercept = truth, linewidth = 1) +
   annotate("text", x = truth, y = "Unweighted", label = "Actual result", hjust = 1.05, vjust = -1.3, size = 4.5) +
   geom_pointrange(aes(xmin = est - 1.96 * se, xmax = est + 1.96 * se), linewidth = 1, size = 0.6) +
-  geom_text(aes(x = est + 1.96 * se, label = sprintf("±%.1f", 1.96 * se)), hjust = -0.25, size = 4.5,
-            show.legend = FALSE) +
   scale_colour_manual(values = c("Unweighted" = "grey50", "Treats the weights as fixed" = "#c5050c",
-                                 "Accounts for the raking" = "#0479a8"), name = NULL) +
-  scale_x_continuous(expand = expansion(mult = c(0.05, 0.12))) +
+                                 "Accounts for the raking" = "#0479a8"), guide = "none") +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.1))) +      # room for the label above the top row
   labs(x = "Clinton - Trump margin among likely voters, with 95% interval", y = NULL) +
-  theme_md + theme(legend.position = "bottom", axis.text.y = element_text(size = 14))
+  theme_md + theme(axis.text.y = element_text(size = 14))
 ```
 
 ::: {.incremental}
@@ -1061,9 +1061,12 @@ lv_weights <- list(almost_certain = poll$likely_q %in% c("Almost certain", "Alre
                    lv_prob        = poll$lv_prob)
 grid <- expand_grid(demog = c("Voter file", "CPS registered", "CPS citizens"),
                     region = c(FALSE, TRUE), party_reg = c(FALSE, TRUE), turnout = c(FALSE, TRUE),
-                    educ = c("none", "college", "educ"), race_college = c(FALSE, TRUE))
+                    race = c(FALSE, TRUE), educ = c("none", "college", "educ"),
+                    race_x_college = c(FALSE, TRUE)) |>
+  filter(!race_x_college | (race & educ != "none"))      # interact race with college only if weighting on both
 multiverse <- grid |>
-  mutate(w = pmap(list(demog, region, party_reg, turnout, educ, race_college), \(demog, region, party_reg, turnout, educ, race_college) {
+  mutate(w = pmap(list(demog, region, party_reg, turnout, race, educ, race_x_college),
+                  \(demog, region, party_reg, turnout, race, educ, race_x_college) {
     univ <- if (demog == "CPS citizens") "Citizens 18+" else "Registered voters"
     t <- if (demog == "Voter file") L2[c("gender", "age4", "race")] else
       list(gender = cps12("gender", univ), age4 = cps12("age4", univ), race_self = cps12("race_self", univ))
@@ -1071,8 +1074,9 @@ multiverse <- grid |>
     if (party_reg) t$party_reg <- L2$party_reg
     if (turnout)   t$turnout3  <- L2$turnout3
     if (educ != "none") t[[educ]] <- cps12(educ, univ)
-    if (race_college) {            # race x college degree replaces race
-      t$race <- NULL; t$race_self <- NULL
+    if (!race | race_x_college) { t$race <- NULL; t$race_self <- NULL }
+    if (race_x_college) {          # the joint race x college margin replaces race (and college degree)
+      t$college <- NULL
       t$race_college <- cps12("race_college", univ)
     }
     rake_to(t)
@@ -1110,22 +1114,29 @@ multiverse |>
 #| label: multiverse-forks
 #| echo: false
 #| fig-width: 10
-#| fig-height: 5.2
+#| fig-height: 5.5
 #| fig-align: center
-# Average estimate across the specifications that make each choice. The grid
-# is balanced, so these are the main effects of each choice
-forks <- multiverse |>
-  mutate(across(c(region, party_reg, turnout, race_college), \(x) if_else(x, "Yes", "No")),
-         educ = recode(educ, none = "None", college = "College degree", educ = "4 categories"),
-         race_college = recode(race_college, No = "Race only", Yes = "Race x college"),
-         lv = recode(lv, almost_certain = "Almost certain", not_unlikely = "All but unlikely",
-                     likely_self = "Self-report", turnout_score = "Turnout score", lv_prob = "Average (Siena)")) |>
-  pivot_longer(c(demog, region, party_reg, turnout, educ, race_college, lv), names_to = "choice", values_to = "option") |>
+# Average estimate across the specifications that make each choice. Without
+# the race x college interaction the grid is balanced, so these are the main
+# effects of each choice; the interaction is compared only where it applies
+# (weighting on both race and education)
+label_choices <- function(m) {
+  m |> mutate(across(c(region, party_reg, turnout, race), \(x) if_else(x, "Yes", "No")),
+              race_x_college = if_else(race_x_college, "Interacted", "Separately"),
+              educ = recode(educ, none = "None", college = "College degree", educ = "4 categories"),
+              lv = recode(lv, almost_certain = "Almost certain", not_unlikely = "All but unlikely",
+                          likely_self = "Self-report", turnout_score = "Turnout score", lv_prob = "Average (Siena)"))
+}
+forks <- bind_rows(
+  multiverse |> filter(!race_x_college) |> label_choices() |>
+    pivot_longer(c(demog, region, party_reg, turnout, race, educ, lv), names_to = "choice", values_to = "option"),
+  multiverse |> filter(race, educ != "none") |> label_choices() |>
+    transmute(choice = "race_x_college", option = race_x_college, margin)) |>
   summarize(margin = mean(margin), .by = c(choice, option)) |>
   mutate(range = diff(range(margin)), .by = choice) |>
   mutate(choice = recode(choice, party_reg = "Party\nregistration", educ = "Education", lv = "Likely\nvoters",
-                         race_college = "Race x\neducation", region = "Region", demog = "Source for\ngender/age/race",
-                         turnout = "Turnout\nscore"),
+                         race = "Race", race_x_college = "Race x\ncollege", region = "Region",
+                         demog = "Source for\ngender/age/race", turnout = "Turnout\nscore"),
          choice = fct_reorder(choice, -range))
 forks |>
   ggplot(aes(x = margin, y = fct_reorder(option, margin))) +

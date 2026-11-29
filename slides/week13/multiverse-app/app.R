@@ -2,7 +2,7 @@
 # The garden of forking weights: pick the weighting choices for the Upshot/
 # Siena Florida poll (September 2016) and see the estimate they produce.
 #
-# Every combination of choices (720 of them) is precomputed by
+# Every combination of choices (960 of them) is precomputed by
 # prepare_data.R, which reproduces the multiverse on the week 13 slides; the
 # app only looks answers up. It opens on Siena's own choices. Each button
 # shows the estimate you would get by switching to it, so the fastest way to
@@ -32,14 +32,18 @@ CHOICES <- list(
     options = c("Voter file" = "Voter file", "CPS registered" = "Census: registered",
                 "CPS citizens" = "Census: all citizens"),
     siena = "Voter file"),
-  race_college = list(
+  race = list(
     title = "Race",
-    options = c("0" = "Race alone", "1" = "Race x college degree"),
-    siena = "0"),
+    options = c("0" = "Don't weight", "1" = "Weight"),
+    siena = "1"),
   educ = list(
     title = "Education (Census targets)",
     options = c(none = "Don't weight", college = "College degree", educ = "4 categories"),
     siena = "none"),
+  race_x_college = list(          # only possible when weighting on both race and education
+    title = "Race and education",
+    options = c("0" = "Separately", "1" = "Interacted (race x college)"),
+    siena = "0"),
   party_reg = list(
     title = "Party registration (voter file)",
     options = c("0" = "Don't weight", "1" = "Weight"),
@@ -64,8 +68,11 @@ SIENA  <- vapply(CHOICES, `[[`, "", "siena")
 
 key_of <- function(s) paste(s[GROUPS], collapse = "|")
 mv$key <- do.call(paste, c(lapply(GROUPS, function(g) as.character(mv[[g]])), sep = "|"))
-stopifnot(!anyDuplicated(mv$key), nrow(mv) == 720)
+stopifnot(!anyDuplicated(mv$key), nrow(mv) == 960)
 row_of <- function(s) mv[match(key_of(s), mv$key), ]
+# Race x college only exists when weighting on both race and education
+can_interact <- function(s) s[["race"]] == "1" && s[["educ"]] != "none"
+tidy <- function(s) { if (!can_interact(s)) s[["race_x_college"]] <- "0"; s }
 
 lead_lab <- function(m, short = FALSE) {
   who <- if (m >= 0) (if (short) "C" else "Clinton") else (if (short) "T" else "Trump")
@@ -77,7 +84,7 @@ lead_col <- function(m) if (m >= 0) BLUE else RED
 # current estimate and the actual result marked.
 hist_svg <- function(cur, tried) {
   W <- 400; H <- 205; L <- 8; R <- 8; TOP <- 26; BOT <- 30
-  lo <- -8; hi <- 8; brk <- seq(lo, hi, by = 0.5)
+  lo <- -9; hi <- 9; brk <- seq(lo, hi, by = 0.5)
   xs <- function(x) L + (x - lo) / (hi - lo) * (W - L - R)
   n  <- as.vector(table(cut(tried, brk, right = FALSE)))
   hy <- function(k) k / max(n, 5) * (H - TOP - BOT)
@@ -148,6 +155,8 @@ body > .container-fluid { height:100%; padding:0; }
             font-family:'Red Hat Text',sans-serif; font-size:12.5px; line-height:1.25;
             text-align:left; white-space:nowrap; vertical-align:top; min-width:96px; }
 .btn-item:hover { border-color:#999; }
+.btn-item:disabled { opacity:.45; cursor:not-allowed; }
+.btn-item:disabled .tag { color:#888; font-weight:500; }
 .btn-on { background:#5a3d8a; border-color:#4c3376; color:#fff; font-weight:500; }
 .tag { display:block; font-size:11px; font-weight:700; margin-top:1px; }
 .btn-on .tag { color:#fff !important; opacity:.9; }
@@ -191,6 +200,7 @@ server <- function(input, output, session) {
 
   # Record every specification visited, and the most extreme estimate on each side
   visit <- function(s) {
+    s <- tidy(s)
     st$s <- s
     r <- row_of(s)
     st$seen <- union(st$seen, r$key)
@@ -256,7 +266,10 @@ server <- function(input, output, session) {
         div(class = "topic", ch$title),
         lapply(seq_along(opts), function(j) {
           alt <- s; alt[[g]] <- opts[j]
-          m <- row_of(alt)$margin
+          if (g == "race_x_college" && !can_interact(alt))
+            return(tags$button(class = "btn-item", disabled = NA, ch$options[[j]],
+                               span(class = "tag", "Weight race and education first")))
+          m <- row_of(tidy(alt))$margin
           on <- identical(unname(s[[g]]), opts[j])
           tags$button(
             id = paste0("b_", g, "_", j),

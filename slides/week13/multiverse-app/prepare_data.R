@@ -40,9 +40,12 @@ ess <- function(w) sum(w)^2 / sum(w^2)
 
 grid <- expand_grid(demog = c("Voter file", "CPS registered", "CPS citizens"),
                     region = c(FALSE, TRUE), party_reg = c(FALSE, TRUE), turnout = c(FALSE, TRUE),
-                    educ = c("none", "college", "educ"), race_college = c(FALSE, TRUE))
+                    race = c(FALSE, TRUE), educ = c("none", "college", "educ"),
+                    race_x_college = c(FALSE, TRUE)) |>
+  filter(!race_x_college | (race & educ != "none"))      # interact race with college only if weighting on both
 multiverse <- grid |>
-  mutate(w = pmap(list(demog, region, party_reg, turnout, educ, race_college), \(demog, region, party_reg, turnout, educ, race_college) {
+  mutate(w = pmap(list(demog, region, party_reg, turnout, race, educ, race_x_college),
+                  \(demog, region, party_reg, turnout, race, educ, race_x_college) {
     univ <- if (demog == "CPS citizens") "Citizens 18+" else "Registered voters"
     t <- if (demog == "Voter file") L2[c("gender", "age4", "race")] else
       list(gender = cps12("gender", univ), age4 = cps12("age4", univ), race_self = cps12("race_self", univ))
@@ -50,8 +53,9 @@ multiverse <- grid |>
     if (party_reg) t$party_reg <- L2$party_reg
     if (turnout)   t$turnout3  <- L2$turnout3
     if (educ != "none") t[[educ]] <- cps12(educ, univ)
-    if (race_college) {            # race x college degree replaces race
-      t$race <- NULL; t$race_self <- NULL
+    if (!race | race_x_college) { t$race <- NULL; t$race_self <- NULL }
+    if (race_x_college) {          # the joint race x college margin replaces race (and college degree)
+      t$college <- NULL
       t$race_college <- cps12("race_college", univ)
     }
     rake_to(t)
@@ -64,14 +68,14 @@ multiverse <- grid |>
          ess     = map_dbl(wl, ess),
          max_w   = map_dbl(wl, \(w) max(w / mean(w)))) |>
   select(-w, -wl) |>
-  mutate(across(c(region, party_reg, turnout, race_college), as.integer),
+  mutate(across(c(region, party_reg, turnout, race, race_x_college), as.integer),
          across(c(clinton, trump, margin, ess, max_w), \(x) round(x, 3)))
 
 # Siena's own specification must reproduce its published estimate (Clinton
 # +1.14; we rake to a tighter tolerance than Siena did, hence the slack)
 siena <- multiverse |> filter(demog == "Voter file", region == 1, party_reg == 1, turnout == 1,
-                              educ == "none", race_college == 0, lv == "lv_prob")
-stopifnot(nrow(multiverse) == 720, abs(siena$margin - 1.134) < 0.05)
+                              race == 1, educ == "none", race_x_college == 0, lv == "lv_prob")
+stopifnot(nrow(multiverse) == 960, abs(siena$margin - 1.134) < 0.05)
 
 write_csv(multiverse, "multiverse.csv")
 cat("wrote multiverse.csv:", nrow(multiverse), "specifications, margins from",
