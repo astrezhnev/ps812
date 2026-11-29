@@ -87,6 +87,18 @@ margin <- function(vote, w = rep(1, length(vote))) {
 }
 pm <- function(x) sprintf("%s%.1f", if_else(x >= 0, "Clinton +", "Trump +"), abs(x))
 
+# Print a results tibble as a table: snake_case names become labels, and the
+# columns picked by `margins` are written as "Clinton +x" / "Trump +x"
+results_table <- function(df, margins = NULL, digits = 1) {
+  align <- if_else(map_lgl(df, \(x) is.character(x) || is.factor(x)), "l", "r")
+  df |>
+    mutate(across({{ margins }}, pm)) |>
+    rename_with(\(x) x |> str_replace_all("_", " ") |> str_to_sentence() |>
+                  str_replace_all(c("\\brv\\b" = "RV", "\\blv\\b" = "LV", "\\bess\\b" = "ESS",
+                                    "^Ess$" = "Effective n", "^N$" = "n"))) |>
+    knitr::kable(digits = digits, align = align)
+}
+
 # The actual 2016 result in Florida: Trump 49.02, Clinton 47.82
 truth <- 47.82 - 49.02
 
@@ -206,7 +218,7 @@ theme_md <- theme_minimal(base_size = 18) +
   - Even if the pollster knows each person's chance of being *selected*, nobody knows their chance of *responding*
   - What we do have are **population targets** $\tilde{T}_{\mathbf{x}}$: the distribution of $\mathbf{x}$ in the population.
 
-- So we construct **adjustment weights** $\tilde{w}_i$ so that the weighted sample matches the targets, and plug them into the Hájek estimator
+- We construct **adjustment weights** $\tilde{w}_i$ so that the weighted sample matches the targets, and plug them into the Hájek estimator
 
   $$\hat{\theta}_y^{\text{W}} = \frac{\sum_{i=1}^n \tilde{w}_i Y_i}{\sum_{i=1}^n \tilde{w}_i}$$
 
@@ -223,11 +235,11 @@ theme_md <- theme_minimal(base_size = 18) +
 ::: {.incremental}
 
 - September 2016: *New York Times* Upshot/Siena College poll of Florida with 867 likely voters [@cohn2016four]
-  - NYT writer Nate Cohn sent the **same raw data** to four other teams of pollsters and asked each to produce its own estimate
+  - NYT journalist Nate Cohn sent the **same raw data** to four other teams of pollsters and asked each to produce its own estimate
 
 ::: {.fragment .est-table}
 
-| Who | Estimate |
+| Team | Estimate |
 |:--|--:|
 | Charles Franklin (Marquette Law School Poll) | Clinton +3 |
 | Patrick Ruffini (Echelon Insights) | Clinton +1 |
@@ -242,19 +254,22 @@ theme_md <- theme_minimal(base_size = 18) +
 
 :::
 
-## What each team did {.smaller}
+## What each team did
 
-| Who | Targets | Weighting variables | Likely voters | Est. |
+| Who | Targets | Weighting variables | Likely voters | Estimate |
 |:--|:--|:--|:--|--:|
-| Franklin | Census | age, sex, educ., race | "Almost certain" | C +3 |
-| Ruffini | Voter file | age, race, gender, party reg., turnout | Vote history | C +1 |
-| Omero et al. | Voter file | party reg., gender, race | All but self-reported unlikely | C +4 |
-| Corbett-Davies et al. | Voter file | a model (MrP) | Vote history | T +1 |
-| Siena | Voter file | age, race, gender, party reg., region, turnout | Self-report + turnout score | C +1 |
+| Franklin | Census | age, sex, educ., race | "Almost certain" | Clinton +3 |
+| Ruffini | Voter file | age, race, gender, party reg., turnout | Vote history | Clinton +1 |
+| Omero et al. | Voter file | party reg., gender, race | All but self-reported unlikely | Clinton +4 |
+| Corbett-Davies et al. | Voter file | a model (MrP) | Vote history | Trump +1 |
+| Siena | Voter file | age, race, gender, party reg., region, turnout | Self-report + turnout score | Clinton +1 |
 
 ::: {.incremental}
 
-- Two kinds of choices: **what the population looks like** (source, variables) and **who will vote**
+- Two questions:
+  - **What variables** predict non-response and vote preference?
+  - What is the **composition** of these variables in the target population?
+    - Even if we have voter file/census benchmarks, **we don't know who will vote**
 
 :::
 
@@ -289,17 +304,8 @@ unweighted <- poll |>
   summarize(all_respondents = margin(vote),
             likely_voters   = margin(vote, lv_prob),     # weight by the likely voter probability
             siena_published = margin(vote, siena_lv_weight))
-unweighted
+unweighted |> results_table(margins = everything())
 ```
-
-::: {.incremental}
-
-- Unweighted, Clinton leads by `r sprintf("%.1f", unweighted$likely_voters)` points among likely voters
-  - Siena's published estimate is Clinton +`r sprintf("%.1f", unweighted$siena_published)`
-
-- Why the difference?
-
-:::
 
 ## Sample vs. population: the voter file
 
@@ -308,15 +314,18 @@ unweighted
 #| include: false
 l2 <- targets |> filter(source == "L2 voter file")
 labels <- c(party_reg = "Party reg.", turnout3 = "Turnout", region = "Region", race = "Race",
-            age4 = "Age", gender = "Gender")
+            age4 = "Age", gender = "Gender", educ = "Education", race_college = "Race x educ.",
+            hisp_origin = "Hispanic origin")
 level_order <- c("Democrat", "Republican", "White", "Black", "Hispanic", "Other",
-                 "High (>85%)", "Middle (50-85%)", "Low (<50%)")
+                 "High (>85%)", "Middle (50-85%)", "Low (<50%)",
+                 "HS or less", "Some college", "Bachelor's", "Postgrad", "White, no degree", "White, college grad",
+                 "Nonwhite, no degree", "Nonwhite, college grad", "Not Hispanic", "Cuban", "Puerto Rican")
 short <- c("High (>85%)" = ">85%", "Middle (50-85%)" = "50-85%", "Low (<50%)" = "<50%",
            "North/Panhandle" = "North")
-compare_table <- function(vars) {
+compare_table <- function(vars, tgts = l2) {
   map(vars, \(v) poll |> count(level = .data[[v]]) |> mutate(variable = v, sample = 100 * n / sum(n))) |>
     list_rbind() |>
-    left_join(l2 |> select(variable, level, target = pct), by = c("variable", "level")) |>
+    left_join(tgts |> select(variable, level, target = pct), by = c("variable", "level")) |>
     arrange(match(variable, vars), match(level, level_order), level) |>
     mutate(across(c(sample, target), \(x) sprintf("%.0f%%", x)),
            level = coalesce(short[level], level),
@@ -354,34 +363,31 @@ Targets: L2 voter file, active registered voters
 
 ## Sample vs. population: the Census
 
-::: {.bench-table}
+:::: {.columns}
+
+::: {.column .bench-table width="50%"}
 
 ```{r}
 #| echo: false
-# Self-reported variables against each CPS 2012 universe: the benchmark
-# depends on who we think the population is
-cps_vars <- c(educ = "Education", race_college = "Race x educ.", hisp_origin = "Hispanic origin")
-cps_order <- c("HS or less", "Some college", "Bachelor's", "Postgrad", "White, no degree", "White, college grad",
-               "Nonwhite, no degree", "Nonwhite, college grad", "Not Hispanic", "Cuban", "Puerto Rican", "Other Hispanic")
-names(cps_vars) |>
-  map(\(v) poll |> count(level = .data[[v]]) |> mutate(variable = v, sample = 100 * n / sum(n))) |>
-  list_rbind() |>
-  left_join(targets |>
-              filter(source == "CPS", year == 2012) |>
-              select(universe, variable, level, pct) |>
-              pivot_wider(names_from = universe, values_from = pct),
-            by = c("variable", "level")) |>
-  arrange(match(variable, names(cps_vars)), match(level, cps_order)) |>
-  mutate(variable = if_else(row_number() == 1, cps_vars[variable], ""), .by = variable) |>
-  select(variable, level, sample, `Citizens 18+`, `Registered voters`, Voters) |>
-  mutate(across(where(is.numeric), \(x) sprintf("%.0f%%", x))) |>
-  knitr::kable(col.names = c("", "", "Sample", "Citizens", "Registered", "Voters"), align = "llrrrr")
+cps_reg <- targets |> filter(source == "CPS", universe == "Registered voters", year == 2012)
+compare_table(c("educ", "race_college"), tgts = cps_reg)
 ```
 
 :::
 
+::: {.column .bench-table width="50%"}
+
+```{r}
+#| echo: false
+compare_table("hisp_origin", tgts = cps_reg)
+```
+
+:::
+
+::::
+
 ::: {.attribution}
-Targets: CPS November 2012 Voting and Registration Supplement, Florida
+Targets: CPS November 2012 Voting and Registration Supplement, Florida registered voters
 :::
 
 <!-- ============================================================
@@ -396,15 +402,14 @@ Targets: CPS November 2012 Voting and Registration Supplement, Florida
   - This requires a lot of auxiliary information, typically from high-quality census data or a voter file
   - (e.g.) What share of Florida's registered voters are Black, registered Democrats, aged 30-44?
 
-- Divide the sample into $C$ **cells** $c$ that are mutually exclusive and exhaustive
+- Divide the sample into $C$ **cells** $c \in \{1, 2, 3, \dotsc, C\}$ that are mutually exclusive and exhaustive
   - $\tilde{T}_{\mathbf{x}} = \{\tilde{P}_1, \tilde{P}_2, \dotsc, \tilde{P}_C\}$ is the population distribution over cells
 
 - **Sampling/response model**: *within* each cell, the respondents are a simple random sample of that stratum of the population
   - Over- or under-representation happens only **across** cells
-  - "Post"-stratification: as if we had sampled separately within each cell, at a rate we know after the fact
+  - "Post"-stratification: we're analyzing *as though* we drew a stratified sample with varying sampling probabilities
 
 - **Measurement model**: we observe the joint distribution of $\mathbf{x}$ in the target population
-  - Difficult in many cases!
 
 :::
 
@@ -420,7 +425,7 @@ Targets: CPS November 2012 Voting and Registration Supplement, Florida
 
 - **Second view**: weight each observation. If $c(i)$ is the cell unit $i$ belongs to,
 
-  $$\tilde{w}^{\text{PS}}_i = \frac{\tilde{P}_{c(i)}}{\hat{P}^{S}_{c(i)}}$$
+  $$\tilde{w}^{\text{PS}}_i = \frac{\tilde{P}_{c(i)}}{\hat{P}^{S}_{c(i)}} \quad  \quad \hat{\theta}_y^{\text{PS}} = \frac{\sum_{i=1}^n \tilde{w}^{\text{PS}}_i Y_i}{\sum_{i=1}^n \tilde{w}^{\text{PS}}_i}$$
 
   where $\hat{P}^{S}_{c(i)}$ is the share of the **sample** in cell $c(i)$
 
@@ -438,7 +443,7 @@ ps_party <- poll |> count(party_reg) |> mutate(sample = n / sum(n)) |>
   left_join(l2 |> filter(variable == "party_reg") |> transmute(party_reg = level, pop = pct / 100),
             by = "party_reg") |>
   mutate(weight = pop / sample)
-ps_party
+ps_party |> results_table(digits = 2)
 ```
 
 ::: {.fragment}
@@ -447,14 +452,15 @@ ps_party
 #| label: ps-party-est
 poll <- poll |> left_join(ps_party |> select(party_reg, w_party = weight), by = "party_reg")
 poll |> summarize(registered_voters = margin(vote, w_party),
-                  likely_voters     = margin(vote, w_party * lv_prob))
+                  likely_voters     = margin(vote, w_party * lv_prob)) |>
+  results_table(margins = everything())
 ```
 
 :::
 
 ::: {.incremental}
 
-- One variable takes us most of the way from Clinton +`r sprintf("%.1f", unweighted$likely_voters)` to Siena's estimate
+- Party registration gets us most of the distance from Clinton +`r sprintf("%.1f", unweighted$likely_voters)` to Siena's estimate
 
 :::
 
@@ -475,7 +481,8 @@ poll |> summarize(registered_voters = margin(vote, w_party),
 siena_vars <- c("gender", "age4", "race", "party_reg", "region", "turnout3")
 tibble(cells       = poll |> summarize(across(all_of(siena_vars), n_distinct)) |> prod(),
        occupied    = poll |> distinct(across(all_of(siena_vars))) |> nrow(),
-       respondents = nrow(poll))
+       respondents = nrow(poll)) |>
+  results_table()
 ```
 
 :::
@@ -501,7 +508,7 @@ tibble(cells       = poll |> summarize(across(all_of(siena_vars), n_distinct)) |
 
 - Often our population data only give us the **marginal** distributions, not the joint
 
-- **Raking** weights are designed to match the marginal distribution of each auxiliary variable **in-sample**
+- **Raking** weights are designed to match the **marginal distribution** of each auxiliary variable
   - No closed-form expression, but a simple iterative algorithm: **iterative proportional fitting** [@deming1940least]
   - Post-stratify on the first variable, then the second, ..., then the last, and repeat until nothing changes
 
@@ -515,20 +522,26 @@ tibble(cells       = poll |> summarize(across(all_of(siena_vars), n_distinct)) |
 
 ```{r}
 #| label: ipf
-poll <- poll |> mutate(w_rake = 1)
-for (iter in 1:50) {
-  for (v in siena_vars) {
-    tgt <- l2 |> filter(variable == v) |> transmute(!!v := level, share = pct / sum(pct))
-    poll <- poll |>
-      left_join(tgt, by = v) |>                        # population share of each level
-      mutate(total = sum(w_rake)) |>
-      mutate(w_rake = w_rake * share / (sum(w_rake) / total), .by = all_of(v)) |>   # post-stratify on v
-      select(-share, -total)
-  }
+tables <- function(poll) {       # weighted count of every level of every variable
+  map(siena_vars, \(v) poll |> count(variable = v, level = .data[[v]], wt = w_rake)) |> list_rbind()
 }
-poll <- poll |> mutate(w_rake = w_rake / mean(w_rake))
-poll |> summarize(registered_voters = margin(vote, w_rake),
-                  likely_voters     = margin(vote, w_rake * lv_prob))
+poll <- poll |> mutate(w_rake = 1)
+old <- tables(poll)
+for (iter in 1:10) {                                      # survey's default: at most 10 passes
+  for (v in siena_vars) {
+    tgt <- l2 |> filter(variable == v) |> transmute(!!v := level, Freq = nrow(poll) * pct / sum(pct))
+    poll <- poll |>
+      left_join(tgt, by = v) |>                            # population count of each level
+      mutate(w_rake = w_rake * Freq / sum(w_rake), .by = all_of(v)) |>   # post-stratify on v
+      select(-Freq)
+  }
+  new <- tables(poll)
+  if (max(abs(new$n - old$n)) < 1) break                  # stop once no count moves by 1 (epsilon)
+  old <- new
+}
+poll |> summarize(passes = iter, registered_voters = margin(vote, w_rake),
+                  likely_voters = margin(vote, w_rake * lv_prob)) |>
+  results_table(margins = c(registered_voters, likely_voters))
 ```
 
 ::: {.incremental}
@@ -541,29 +554,15 @@ poll |> summarize(registered_voters = margin(vote, w_rake),
 
 ```{r}
 #| label: rake-survey
-pop_margin <- function(v, tgts, n = nrow(poll)) {      # the format rake() wants
+pop_margin <- function(v, tgts, n = nrow(poll)) {     # one data frame per margin: a column named for the variable + population counts in Freq
   tgts |> filter(variable == v) |> transmute(!!v := level, Freq = n * pct / sum(pct))
 }
 poll_des <- svydesign(ids = ~1, weights = ~1, data = poll)
 siena_rake <- rake(poll_des, sample.margins = map(siena_vars, reformulate),
                    population.margins = map(siena_vars, pop_margin, tgts = l2))
-poll <- poll |> mutate(w_rake_svy = weights(siena_rake) / mean(weights(siena_rake)))
-poll |> summarize(max_abs_diff = max(abs(w_rake_svy - w_rake)))
-```
-
-## Did we replicate Siena?
-
-```{r}
-#| label: rake-vs-siena
-#| echo: false
-#| fig-width: 8
-#| fig-height: 5
-#| fig-align: center
-poll |> ggplot(aes(x = w_rake, y = siena_rv_weight)) +
-  geom_abline(intercept = 0, slope = 1, colour = "grey60", linetype = "dashed") +
-  geom_point(alpha = 0.5) +
-  labs(x = "Our raking weight", y = "Siena's published weight") +
-  theme_md
+poll <- poll |> mutate(w_rake_svy = weights(siena_rake))
+poll |> summarize(max_abs_diff = format(max(abs(w_rake_svy - w_rake)), digits = 2)) |>
+  results_table()
 ```
 
 
@@ -605,7 +604,7 @@ poll |>
 
 - The choice of weights can be framed more generally as a **calibration** problem [@deville1992calibration]
 
-- Find the weights $\tilde{w}_i$ that are as close as possible to **equal weights** $1/n$
+- Find the weights $\tilde{w}_i$ that are as close in some distance $D()$ as possible to **equal weights** $1/n$
 
   $$L(\tilde{w}) = \sum_{i=1}^n D\left(\tilde{w}_i, \tfrac{1}{n}\right)$$
 
@@ -658,8 +657,109 @@ poll |>
 ```{r}
 #| label: ess
 ess <- function(w) sum(w)^2 / sum(w^2)
-poll |> summarize(siena_rv = ess(siena_rv_weight), siena_lv = ess(siena_lv_weight), n = n())
+poll |> summarize(siena_rv = ess(siena_rv_weight), siena_lv = ess(siena_lv_weight), n = n()) |>
+  results_table(digits = 0)
 ```
+
+:::
+
+## Variance of a weighted estimate
+
+::: {.incremental}
+
+- Treat the weights as **fixed** and linearize the Hájek estimator
+
+  $$\widehat{\text{Var}}\left(\hat{\theta}_y^{\text{W}}\right) \approx \frac{\sum_{i=1}^n \tilde{w}_i^2 \left(Y_i - \hat{\theta}_y^{\text{W}}\right)^2}{\left(\sum_{i=1}^n \tilde{w}_i\right)^2}$$
+
+  - If the spread of $Y_i$ is unrelated to the weights, this is about $\sigma^2 / n_{\text{eff}}$
+  - Pollsters' shortcut: inflate the SRS variance by the **design effect** $n / n_{\text{eff}}$
+
+- But the weights are **estimated**: they depend on which respondents we happened to get
+  - Calibrating forces the weighted sample to hit the targets, which removes the variation in $Y_i$ that $z_i$ explains
+  - Replace $Y_i - \hat{\theta}_y^{\text{W}}$ with the residuals from a weighted regression of $Y_i$ on $z_i$ [@deville1992calibration]
+  - Or **bootstrap**: resample respondents and redo the weighting in every replicate
+
+:::
+
+## How does Siena report uncertainty?
+
+::: {.incremental}
+
+- For this poll, the Upshot didn't report a margin of error at all [@cohn2016four]
+  - Poll aggregators listed $\pm 3.3$: that's $1.96 \sqrt{0.25 / 867}$, the SRS margin of error for **one candidate's share**
+
+- NYT/Siena polls now report $1.96 \sqrt{\text{deff} \times 0.25 / n}$, with the design effect coming from the weights
+  - (e.g.) a June 2024 national poll: $n = 1{,}532$ and deff $= 1.22$ give $\pm 2.8$ instead of $\pm 2.5$ [@dominitz2024total]
+
+- Two problems
+  - We care about the **lead**, a difference of two shares: its margin of error is roughly **twice** as large
+  - The design effect treats the weights as **fixed**
+
+:::
+
+## Standard errors with `survey`
+
+```{r}
+#| label: ses
+lv_margin <- function(des) {    # Clinton - Trump among likely voters: sum(w lv y) / sum(w lv)
+  r <- svyratio(~I(100 * lv_prob * ((vote == "Clinton") - (vote == "Trump"))), ~lv_prob, des)
+  tibble(est = as.numeric(coef(r)), se = as.numeric(SE(r)))
+}
+fixed_des <- svydesign(ids = ~1, weights = ~siena_rv_weight, data = poll)  # Siena's weights, as given
+set.seed(812)
+boot_rake <- poll_des |>
+  as.svrepdesign(type = "bootstrap", replicates = 1000) |>                 # resample respondents...
+  rake(map(siena_vars, reformulate), map(siena_vars, pop_margin, tgts = l2))  # ...and re-rake each
+srs <- poll |> summarize(clinton = weighted.mean(vote == "Clinton", siena_lv_weight),
+                         trump   = weighted.mean(vote == "Trump", siena_lv_weight),
+                         est     = 100 * (clinton - trump),
+                         se      = 100 * sqrt((clinton + trump - (clinton - trump)^2) / n()))
+deff <- nrow(poll) / ess(poll$siena_lv_weight)                             # Kish design effect
+ses <- bind_rows(
+  "Unweighted"                           = lv_margin(poll_des),
+  "Reported: SRS, one share"             = tibble(est = srs$est, se = 100 * sqrt(0.25 / nrow(poll))),
+  "SRS, for the lead"                    = srs |> select(est, se),
+  "Kish design effect"                   = srs |> transmute(est, se = se * sqrt(deff)),
+  "Linearization, weights fixed"         = lv_margin(fixed_des),
+  "Linearization, accounting for raking" = lv_margin(siena_rake),
+  "Bootstrap, re-raking"                 = lv_margin(boot_rake),
+  .id = "method")
+```
+
+## Unweighted vs. weighted margins of error
+
+```{r}
+#| label: ses-plot
+#| echo: false
+#| fig-width: 10
+#| fig-height: 4.4
+#| fig-align: center
+ses |>
+  mutate(method = fct_rev(fct_inorder(method)),
+         type = case_when(method == "Unweighted" ~ "Unweighted",
+                          str_detect(method, "raking") ~ "Accounts for the raking",
+                          TRUE ~ "Treats the weights as fixed") |>
+           fct_relevel("Unweighted", "Treats the weights as fixed")) |>
+  ggplot(aes(x = est, y = method, colour = type)) +
+  geom_vline(xintercept = 0, colour = "grey60", linetype = "dashed") +
+  geom_vline(xintercept = truth, linewidth = 1) +
+  annotate("text", x = truth, y = "Unweighted", label = "Actual result", hjust = 1.05, vjust = -1.3, size = 4.5) +
+  geom_pointrange(aes(xmin = est - 1.96 * se, xmax = est + 1.96 * se), linewidth = 1, size = 0.6) +
+  geom_text(aes(x = est + 1.96 * se, label = sprintf("±%.1f", 1.96 * se)), hjust = -0.25, size = 4.5,
+            show.legend = FALSE) +
+  scale_colour_manual(values = c("Unweighted" = "grey50", "Treats the weights as fixed" = "#c5050c",
+                                 "Accounts for the raking" = "#0479a8"), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.12))) +
+  scale_y_discrete(expand = expansion(add = c(0.6, 1.1))) +      # room for the label above the top row
+  labs(x = "Clinton - Trump margin among likely voters, with 95% interval", y = NULL) +
+  theme_md + theme(legend.position = "bottom", axis.text.y = element_text(size = 14))
+```
+
+::: {.incremental}
+
+- The margin of error on the **lead** is about $\pm 6$ if we treat the weights as fixed, not $\pm 3.3$
+- Accounting for the raking **shrinks** it to $\pm 5$: party registration and turnout strongly predict the vote
+- None of these intervals reflect the **choice** of weights, or of who is a likely voter
 
 :::
 
@@ -667,12 +767,12 @@ poll |> summarize(siena_rv = ess(siena_rv_weight), siena_lv = ess(siena_lv_weigh
 
 ::: {.incremental}
 
-- No single source has everything we want to weight on
+- Often, no single source has everything we want to weight on
   - **Voter file**: gender, age, party registration, region, turnout score
   - **CPS 2012, registered voters**: the **joint** distribution of race $\times$ college degree
 
 - Calibration only needs the constraints, so we can *mix* targets from different sources (or estimate them ourselves!)
-  - YouGov's CCES is a good example: they rake to race $\times$ education and 2012 vote using targets from the 2012 CPS and NEP exit poll imputed onto the ACS
+  - The **CCES** is a good example: they rake to race $\times$ education and 2012 vote using targets from the 2012 CPS and NEP exit poll imputed onto the ACS
 
 :::
 
@@ -693,7 +793,8 @@ pop <- bind_rows(tibble(name = "(Intercept)", total = N),
   deframe()                          # calibrate() wants a named vector
 cal <- calibrate(poll_des, ~gender + age4 + party_reg + region + turnout3 + race_college,
                  population = pop, calfun = "raking")
-poll |> mutate(w_cal = weights(cal)) |> summarize(margin = margin(vote, w_cal * lv_prob), ess = ess(w_cal))
+poll |> mutate(w_cal = weights(cal)) |> summarize(margin = margin(vote, w_cal * lv_prob), ess = ess(w_cal)) |>
+  results_table(margins = margin, digits = 0)
 ```
 
 :::
@@ -722,7 +823,7 @@ L2 <- siena_vars |> set_names() |> map(\(v) get_target("L2 voter file", "Registe
 cps12 <- \(v, univ = "Registered voters") get_target("CPS", univ, 2012, v)
 ```
 
-**Which variables?** All targets fixed; likely voters as Siena defined them
+Using Siena's likely voter model, what happens as we change the set of variables we weight on?
 
 ```{r}
 #| label: which-vars
@@ -781,7 +882,7 @@ cat("```{=html}",
 
 ::: {.incremental}
 
-- The voter file doesn't record education. Where do we get the targets?
+- The voter file doesn't record education. We get those targets from another source.
   - The Census Bureau's **Current Population Survey** asks about voting and registration after each November election
 
 :::
@@ -843,17 +944,52 @@ lv_estimates <- poll |>
             turnout_score  = margin(vote, w * turnout_score),
             average        = margin(vote, w * lv_prob),
             actual_voters  = margin(vote, w * voted16))   # known only after the election
-lv_estimates
+lv_estimates |> results_table(margins = everything())
 ```
 
 :::
 
-::: {.incremental}
+## Choose your own weights! {.app-slide}
 
-- With education in the weights, the people who **actually voted** give `r pm(lv_estimates$actual_voters)`: almost exactly the result (`r pm(truth)`)
-  - Once we weight on education, what's left is mostly a question of **who votes**
-
+::: {.app-frame data-app="multiverse_app.html" data-title="The garden of forking weights"}
 :::
+
+```{=html}
+<script>
+// The widget is a separate page framed here. Its <iframe> is built at runtime
+// rather than written into the markdown because `embed-resources: true` would
+// otherwise inline the target into a data: URI, breaking the app's relative
+// asset paths and its service worker. Mounting on first visit to the slide
+// also keeps the webR runtime from downloading until it is actually needed.
+(function () {
+  function mount(el) {
+    if (el.dataset.mounted) return;
+    el.dataset.mounted = "1";
+    var f = document.createElement("iframe");
+    f.src = el.dataset.app;
+    f.title = el.dataset.title || "Interactive app";
+    f.setAttribute("allow", "clipboard-write");
+    el.appendChild(f);
+  }
+  function check() {
+    document.querySelectorAll(".app-frame[data-app]").forEach(function (el) {
+      if (el.closest("section.present")) mount(el);
+    });
+  }
+  function wire() {
+    if (!window.Reveal) { check(); return; }
+    if (typeof Reveal.on === "function") Reveal.on("slidechanged", check);
+    check();
+  }
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    setTimeout(wire, 0);
+  } else {
+    document.addEventListener("DOMContentLoaded", wire);
+  }
+  window.addEventListener("load", check);
+})();
+</script>
+```
 
 ## The garden of forking weights
 
@@ -862,6 +998,11 @@ lv_estimates
 #| include: false
 # Every combination of defensible choices, using only information available
 # before the election (the voter file and the 2012 CPS)
+lv_weights <- list(almost_certain = poll$likely_q %in% c("Almost certain", "Already voted"),
+                   not_unlikely   = !(poll$likely_q %in% c("Not very likely", "Not at all likely")),
+                   likely_self    = poll$likely_self,
+                   turnout_score  = poll$turnout_score,
+                   lv_prob        = poll$lv_prob)
 grid <- expand_grid(demog = c("Voter file", "CPS registered", "CPS citizens"),
                     region = c(FALSE, TRUE), party_reg = c(FALSE, TRUE), turnout = c(FALSE, TRUE),
                     educ = c("none", "college", "educ"), race_college = c(FALSE, TRUE))
@@ -880,8 +1021,8 @@ multiverse <- grid |>
     }
     rake_to(t)
   })) |>
-  crossing(lv = c("likely_self", "turnout_score", "lv_prob")) |>     # three likely voter definitions
-  mutate(margin = map2_dbl(w, lv, \(w, l) margin(poll$vote, w * poll[[l]]))) |>
+  crossing(lv = names(lv_weights)) |>                               # five likely voter definitions
+  mutate(margin = map2_dbl(w, lv, \(w, l) margin(poll$vote, w * lv_weights[[l]]))) |>
   select(-w)
 ```
 
@@ -900,11 +1041,12 @@ multiverse |>
   geom_vline(xintercept = truth, linewidth = 1) +
   annotate("text", x = truth, y = Inf, hjust = 1.05, vjust = 3.5, label = "Actual result", size = 5) +
   scale_fill_manual(values = c("#9ecae1", "#4292c6", "#08306b"), name = "Education weighting") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +          # headroom for the labels
   labs(x = "Clinton - Trump margin (percentage points)", y = "Specifications") +
   theme_md + theme(legend.position = "bottom")
 ```
 
-- `r nrow(multiverse)` possible speciations: estimates run from `r pm(min(multiverse$margin))` to `r pm(max(multiverse$margin))`
+- `r nrow(multiverse)` possible specifications: estimates run from `r pm(min(multiverse$margin))` to `r pm(max(multiverse$margin))`
 
 ## Which choices matter?
 
@@ -920,7 +1062,8 @@ forks <- multiverse |>
   mutate(across(c(region, party_reg, turnout, race_college), \(x) if_else(x, "Yes", "No")),
          educ = recode(educ, none = "None", college = "College degree", educ = "4 categories"),
          race_college = recode(race_college, No = "Race only", Yes = "Race x college"),
-         lv = recode(lv, likely_self = "Self-report", turnout_score = "Turnout score", lv_prob = "Average (Siena)")) |>
+         lv = recode(lv, almost_certain = "Almost certain", not_unlikely = "All but unlikely",
+                     likely_self = "Self-report", turnout_score = "Turnout score", lv_prob = "Average (Siena)")) |>
   pivot_longer(c(demog, region, party_reg, turnout, educ, race_college, lv), names_to = "choice", values_to = "option") |>
   summarize(margin = mean(margin), .by = c(choice, option)) |>
   mutate(range = diff(range(margin)), .by = choice) |>

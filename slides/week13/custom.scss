@@ -316,6 +316,8 @@ strong {
 .reveal .est-table table {
   font-size: 0.75em;
   margin: 0.4em auto 0.6em auto;
+  width: auto;                 // shrink to content; pandoc gives tables with
+  col { width: auto !important; }  // long rows percentage column widths
 
   th, td {
     padding: 0.3em 0.7em;
@@ -355,7 +357,7 @@ strong {
 .reveal .bench-table td {
   white-space: nowrap;
 }
-.reveal .bench-table + .bench-table {
+.reveal .bench-table:not(.column) + .bench-table:not(.column) {
   margin-top: 1.2em;
 }
 
