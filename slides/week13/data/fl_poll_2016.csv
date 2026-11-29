@@ -1,0 +1,868 @@
+id,vote,gender,age,age4,race,party_reg,region,turnout_score,turnout3,voted12,voted16,race_self,educ,college,hisp_origin,race_college,party_id,likely_self,likely_q,siena_rv_weight,siena_lv_weight
+1,Johnson,Male,41,30 to 44,White,Other,Southeast,0.8925,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.03192,0.97645
+2,Clinton,Male,54,45 to 64,White,Republican,Southwest,0.9861,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Very likely,0.92114,0.91472
+3,Clinton,Male,42,30 to 44,Hispanic,Democrat,Southwest,0.9294,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.70519,0.68031
+4,Clinton,Male,70,65+,White,Other,Bay Area,0.9866,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93047,0.92422
+5,Trump,Female,65,65+,White,Republican,Bay Area,0.9233,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.31677,1.26626
+6,Clinton,Male,21,18 to 29,Black,Other,North/Panhandle,0.0407,Low (<50%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Already voted,1.0417,0.54204
+7,Undecided,Female,92,65+,White,Other,Southwest,0.5295,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.79451,0.6076
+8,Trump,Female,52,45 to 64,White,Republican,Bay Area,0.9098,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.25167,1.19521
+9,Clinton,Female,78,65+,Other,Democrat,Southeast,0.8799,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.82997,0.78015
+10,Clinton,Female,21,18 to 29,White,Democrat,North/Panhandle,0.0407,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.04065,0.5415
+11,Trump,Male,43,30 to 44,Hispanic,Republican,Bay Area,0.9867,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.99347,0.98684
+12,Clinton,Male,54,45 to 64,Black,Democrat,North/Panhandle,0.9867,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.7789,0.77373
+13,Clinton,Male,61,45 to 64,White,Democrat,Southwest,0.9875,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.74105,0.7364
+14,Trump,Female,27,18 to 29,White,Democrat,Bay Area,0.8692,High (>85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.92538,0.86487
+15,Clinton,Male,39,30 to 44,Hispanic,Democrat,Central,0.2297,Low (<50%),0,1,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Independent/Other,1,Almost certain,1.36828,0.84127
+16,Clinton,Female,23,18 to 29,Other,Republican,North/Panhandle,0.2565,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.95308,0.59878
+17,Clinton,Female,22,18 to 29,White,Democrat,Southwest,0.9836,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.81649,0.80978000000000006
+18,Johnson,Male,22,18 to 29,White,Democrat,Bay Area,0.6801,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.62301,0.52337
+19,Clinton,Female,60,45 to 64,White,Democrat,North/Panhandle,0.9173,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.81943,0.78556
+20,Trump,Male,52,45 to 64,White,Other,Bay Area,0.6391,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.71393,0.58509
+21,Clinton,Male,57,45 to 64,Black,Democrat,Southeast,0.6345,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.82156,0.6714
+22,Trump,Male,24,18 to 29,White,Republican,Central,0.2078,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.64251,0.99191
+23,Clinton,Female,23,18 to 29,Black,Democrat,North/Panhandle,0.9244,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.8582,0.82576
+24,Won't vote,Female,54,45 to 64,White,Other,Southeast,0.6331,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.9102,0.74324
+25,Johnson,Male,21,18 to 29,Other,Other,North/Panhandle,0.0407,Low (<50%),0,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.67348,0.35044
+26,Trump,Female,48,45 to 64,White,Other,Bay Area,0.2185,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Not at all likely,1.46541,0.89279
+27,Trump,Male,22,18 to 29,Black,Republican,North/Panhandle,0.5933,Middle (50-85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.7182,0.57216
+28,Clinton,Female,23,18 to 29,White,Other,North/Panhandle,0.8979,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.79302,0.75253
+29,Clinton,Male,21,18 to 29,Hispanic,Democrat,Southeast,0.2426,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.98374,0.61121
+30,Trump,Male,24,18 to 29,White,Other,Bay Area,0.5527,Middle (50-85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.65609,0.50937
+31,Trump,Male,62,45 to 64,White,Republican,North/Panhandle,0.9886,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Already voted,0.84957,0.84471
+32,Trump,Female,60,45 to 64,White,Other,Central,0.3025,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.81543,1.18229
+33,Undecided,Male,47,45 to 64,Black,Democrat,Southeast,0.7025,Middle (50-85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Not very likely,0.82156,0.69935
+34,Clinton,Male,32,30 to 44,White,Democrat,Southeast,0.9859,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.97989,0.97296
+35,Johnson,Female,66,65+,Hispanic,Democrat,Bay Area,0.5847,Middle (50-85%),1,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Somewhat likely,0.74163,0.58763
+36,Clinton,Female,24,18 to 29,Black,Democrat,Bay Area,0.5645,Middle (50-85%),1,0,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.85125,0.66589
+37,Trump,Female,33,30 to 44,White,Democrat,North/Panhandle,0.6211,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.7257,0.58821
+38,Trump,Male,62,45 to 64,White,Republican,Central,0.988,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.29335,1.28557
+39,Trump,Female,43,30 to 44,White,Republican,North/Panhandle,0.6422,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,0.90207,0.74069
+40,Clinton,Male,32,30 to 44,Other,Democrat,Southeast,0.9023,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.72198,0.68673
+41,Clinton,Female,25,18 to 29,Hispanic,Democrat,Bay Area,0.9867,High (>85%),1,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,0,Very likely,0.80261,0.39596
+42,Trump,Female,52,45 to 64,White,Other,North/Panhandle,0.9098,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.86294,0.82401
+43,Clinton,Male,88,65+,White,Democrat,Southwest,0.9918,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.77959,0.77639
+44,Trump,Male,38,30 to 44,Hispanic,Democrat,Southwest,0.9578,High (>85%),1,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,0.70519,0.6903
+45,Trump,Female,81,65+,White,Republican,Southwest,0.9965,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.16182,1.1598
+46,Won't vote,Female,76,65+,White,Democrat,Southwest,0.9954,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.93467,0.93253
+47,Trump,Male,58,45 to 64,White,Republican,Southwest,0.9928,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.92114,0.91781
+48,Trump,Female,61,45 to 64,White,Democrat,North/Panhandle,0.9563,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.81943,0.80154
+49,Trump,Female,62,45 to 64,White,Republican,Southwest,0.9954,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.10439,1.10183
+50,Clinton,Male,70,65+,White,Democrat,Bay Area,0.9945,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.88356,0.88114
+51,Trump,Male,49,45 to 64,White,Republican,Southwest,0.9916,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.92114,0.91728
+52,Clinton,Female,52,45 to 64,White,Democrat,Southwest,0.9948,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.88847,0.88614
+53,Clinton,Female,57,45 to 64,White,Other,Southwest,0.3939,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.29297,0.90115
+54,Clinton,Female,40,30 to 44,Black,Democrat,North/Panhandle,0.9956,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.02459,1.02234
+55,Trump,Male,87,65+,White,Republican,Southwest,0.9917,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,0.96904,0.96504
+56,Clinton,Female,64,45 to 64,White,Democrat,Southwest,0.9947,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.88847,0.88611
+57,Won't vote,Female,37,30 to 44,White,Democrat,Southeast,0.9521,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Not very likely,1.17482,1.14666
+58,Trump,Female,54,45 to 64,White,Democrat,North/Panhandle,0.9941,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.81943,0.81703
+59,Trump,Female,72,65+,White,Republican,North/Panhandle,0.9961,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.07154,1.06944
+60,Trump,Female,77,65+,White,Republican,North/Panhandle,0.9578,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.07154,1.04892
+61,Trump,Male,34,30 to 44,White,Other,North/Panhandle,0.2464,Low (<50%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.09129,0.68008
+62,Won't vote,Female,44,30 to 44,White,Republican,North/Panhandle,0.9226,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,0,Somewhat likely,1.11755,0.51553
+63,Clinton,Male,33,30 to 44,Black,Democrat,North/Panhandle,0.9927,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.85459,0.85146
+64,Trump,Female,38,30 to 44,White,Republican,North/Panhandle,0.9512,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Somewhat likely,1.11755,0.53149
+65,Trump,Male,65,65+,White,Republican,North/Panhandle,0.9934,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.89375,0.89081
+66,Trump,Female,41,30 to 44,White,Other,Bay Area,0.7023,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.93913,0.79932
+67,Clinton,Male,46,45 to 64,White,Other,North/Panhandle,0.3422,Low (<50%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,0,Somewhat likely,0.99464,0.1702
+68,Clinton,Male,30,30 to 44,Black,Democrat,Central,0.9269,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.301,1.25341
+69,Trump,Female,33,30 to 44,White,Other,Central,0.2056,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.99184,1.20069
+70,Clinton,Female,73,65+,White,Republican,North/Panhandle,0.996,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.07154,1.06939
+71,Trump,Male,75,65+,White,Other,Central,0.9576,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.15271,1.12826
+72,Johnson,Male,62,45 to 64,White,Other,Central,0.967,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.09573,1.07763
+73,Trump,Female,67,65+,White,Republican,Central,0.993,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.6256
+74,Trump,Male,61,45 to 64,White,Republican,Central,0.9948,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.29335,1.29002
+75,Johnson,Male,79,65+,White,Democrat,Central,0.2209,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.51264,0.92343
+76,Clinton,Female,77,65+,White,Democrat,Southeast,0.9957,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.12646,1.12406
+77,Trump,Male,54,45 to 64,White,Republican,Central,0.9941,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.29335,1.28953
+78,Clinton,Male,74,65+,Black,Democrat,Southeast,0.8432,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.86429,0.79653
+79,Trump,Male,67,65+,White,Republican,Southeast,0.9941,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.16789,1.16447
+80,Trump,Male,57,45 to 64,White,Republican,Southeast,0.9951,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.11016,1.10745
+81,Johnson,Male,68,65+,White,Republican,Southeast,0.9958,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.16789,1.16544
+82,Clinton,Male,63,45 to 64,White,Democrat,Southeast,0.9961,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.89311,0.89135
+83,Clinton,Female,78,65+,White,Democrat,Southeast,0.9647,High (>85%),1,0,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.12646,1.10656
+84,Clinton,Male,59,45 to 64,Black,Democrat,Southeast,0.9553,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Almost certain,1.01782,0.48614
+85,Won't vote,Female,62,45 to 64,White,Republican,Southeast,0.4239,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Somewhat likely,1.83933,0.38988
+86,Clinton,Male,38,30 to 44,Black,Democrat,Southeast,0.9944,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.11672,1.11357
+87,Stein,Male,42,30 to 44,White,Democrat,Southeast,0.6528,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.79095,0.65364
+88,Clinton,Male,48,45 to 64,White,Democrat,Southeast,0.9941,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.89311,0.89046
+89,Stein,Female,46,45 to 64,White,Democrat,Southeast,0.6706,Middle (50-85%),1,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.86431,0.72195
+90,Trump,Male,79,65+,White,Republican,Southeast,0.9951,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.16789,1.16503
+91,Clinton,Female,40,30 to 44,Other,Other,Southeast,0.7917,Middle (50-85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.7358,0.65915
+92,Trump,Female,74,65+,White,Republican,Southeast,0.2788,Low (<50%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.93499,1.2372
+93,Clinton,Male,63,45 to 64,White,Democrat,Southeast,0.9958,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.89311,0.89124
+94,Undecided,Male,42,30 to 44,White,Democrat,Bay Area,0.8344,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.74381,0.68223
+95,Trump,Female,82,65+,White,Republican,Southeast,0.9904,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.40022,1.3935
+96,Clinton,Female,37,30 to 44,Hispanic,Democrat,Southeast,0.9592,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.01896,0.99819
+97,Clinton,Male,35,30 to 44,White,Democrat,Southeast,0.6339,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.79095,0.64616
+98,Clinton,Male,55,45 to 64,Hispanic,Democrat,Southeast,0.3063,Low (<50%),0,0,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,0,Not very likely,1.07046,0.16394
+99,Clinton,Female,63,45 to 64,Other,Democrat,Southeast,0.9953,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.78894,0.7871
+100,Clinton,Male,73,65+,Hispanic,Democrat,Southeast,0.9968,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.8149,0.8136
+101,Trump,Male,56,45 to 64,White,Democrat,Southeast,0.9524,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.89311,0.87184
+102,Johnson,Male,55,45 to 64,White,Other,North/Panhandle,0.8393,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.58098,0.53429
+103,Trump,Male,67,65+,Other,Other,Southeast,0.6372,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.58845,0.48169
+104,Clinton,Female,35,30 to 44,Other,Democrat,Southeast,0.2736,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,1.1962,0.76173
+105,Johnson,Male,32,30 to 44,White,Other,Southeast,0.2438,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.42602,0.88685
+106,Clinton,Male,41,30 to 44,Hispanic,Republican,Southeast,0.7931,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.85274,0.76451
+107,Won't vote,Male,39,30 to 44,Black,Other,Southeast,0.7095,Middle (50-85%),1,0,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Not at all likely,0.94926,0.33674
+108,Trump,Male,61,45 to 64,White,Other,Southeast,0.9609,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.94052,0.92214
+109,Clinton,Female,66,65+,Other,Other,Southeast,0.6651,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.70551,0.58738
+110,Undecided,Female,64,45 to 64,White,Democrat,Southeast,0.9664,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,1.07077,1.05281
+111,Clinton,Male,39,30 to 44,Hispanic,Other,Southeast,0.2095,Low (<50%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,0,Somewhat likely,1.23683,0.12959
+112,Clinton,Male,75,65+,White,Democrat,Southeast,0.9444,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.93955,0.91342
+113,Clinton,Female,38,30 to 44,White,Other,North/Panhandle,0.8772,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.94679,0.88868
+114,Clinton,Female,60,45 to 64,White,Other,Southeast,0.3832,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,1.55829,1.0777
+115,Trump,Female,72,65+,White,Republican,Southwest,0.995,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.16182,1.15892
+116,Undecided,Male,45,45 to 64,White,Democrat,Southeast,0.2573,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Not very likely,1.2342,0.15876
+117,Trump,Male,84,65+,White,Republican,Southwest,0.9602,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.96904,0.94975
+118,Clinton,Male,51,45 to 64,Hispanic,Democrat,Bay Area,0.9761,High (>85%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Very likely,0.72845,0.71975
+119,Trump,Female,34,30 to 44,White,Republican,Southwest,0.9426,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,1.2117,1.17691
+120,Trump,Female,69,65+,White,Republican,Central,0.995,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.62719
+121,Clinton,Male,71,65+,Black,Democrat,Southwest,0.6944,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Very likely,0.71714,0.24899
+122,Trump,Male,69,65+,White,Republican,Central,0.995,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.36061,1.3572
+123,Trump,Female,61,45 to 64,White,Republican,Southwest,0.9938,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.10439,1.10097
+124,Undecided,Female,58,45 to 64,White,Democrat,Central,0.921,High (>85%),1,0,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.24747,1.19817
+125,Trump,Male,68,65+,White,Republican,North/Panhandle,0.9955,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.89375,0.89175
+126,Trump,Male,57,45 to 64,White,Republican,North/Panhandle,0.9937,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.84957,0.84689
+127,Clinton,Female,66,65+,Black,Other,Southwest,0.7466,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Already voted,0.90545,0.79072
+128,Trump,Male,52,45 to 64,White,Democrat,North/Panhandle,0.9683,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.68346,0.67264
+129,Trump,Male,74,65+,White,Republican,Central,0.9612,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Somewhat likely,1.36061,1.33419
+130,Trump,Male,45,45 to 64,White,Republican,North/Panhandle,0.9647,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.84957,0.83455
+131,Clinton,Male,39,30 to 44,Black,Republican,Southwest,0.7577,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.9297,0.81704
+132,Trump,Female,73,65+,White,Republican,Southwest,0.9958,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.16182,1.15941
+133,Won't vote,Male,41,30 to 44,White,Republican,Bay Area,0.9936,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.14544,1.14178
+134,Trump,Male,57,45 to 64,White,Republican,Southwest,0.9945,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.92114,0.91859
+135,Trump,Male,50,45 to 64,White,Other,Southwest,0.6325,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.62992,0.51418
+136,Trump,Female,64,45 to 64,White,Democrat,Southwest,0.9723,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.88847,0.87617
+137,Clinton,Female,70,65+,White,Democrat,Southwest,0.9704,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93467,0.92082
+138,Clinton,Male,33,30 to 44,Black,Other,North/Panhandle,0.3019,Low (<50%),0,0,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.24367,0.80954
+139,Trump,Male,86,65+,White,Republican,North/Panhandle,0.9944,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.89375,0.89123
+140,Trump,Female,61,45 to 64,White,Republican,North/Panhandle,0.7906,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.82218,0.7361
+141,Trump,Female,64,45 to 64,Other,Democrat,North/Panhandle,0.7653,Middle (50-85%),1,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Almost certain,0.48734,0.18649
+142,Clinton,Male,75,65+,Black,Democrat,North/Panhandle,0.9936,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.81941,0.8168
+143,Trump,Female,79,65+,White,Republican,North/Panhandle,0.9952,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.07154,1.06897
+144,Clinton,Male,46,45 to 64,White,Other,North/Panhandle,0.3493,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Somewhat likely,0.99464,0.17371
+145,Johnson,Female,57,45 to 64,White,Republican,North/Panhandle,0.7457,Middle (50-85%),1,0,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.82218,0.71763
+146,Trump,Male,81,65+,White,Republican,Central,0.9965,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.36061,1.35821
+147,Clinton,Male,44,30 to 44,Black,Democrat,North/Panhandle,0.8184,Middle (50-85%),1,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Not very likely,0.68981,0.28229
+148,Clinton,Male,58,45 to 64,Other,Democrat,North/Panhandle,0.9633,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.50358,0.49434
+149,Trump,Male,89,65+,White,Republican,North/Panhandle,0.9653,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.89375,0.87824
+150,Trump,Female,63,45 to 64,White,Republican,North/Panhandle,0.9963,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.01857,1.01667
+151,Clinton,Female,63,45 to 64,Black,Democrat,North/Panhandle,0.9962,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.93385,0.93209
+152,Trump,Female,63,45 to 64,White,Democrat,North/Panhandle,0.7781,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.66143,0.58804
+153,Trump,Male,52,45 to 64,White,Democrat,North/Panhandle,0.7366,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.55168,0.47903
+154,Trump,Female,44,30 to 44,White,Republican,North/Panhandle,0.7093,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.90207,0.77096
+155,Other,Female,31,30 to 44,White,Republican,North/Panhandle,0.6504,Middle (50-85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.90207,0.7444
+156,Clinton,Female,69,65+,White,Democrat,North/Panhandle,0.9963,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.86204,0.86044
+157,Trump,Female,60,45 to 64,Other,Republican,North/Panhandle,0.9936,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.75048,0.74807
+158,Clinton,Male,54,45 to 64,White,Other,North/Panhandle,0.9575,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.71975,0.70446
+159,Trump,Male,41,30 to 44,White,Republican,North/Panhandle,0.9942,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.93212,0.92942
+160,Undecided,Female,39,30 to 44,Black,Democrat,North/Panhandle,0.4183,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Not at all likely,1.41591,0.29616
+161,Clinton,Female,62,45 to 64,Black,Democrat,North/Panhandle,0.9682,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.93385,0.919
+162,Johnson,Male,52,45 to 64,White,Republican,North/Panhandle,0.9914,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.84957,0.84589
+163,Johnson,Male,49,45 to 64,Hispanic,Republican,North/Panhandle,0.9951,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Republican,0,Almost certain,0.73685,0.36662
+164,Clinton,Male,65,65+,Black,Democrat,North/Panhandle,0.6942,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.66142,0.56028
+165,Clinton,Female,46,45 to 64,White,Democrat,North/Panhandle,0.9947,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.81943,0.81728
+166,Trump,Male,59,45 to 64,White,Republican,North/Panhandle,0.9958,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.84957,0.84779
+167,Trump,Female,80,65+,White,Republican,North/Panhandle,0.9966,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.07154,1.06972
+168,Won't vote,Female,37,30 to 44,Other,Republican,North/Panhandle,0.9692,High (>85%),0,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,0,Somewhat likely,0.8234,0.39901
+169,Undecided,Male,52,45 to 64,Hispanic,Democrat,North/Panhandle,0.7339,Middle (50-85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.47849,0.41484
+170,Clinton,Female,46,45 to 64,White,Other,North/Panhandle,0.7772,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.69655,0.61895
+171,Clinton,Female,59,45 to 64,White,Republican,Central,0.8501,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.25165,1.15785
+172,Trump,Male,70,65+,White,Other,Southeast,0.8153,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.79866,0.72491
+173,Undecided,Female,69,65+,White,Other,Southwest,0.6826,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.79451,0.66843
+174,Clinton,Male,70,65+,White,Other,Bay Area,0.9628,High (>85%),1,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.93047,0.91316
+175,Clinton,Female,60,45 to 64,White,Democrat,Bay Area,0.9935,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.00696,1.00366
+176,Trump,Male,69,65+,White,Republican,Central,0.9737,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.36061,1.34273
+177,Trump,Male,80,65+,White,Republican,Bay Area,0.9973,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.09828,1.0968
+178,Clinton,Female,50,45 to 64,Black,Democrat,Southwest,0.9592,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.01253,0.99187
+179,Clinton,Male,86,65+,Black,Democrat,North/Panhandle,0.9944,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.81941,0.81711
+180,Clinton,Female,60,45 to 64,White,Other,Central,0.9781,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.3137,1.29932
+181,Clinton,Female,67,65+,Black,Democrat,Bay Area,0.9925,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,1.20724,1.2027
+182,Trump,Female,41,30 to 44,White,Republican,North/Panhandle,0.9904,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.11755,1.1122
+183,Clinton,Female,64,45 to 64,White,Democrat,North/Panhandle,0.9638,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.81943,0.8046
+184,Clinton,Female,87,65+,White,Other,Bay Area,0.9334,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.11557,1.0784
+185,Clinton,Male,61,45 to 64,Black,Other,Central,0.3829,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.72565,1.19324
+186,Trump,Male,89,65+,White,Republican,Central,0.4109,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.88025,1.3264
+187,Johnson,Male,71,65+,White,Democrat,Bay Area,0.9956,High (>85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.88356,0.88162
+188,Trump,Male,45,45 to 64,White,Republican,North/Panhandle,0.2724,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Somewhat likely,1.17403,0.74691
+189,Trump,Female,72,65+,White,Other,North/Panhandle,0.9704,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.90782,0.89437
+190,Trump,Female,49,45 to 64,White,Republican,Central,0.9215,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,0,Not at all likely,1.55063,0.71449
+191,Trump,Male,39,30 to 44,White,Other,Central,0.5831,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.97039,0.7681
+192,Stein,Female,77,65+,White,Democrat,North/Panhandle,0.9715,High (>85%),1,0,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.86204,0.84978
+193,Won't vote,Male,52,45 to 64,White,Other,Central,0.9554,High (>85%),1,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,0,Not very likely,1.09573,0.52341
+194,Clinton,Female,89,65+,White,Other,Central,0.941,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.38202,1.34126
+195,Trump,Female,77,65+,Other,Republican,Central,0.9622,High (>85%),1,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,1.20192,1.17922
+196,Trump,Male,64,45 to 64,White,Republican,Central,0.9963,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.29335,1.29099
+197,Clinton,Female,63,45 to 64,White,Democrat,North/Panhandle,0.9963,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.81943,0.81793
+198,Clinton,Male,52,45 to 64,White,Democrat,North/Panhandle,0.9943,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.68346,0.68152
+199,Johnson,Female,33,30 to 44,Black,Other,North/Panhandle,0.993,High (>85%),1,0,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,1.07899,1.07524
+200,Trump,Male,81,65+,White,Republican,Bay Area,0.9946,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.09828,1.09532
+201,Johnson,Male,31,30 to 44,Black,Republican,North/Panhandle,0.9825,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.06227,1.05297
+202,Johnson,Male,25,18 to 29,Hispanic,Democrat,Southeast,0.2677,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Don't know,0.98374,0.62356
+203,Clinton,Female,33,30 to 44,Other,Other,North/Panhandle,0.8901,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,0.69759,0.65926
+204,Undecided,Female,27,18 to 29,Hispanic,Other,Southwest,0.5504,Middle (50-85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Not very likely,0.60197,0.16565
+205,Clinton,Female,54,45 to 64,Black,Democrat,Bay Area,0.2681,Low (<50%),0,0,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.58585,1.0055
+206,Trump,Male,25,18 to 29,Other,Other,Bay Area,0.2677,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.82761,0.52459
+207,Won't vote,Male,23,18 to 29,Hispanic,Other,Southeast,0.6182,Middle (50-85%),1,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Not at all likely,0.60511,0.18704
+208,Clinton,Male,42,30 to 44,Hispanic,Democrat,Central,0.6356,Middle (50-85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.79922,0.65359
+209,Clinton,Female,22,18 to 29,Hispanic,Democrat,North/Panhandle,0.8879,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.65314,0.61654
+210,Stein,Female,40,30 to 44,Other,Other,Central,0.9244,High (>85%),1,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.06199,1.02182
+211,Other,Female,63,45 to 64,White,Republican,Bay Area,0.9899,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.25167,1.24534
+212,Clinton,Male,60,45 to 64,Black,Democrat,North/Panhandle,0.9962,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.7789,0.77741
+213,Clinton,Female,58,45 to 64,Black,Democrat,Southeast,0.5997,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Almost certain,0.985,0.29533
+214,Clinton,Male,68,65+,Other,Democrat,Central,0.6995,Middle (50-85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.65099,0.55319
+215,Johnson,Male,43,30 to 44,Hispanic,Other,Bay Area,0.2665,Low (<50%),0,0,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Independent/Other,1,Almost certain,1.16312,0.73653
+216,Won't vote,Male,39,30 to 44,Hispanic,Democrat,Southeast,0.5957,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Cuban,"Nonwhite, college grad",Republican,0,Don't know,0.68602,0.20432
+217,Trump,Male,52,45 to 64,Other,Other,Central,0.9098,High (>85%),1,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.80733,0.77091
+218,Stein,Female,25,18 to 29,Hispanic,Democrat,Bay Area,0.2677,Low (<50%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,0,Almost certain,1.10914,0.14848
+219,Trump,Male,37,30 to 44,White,Other,North/Panhandle,0.2618,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.09129,0.68849
+220,Clinton,Female,22,18 to 29,Hispanic,Other,Southeast,0.228,Low (<50%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Somewhat likely,1.24206,0.14157
+221,Other,Male,24,18 to 29,White,Other,Bay Area,0.5645,Middle (50-85%),1,0,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,0,Somewhat likely,0.65609,0.18518
+222,Clinton,Male,50,45 to 64,Other,Democrat,Southwest,0.9069,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.546,0.52058
+223,Trump,Female,55,45 to 64,White,Other,Southeast,0.7428,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.9102,0.79315
+224,Johnson,Female,68,65+,White,Other,Southwest,0.719,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.79451,0.68287
+225,Undecided,Female,52,45 to 64,Other,Democrat,Central,0.2437,Low (<50%),0,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Not very likely,1.27017,0.15478
+226,Clinton,Male,66,65+,White,Other,Central,0.2217,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Very likely,1.59295,0.17662
+227,Clinton,Female,38,30 to 44,Hispanic,Democrat,Southeast,0.9347,High (>85%),1,1,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,1.01896,0.9857
+228,Clinton,Female,25,18 to 29,Black,Democrat,Southeast,0.6437,Middle (50-85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.9052,0.74394
+229,Undecided,Female,38,30 to 44,Black,Democrat,Bay Area,0.6547,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,1.01631,0.84084
+230,Clinton,Male,59,45 to 64,Other,Democrat,Southwest,0.9153,High (>85%),1,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.546,0.52289
+231,Trump,Male,53,45 to 64,White,Republican,Bay Area,0.9618,High (>85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.04399,1.02403
+232,Clinton,Male,30,30 to 44,Other,Democrat,Bay Area,0.2384,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.93826,0.58097
+233,Johnson,Male,22,18 to 29,White,Other,Southeast,0.228,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,0,Not very likely,1.19443,0.13614
+234,Trump,Female,21,18 to 29,White,Republican,North/Panhandle,0.3895,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.29355,0.89871
+235,Trump,Male,73,65+,White,Democrat,North/Panhandle,0.8368,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.58038,0.53303
+236,Undecided,Female,57,45 to 64,Black,Democrat,North/Panhandle,0.9291,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Somewhat likely,0.93385,0.43383
+237,Clinton,Female,74,65+,Hispanic,Democrat,Southeast,0.9897,High (>85%),1,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Almost certain,0.97702,0.972
+238,Johnson,Male,27,18 to 29,Other,Democrat,North/Panhandle,0.5504,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Cuban,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.37355,0.28957
+239,Clinton,Female,57,45 to 64,White,Democrat,Bay Area,0.9041,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.00696,0.95867
+240,Clinton,Male,41,30 to 44,Other,Other,Southeast,0.6159,Middle (50-85%),1,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Somewhat likely,0.61371,0.49584
+241,Undecided,Male,60,45 to 64,Hispanic,Other,Bay Area,0.3025,Low (<50%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.06011,0.6904
+242,Clinton,Male,28,18 to 29,Hispanic,Other,Central,0.2417,Low (<50%),0,0,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,0,Not very likely,1.20692,0.14583
+243,Johnson,Male,53,45 to 64,White,Other,Central,0.9056,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.09573,1.04401
+244,Clinton,Male,29,18 to 29,White,Democrat,North/Panhandle,0.9828,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.62809,0.62271
+245,Clinton,Female,55,45 to 64,Hispanic,Other,Southeast,0.7139,Middle (50-85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.78945,0.67653
+246,Trump,Male,56,45 to 64,White,Republican,North/Panhandle,0.8166,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.68575,0.62286
+247,Clinton,Female,90,65+,White,Democrat,Bay Area,0.9693,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.05932,1.04305
+248,Clinton,Male,52,45 to 64,White,Republican,Central,0.3838,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.7873000000000001,1.23667
+249,Trump,Male,72,65+,White,Republican,North/Panhandle,0.9955,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.89375,0.89175
+250,Johnson,Female,62,45 to 64,White,Republican,North/Panhandle,0.9943,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.01857,1.01567
+251,Clinton,Female,53,45 to 64,Black,Democrat,Bay Area,0.7511,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.9263,0.81103
+252,Trump,Female,47,45 to 64,White,Republican,Bay Area,0.9955,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.25167,1.24888
+253,Clinton,Male,51,45 to 64,Other,Other,Bay Area,0.9663,High (>85%),1,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.65168,0.6407
+254,Undecided,Female,79,65+,White,Other,Bay Area,0.8391,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.90047,0.82804
+255,Johnson,Female,29,18 to 29,White,Other,North/Panhandle,0.8716,High (>85%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.79302,0.7421
+256,Trump,Male,68,65+,White,Republican,Central,0.9956,High (>85%),1,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Republican,1,Almost certain,1.36061,1.35759
+257,Trump,Female,58,45 to 64,White,Democrat,Central,0.7413,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.00694,0.8767
+258,Johnson,Male,66,65+,White,Democrat,Central,0.9458,High (>85%),1,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.09459,1.06495
+259,Johnson,Female,62,45 to 64,White,Democrat,Central,0.9688,High (>85%),1,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.24747,1.22803
+260,Clinton,Female,63,45 to 64,Black,Democrat,North/Panhandle,0.9965,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.93385,0.9322
+261,Trump,Male,60,45 to 64,White,Other,Central,0.8169,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.88445,0.80348
+262,Trump,Female,67,65+,White,Democrat,Central,0.9891,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.31235,1.30519
+263,Clinton,Male,78,65+,White,Other,Central,0.9916,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.15271,1.14787
+264,Trump,Female,47,45 to 64,Other,Other,North/Panhandle,0.9707,High (>85%),1,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.63581,0.62649
+265,Trump,Male,54,45 to 64,White,Republican,North/Panhandle,0.9907,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.84957,0.84561
+266,Trump,Female,36,30 to 44,White,Republican,Central,0.3488,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,2.35108,1.58558
+267,Johnson,Male,36,30 to 44,White,Republican,North/Panhandle,0.7359,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.75239,0.65305
+268,Trump,Male,57,45 to 64,White,Republican,North/Panhandle,0.9949,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.84957,0.84738
+269,Johnson,Female,71,65+,White,Republican,Southwest,0.9958,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.16182,1.1594
+270,Trump,Male,41,30 to 44,White,Republican,North/Panhandle,0.9919,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.93212,0.92833
+271,Trump,Female,71,65+,White,Other,North/Panhandle,0.8168,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.73277,0.66563
+272,Trump,Female,67,65+,White,Republican,North/Panhandle,0.9895,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.07154,1.0659
+273,Trump,Female,66,65+,White,Republican,North/Panhandle,0.9654,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.07154,1.05299
+274,Stein,Female,70,65+,White,Other,North/Panhandle,0.7899,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.73277,0.6558
+275,Trump,Female,57,45 to 64,White,Republican,Bay Area,0.9765,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.25167,1.23698
+276,Trump,Female,73,65+,White,Republican,Bay Area,0.9958,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.31677,1.31399
+277,Trump,Female,42,30 to 44,White,Other,Bay Area,0.7915,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.93913,0.84123
+278,Trump,Female,45,45 to 64,White,Republican,Bay Area,0.8278,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.01033,0.92335
+279,Clinton,Male,88,65+,White,Other,Bay Area,0.9108,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.93047,0.88898
+280,Clinton,Female,66,65+,White,Republican,Bay Area,0.9944,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.31677,1.31308
+281,Clinton,Female,75,65+,White,Democrat,Bay Area,0.9952,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.05932,1.0568
+282,Trump,Male,39,30 to 44,White,Republican,Bay Area,0.6106,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.92458,0.74455
+283,Trump,Female,54,45 to 64,White,Republican,Bay Area,0.996,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.25167,1.24915
+284,Trump,Female,73,65+,Other,Other,Bay Area,0.3045,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Very likely,1.13586,0.17293
+285,Trump,Male,76,65+,White,Democrat,Bay Area,0.9915,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.88356,0.87979
+286,Johnson,Female,51,45 to 64,White,Democrat,Bay Area,0.9957,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.00696,1.00478
+287,Trump,Female,73,65+,White,Democrat,Bay Area,0.9953,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.05932,1.05684
+288,Trump,Male,61,45 to 64,White,Republican,Bay Area,0.9962,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.04399,1.04203
+289,Trump,Male,90,65+,White,Republican,Bay Area,0.9945,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.09828,1.09526
+290,Johnson,Female,65,65+,White,Other,Bay Area,0.2232,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.54162,0.94287
+291,Trump,Female,68,65+,White,Democrat,Bay Area,0.6954,Middle (50-85%),1,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.85507,0.72486
+292,Trump,Male,90,65+,White,Republican,Bay Area,0.9941,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.09828,1.09505
+293,Trump,Female,77,65+,White,Republican,Bay Area,0.9946,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.31677,1.3132
+294,Undecided,Male,65,65+,White,Democrat,Bay Area,0.9927,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.88356,0.88035
+295,Clinton,Female,55,45 to 64,White,Republican,Bay Area,0.9962,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.25167,1.24932
+296,Clinton,Female,61,45 to 64,Other,Democrat,North/Panhandle,0.7884,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.48734,0.43577
+297,Clinton,Female,52,45 to 64,Hispanic,Democrat,Bay Area,0.2731,Low (<50%),0,0,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,1.20692,0.76824
+298,Undecided,Female,47,45 to 64,White,Democrat,Bay Area,0.9939,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.00696,1.00387
+299,Undecided,Female,62,45 to 64,Black,Democrat,Bay Area,0.9969,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,1.14757,1.14577
+300,Clinton,Female,50,45 to 64,White,Democrat,Bay Area,0.9662,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.00696,0.98993
+301,Undecided,Male,38,30 to 44,White,Republican,Bay Area,0.76,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.92458,0.81361000000000006
+302,Trump,Male,31,30 to 44,White,Other,Bay Area,0.5526,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.7833,0.60806
+303,Clinton,Female,69,65+,White,Republican,Bay Area,0.994,High (>85%),1,1,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Already voted,1.31677,1.31285
+304,Trump,Female,60,45 to 64,White,Republican,Bay Area,0.9925,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.25167,1.24699
+305,Undecided,Female,53,45 to 64,White,Democrat,North/Panhandle,0.993,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Somewhat likely,0.81943,0.40685
+306,Trump,Female,57,45 to 64,White,Republican,North/Panhandle,0.9948,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.01857,1.01591
+307,Johnson,Female,78,65+,White,Other,North/Panhandle,0.949,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.90782,0.88469
+308,Johnson,Female,56,45 to 64,White,Democrat,North/Panhandle,0.9931,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.81943,0.81661
+309,Trump,Female,71,65+,White,Democrat,North/Panhandle,0.996,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.86204,0.86034
+310,Trump,Female,58,45 to 64,White,Republican,North/Panhandle,0.9941,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.01857,1.01555
+311,Trump,Female,43,30 to 44,Other,Republican,North/Panhandle,0.6161,Middle (50-85%),1,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Republican,0,Don't know,0.66464,0.20476
+312,Clinton,Female,84,65+,White,Republican,Central,0.9937,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.63127,1.62615
+313,Trump,Female,36,30 to 44,White,Other,North/Panhandle,0.4486,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.30838,0.94767
+314,Clinton,Male,67,65+,White,Other,Bay Area,0.993,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.93047,0.92723
+315,Trump,Male,78,65+,White,Republican,North/Panhandle,0.9938,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.89375,0.89096
+316,Trump,Male,59,45 to 64,White,Republican,Central,0.8324,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.04397,0.95647
+317,Clinton,Male,69,65+,Black,Democrat,Central,0.9959,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.24744,1.24489
+318,Clinton,Female,80,65+,White,Democrat,Central,0.9973,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.31235,1.31055
+319,Won't vote,Male,58,45 to 64,White,Republican,Central,0.9868,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Not at all likely,1.29335,0.63816
+320,Trump,Male,45,45 to 64,White,Other,Central,0.9386,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.09573,1.0621
+321,Trump,Male,55,45 to 64,White,Republican,Bay Area,0.9966,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.04399,1.04223
+322,Trump,Male,36,30 to 44,White,Republican,Central,0.99,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.41902,1.4119
+323,Trump,Male,60,45 to 64,White,Other,Central,0.9375,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.09573,1.06151
+324,Trump,Male,65,65+,White,Republican,North/Panhandle,0.9935,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.89375,0.89082
+325,Clinton,Female,79,65+,White,Democrat,North/Panhandle,0.8316,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,0.69583,0.63725
+326,Trump,Male,81,65+,White,Other,North/Panhandle,0.9668,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.75718,0.74462
+327,Trump,Female,52,45 to 64,White,Republican,North/Panhandle,0.991,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.01857,1.01397
+328,Trump,Male,74,65+,White,Republican,Central,0.9818,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.36061,1.34819
+329,Clinton,Male,38,30 to 44,White,Democrat,North/Panhandle,0.9963,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.74988,0.74849
+330,Trump,Female,90,65+,White,Republican,Southeast,0.7103,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.13024,0.96654
+331,Trump,Male,59,45 to 64,White,Republican,Central,0.9476,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.29335,1.25947
+332,Trump,Female,55,45 to 64,White,Other,North/Panhandle,0.7901,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.69655,0.62345
+333,Trump,Female,30,30 to 44,White,Other,North/Panhandle,0.6779,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.76423,0.64114
+334,Undecided,Male,50,45 to 64,Hispanic,Republican,Southeast,0.7093,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,0,Don't know,0.77722,0.27563
+335,Undecided,Female,80,65+,White,Other,Central,0.8723,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.38202,1.29378
+336,Clinton,Female,84,65+,White,Democrat,Central,0.769,Middle (50-85%),1,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,1.0593,0.93695
+337,Clinton,Female,61,45 to 64,White,Democrat,Bay Area,0.2527,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,0,Almost certain,1.39153,0.17584
+338,Undecided,Female,69,65+,White,Other,Central,0.8383,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Almost certain,1.11555,0.46756
+339,Undecided,Female,72,65+,White,Democrat,North/Panhandle,0.9957,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.86204,0.86021
+340,Clinton,Male,85,65+,Black,Democrat,Central,0.956,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.24744,1.22001
+341,Clinton,Female,70,65+,Black,Democrat,Central,0.9549,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.4956,1.46183
+342,Trump,Female,76,65+,White,Republican,Central,0.9957,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.6278
+343,Clinton,Male,40,30 to 44,White,Other,Central,0.3042,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.66135,1.08335
+344,Clinton,Female,57,45 to 64,Black,Democrat,North/Panhandle,0.2449,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.29051,0.80325
+345,Johnson,Male,32,30 to 44,White,Republican,Central,0.9937,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.41902,1.41453
+346,Clinton,Female,69,65+,White,Other,Central,0.9629,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.38202,1.35638
+347,Clinton,Female,79,65+,Other,Democrat,Central,0.7422,Middle (50-85%),1,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,0.78049,0.67988
+348,Clinton,Female,63,45 to 64,Black,Democrat,Central,0.9952,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.42167,1.41824
+349,Undecided,Female,33,30 to 44,Black,Democrat,Central,0.2493,Low (<50%),0,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,2.15553,1.34645
+350,Clinton,Female,76,65+,White,Democrat,Central,0.9958,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.31235,1.30961
+351,Johnson,Male,33,30 to 44,White,Other,Central,0.5701,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.97039,0.76182
+352,Trump,Male,51,45 to 64,White,Republican,Central,0.9564,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.29335,1.26517
+353,Trump,Male,80,65+,White,Republican,Central,0.9971,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.36061,1.35862
+354,Clinton,Female,61,45 to 64,Black,Democrat,Central,0.9938,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,1.42167,1.41723
+355,Undecided,Male,58,45 to 64,White,Republican,North/Panhandle,0.206,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,1.17403,0.70797
+356,Trump,Male,82,65+,White,Democrat,North/Panhandle,0.9906,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.71901,0.71564
+357,Trump,Female,70,65+,White,Republican,North/Panhandle,0.9962,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.07154,1.06951
+358,Undecided,Male,41,30 to 44,White,Republican,Southeast,0.7149,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.98317,0.84303
+359,Clinton,Female,66,65+,Black,Democrat,Southeast,0.9939,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.28376,1.27983
+360,Clinton,Female,64,45 to 64,White,Democrat,Southeast,0.8857,High (>85%),0,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.07077,1.00961
+361,Trump,Female,60,45 to 64,White,Republican,Southeast,0.9945,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.331,1.32731
+362,Trump,Male,67,65+,White,Republican,Southeast,0.9945,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.16789,1.16468
+363,Trump,Female,70,65+,White,Republican,Bay Area,0.9953,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.31677,1.31368
+364,Clinton,Female,72,65+,White,Democrat,Southeast,0.9962,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.12646,1.1243
+365,Clinton,Female,58,45 to 64,White,Democrat,Southeast,0.9936,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.07077,1.06737
+366,Clinton,Female,85,65+,Hispanic,Democrat,Southeast,0.9941,High (>85%),1,1,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Democrat,1,Almost certain,0.97702,0.97416
+367,Trump,Male,77,65+,Hispanic,Republican,Southeast,0.9963,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,1.01294,1.01108
+368,Trump,Male,52,45 to 64,Hispanic,Republican,Southeast,0.9683,High (>85%),0,1,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Republican,1,Almost certain,0.96287,0.94761
+369,Trump,Female,86,65+,Hispanic,Republican,Southeast,0.9945,High (>85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Already voted,1.21446,1.21114
+370,Trump,Male,63,45 to 64,Hispanic,Republican,Southeast,0.9723,High (>85%),1,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Republican,1,Almost certain,0.96287,0.94952
+371,Clinton,Female,88,65+,White,Democrat,Southeast,0.9936,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.12646,1.12287
+372,Trump,Female,54,45 to 64,Hispanic,Republican,Southeast,0.957,High (>85%),1,1,Hispanic,Bachelor's,College grad,Cuban,"Nonwhite, college grad",Republican,1,Very likely,1.15442,1.12961
+373,Undecided,Male,59,45 to 64,Black,Other,Southeast,0.7884,Middle (50-85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.86519,0.77367
+374,Trump,Male,44,30 to 44,Hispanic,Democrat,Southeast,0.9624,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,0.84989,0.83392
+375,Trump,Male,87,65+,Hispanic,Republican,Southeast,0.9926,High (>85%),1,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Republican,1,Almost certain,1.01294,1.00918
+376,Trump,Male,61,45 to 64,White,Republican,Southeast,0.9953,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.11016,1.10755
+377,Clinton,Male,35,30 to 44,Black,Democrat,Southeast,0.2497,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.54322,0.96426
+378,Clinton,Female,59,45 to 64,Other,Other,Southeast,0.9618,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.83083,0.81497
+379,Trump,Male,60,45 to 64,Hispanic,Republican,Southeast,0.9957,High (>85%),1,1,Hispanic,Bachelor's,College grad,Cuban,"Nonwhite, college grad",Democrat,1,Very likely,0.96287,0.96079
+380,Clinton,Female,76,65+,Hispanic,Democrat,Southwest,0.9712,High (>85%),1,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Very likely,0.81067,0.799
+381,Clinton,Male,52,45 to 64,Hispanic,Democrat,Southeast,0.9592,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.77462,0.75881
+382,Clinton,Female,55,45 to 64,Hispanic,Other,Southeast,0.8133,Middle (50-85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,0.78945,0.71575
+383,Trump,Female,34,30 to 44,Hispanic,Democrat,Southeast,0.363,Low (<50%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,0,Very likely,1.40812,0.2556
+384,Stein,Female,39,30 to 44,Other,Democrat,Southeast,0.7481,Middle (50-85%),1,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,0,Not very likely,0.6987,0.26133
+385,Stein,Female,64,45 to 64,Black,Democrat,Southeast,0.6556,Middle (50-85%),1,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,0,Somewhat likely,0.985,0.32286
+386,Won't vote,Female,48,45 to 64,White,Republican,Southeast,0.9149,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Not very likely,1.331,0.60884
+387,Clinton,Female,73,65+,Hispanic,Democrat,Southeast,0.6917,Middle (50-85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.78863,0.66705
+388,Stein,Female,32,30 to 44,Hispanic,Democrat,North/Panhandle,0.3303,Low (<50%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,0,Not very likely,1.07759,0.17798
+389,Clinton,Female,64,45 to 64,Other,Other,Southeast,0.9597,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.83083,0.81407
+390,Clinton,Male,45,45 to 64,Hispanic,Other,Southeast,0.3569,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.1273,0.76479
+391,Clinton,Female,32,30 to 44,Black,Democrat,Southeast,0.6983,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,1.08072,0.9177
+392,Trump,Male,30,30 to 44,Hispanic,Republican,Bay Area,0.2116,Low (<50%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,1.37289,0.83172
+393,Clinton,Male,56,45 to 64,White,Democrat,North/Panhandle,0.9886,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.68346,0.67958
+394,Trump,Female,67,65+,White,Democrat,Bay Area,0.958,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.05932,1.0371
+395,Trump,Male,38,30 to 44,Hispanic,Republican,Southeast,0.2476,Low (<50%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,1.4599,0.91067
+396,Undecided,Female,64,45 to 64,Hispanic,Republican,Southeast,0.9944,High (>85%),1,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Republican,1,Almost certain,1.15442,1.15118
+397,Trump,Male,73,65+,White,Republican,Southeast,0.8434,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.9427,0.86887
+398,Undecided,Female,91,65+,White,Democrat,Bay Area,0.6912,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.85507,0.72303
+399,Undecided,Female,55,45 to 64,White,Democrat,Bay Area,0.9752,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.00696,0.99448
+400,Clinton,Female,73,65+,White,Democrat,Bay Area,0.9968,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.05932,1.05764
+401,Clinton,Male,42,30 to 44,White,Other,Bay Area,0.9663,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.97041,0.95407
+402,Trump,Female,57,45 to 64,White,Other,Bay Area,0.9644,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.06042,1.04157
+403,Clinton,Female,76,65+,White,Republican,Bay Area,0.9947,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.31677,1.31331
+404,Trump,Female,91,65+,White,Democrat,Bay Area,0.9928,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.05932,1.05552
+405,Undecided,Female,71,65+,White,Democrat,Bay Area,0.7982,Middle (50-85%),1,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.85507,0.76878
+406,Trump,Male,62,45 to 64,White,Republican,Bay Area,0.9958,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Not at all likely,1.04399,1.04179
+407,Trump,Female,79,65+,White,Republican,Southwest,0.9756,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.16182,1.14763
+408,Trump,Female,86,65+,White,Republican,Central,0.9704,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.63127,1.60711
+409,Clinton,Female,71,65+,White,Democrat,Southwest,0.6335,Middle (50-85%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,0,Not at all likely,0.75445,0.23897
+410,Clinton,Female,69,65+,White,Democrat,Southwest,0.9786,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93467,0.92466
+411,Clinton,Female,67,65+,White,Democrat,North/Panhandle,0.9764,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.86204,0.85189
+412,Clinton,Female,67,65+,White,Other,North/Panhandle,0.812,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.73277,0.6639
+413,Clinton,Female,66,65+,Hispanic,Democrat,Bay Area,0.4411,Low (<50%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.26969,0.91488
+414,Clinton,Female,64,45 to 64,Other,Other,Southeast,0.8669,High (>85%),0,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.83083,0.77556
+415,Trump,Female,64,45 to 64,White,Other,Central,0.5454,Middle (50-85%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.0604,0.81938
+416,Trump,Female,62,45 to 64,White,Other,Bay Area,0.8856,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.06042,0.99976
+417,Trump,Female,57,45 to 64,White,Republican,Central,0.9755,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.55063,1.53167
+418,Clinton,Female,50,45 to 64,White,Other,Southwest,0.8796,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93564,0.8793
+419,Clinton,Female,43,30 to 44,Hispanic,Democrat,Central,0.5015,Low (<50%),0,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,1.64049,1.23163
+420,Clinton,Male,36,30 to 44,Other,Democrat,Bay Area,0.7361,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.54804,0.47572
+421,Clinton,Female,56,45 to 64,White,Other,Southwest,0.8351,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.75523,0.69296
+422,Clinton,Female,22,18 to 29,Hispanic,Other,Southeast,0.8162,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,0.72549,0.65882
+423,Stein,Female,38,30 to 44,White,Democrat,North/Panhandle,0.9776,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.89906,0.88897
+424,Johnson,Female,20,18 to 29,White,Other,Central,0.4717,Low (<50%),0,0,Hispanic,Postgrad,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,1.66836,1.22766
+425,Clinton,Female,20,18 to 29,Black,Democrat,Southeast,0.829,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,0.9052,0.82782
+426,Clinton,Female,20,18 to 29,Other,Democrat,Bay Area,0.4717,Low (<50%),0,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.94222,0.69333
+427,Clinton,Female,19,18 to 29,Other,Democrat,North/Panhandle,0.5315,Middle (50-85%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,0.44786,0.34294
+428,Clinton,Male,69,65+,White,Democrat,Central,0.9786,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.09459,1.08287
+429,Clinton,Male,70,65+,White,Republican,North/Panhandle,0.9035,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.89375,0.85062
+430,Stein,Male,67,65+,White,Other,Bay Area,0.804,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.75105,0.67746
+431,Clinton,Male,62,45 to 64,Hispanic,Other,Bay Area,0.5287,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Almost certain,0.61921,0.47331
+432,Trump,Male,61,45 to 64,White,Other,Southeast,0.5172,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.75918,0.57593
+433,Trump,Male,65,65+,White,Republican,Southwest,0.5434,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.7822,0.60363
+434,Undecided,Male,32,30 to 44,White,Other,Bay Area,0.4882,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,0,Somewhat likely,1.34103,0.32734
+435,Undecided,Male,21,18 to 29,Hispanic,Other,Bay Area,0.1051,Low (<50%),0,0,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Independent/Other,0,Not very likely,0.97423,0.05122
+436,Clinton,Male,21,18 to 29,Other,Democrat,North/Panhandle,0.8354,Middle (50-85%),0,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.37355,0.3428
+437,Trump,Male,34,30 to 44,White,Republican,Southeast,0.5007,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.68322,1.26302
+438,Clinton,Male,21,18 to 29,White,Other,Bay Area,0.1051,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.12324,0.62067
+439,Johnson,Male,20,18 to 29,White,Republican,Bay Area,0.9734,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.95941,0.94665
+440,Trump,Male,28,18 to 29,White,Other,North/Panhandle,0.9744,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,0.66144,0.65299
+441,Trump,Female,74,65+,White,Republican,Southwest,0.9809,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.16182,1.15071
+442,Clinton,Male,18,18 to 29,Black,Other,North/Panhandle,0.2545,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Republican,0,Very likely,1.0417,0.13254
+443,Clinton,Male,45,45 to 64,Hispanic,Democrat,Southeast,0.5176,Middle (50-85%),0,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Very likely,0.62526,0.47445
+444,Clinton,Female,46,45 to 64,Black,Democrat,Bay Area,0.5611,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.9263,0.723
+445,Johnson,Male,60,45 to 64,White,Republican,Bay Area,0.9843,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.04399,1.03578
+446,Clinton,Male,26,18 to 29,White,Other,Central,0.4662,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.39153,1.02012
+447,Clinton,Male,20,18 to 29,Black,Other,North/Panhandle,0.4717,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Very likely,1.0417,0.24568
+448,Clinton,Male,70,65+,White,Democrat,Southwest,0.9848,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.77959,0.77364
+449,Won't vote,Male,49,45 to 64,White,Other,Southeast,0.8411,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Not very likely,0.75918,0.31929
+450,Clinton,Male,36,30 to 44,Hispanic,Democrat,Southeast,0.4854,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,0,Almost certain,1.17448,0.28504
+451,Clinton,Female,28,18 to 29,Hispanic,Democrat,Central,0.8944,High (>85%),0,1,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Very likely,0.99432,0.94181
+452,Clinton,Female,24,18 to 29,Hispanic,Other,Central,0.4208,Low (<50%),0,0,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,1.44702,1.02797
+453,Trump,Male,66,65+,White,Republican,Southeast,0.8563,Middle (50-85%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.9427,0.87498
+454,Clinton,Male,35,30 to 44,White,Democrat,Bay Area,0.9055,High (>85%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.92149,0.87794
+455,Clinton,Male,28,18 to 29,White,Democrat,Central,0.9731,High (>85%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.95619,0.94333
+456,Stein,Male,21,18 to 29,Other,Other,Southeast,0.3895,Low (<50%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Not very likely,0.88005,0.1714
+457,Clinton,Female,49,45 to 64,Other,Democrat,Southeast,0.8411,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.63682,0.58624
+458,Clinton,Male,50,45 to 64,Hispanic,Democrat,Southeast,0.9763,High (>85%),0,1,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,0.77462,0.76545
+459,Clinton,Male,44,30 to 44,Black,Democrat,Bay Area,0.7788,Middle (50-85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.84768,0.75391
+460,Trump,Female,73,65+,White,Republican,Bay Area,0.9957,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.31677,1.31392
+461,Clinton,Female,52,45 to 64,Black,Other,Bay Area,0.6143,Middle (50-85%),1,0,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,0,Almost certain,0.97548,0.2996
+462,Johnson,Male,32,30 to 44,Hispanic,Democrat,Bay Area,0.9291,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.79924,0.77091
+463,Trump,Male,47,45 to 64,White,Democrat,Bay Area,0.9667,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.83988,0.8259
+464,Clinton,Female,63,45 to 64,Hispanic,Democrat,Bay Area,0.7627,Middle (50-85%),1,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,0.70497,0.62133
+465,Clinton,Female,59,45 to 64,White,Other,Central,0.8349,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.0604,0.97286
+466,Clinton,Male,48,45 to 64,White,Democrat,Bay Area,0.9934,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.83988,0.83711
+467,Undecided,Male,61,45 to 64,White,Democrat,Bay Area,0.8124,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.67794,0.61434
+468,Trump,Male,58,45 to 64,White,Republican,Bay Area,0.9932,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.04399,1.04045
+469,Undecided,Female,52,45 to 64,White,Republican,Bay Area,0.9953,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.25167,1.24873
+470,Clinton,Female,34,30 to 44,Black,Democrat,Bay Area,0.7109,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.01631,0.86938
+471,Clinton,Female,58,45 to 64,Black,Democrat,Bay Area,0.9917,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,1.14757,1.14282
+472,Trump,Female,41,30 to 44,White,Other,Bay Area,0.5918,Middle (50-85%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Very likely,0.93913,0.27788
+473,Trump,Female,61,45 to 64,White,Republican,Central,0.9958,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Already voted,1.55063,1.54737
+474,Clinton,Male,77,65+,White,Republican,Southwest,0.9957,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.96904,0.96694
+475,Clinton,Female,59,45 to 64,White,Democrat,Southwest,0.9943,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.88847,0.88594
+476,Trump,Female,87,65+,White,Republican,Southwest,0.9258,High (>85%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.16182,1.11872
+477,Clinton,Female,39,30 to 44,White,Other,Southwest,0.9197,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.02655,0.98536
+478,Johnson,Female,55,45 to 64,White,Republican,Southwest,0.9969,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.10439,1.10267
+479,Trump,Female,67,65+,White,Republican,Southwest,0.9721,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.16182,1.1456
+480,Won't vote,Male,40,30 to 44,White,Other,Southwest,0.3822,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Not at all likely,1.18323,0.2261
+481,Trump,Male,51,45 to 64,White,Other,Southwest,0.446,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Almost certain,1.07844,0.24051
+482,Undecided,Female,41,30 to 44,White,Democrat,Southeast,0.9937,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.17482,1.17113
+483,Clinton,Female,82,65+,White,Democrat,Southeast,0.9898,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.12646,1.12071
+484,Clinton,Male,34,30 to 44,Black,Democrat,Southeast,0.996,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.11672,1.11449
+485,Trump,Male,53,45 to 64,White,Republican,Southeast,0.9945,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.11016,1.1071
+486,Trump,Female,69,65+,White,Republican,Southeast,0.9953,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.40022,1.39696
+487,Clinton,Female,52,45 to 64,White,Democrat,Southeast,0.9945,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,1.07077,1.06781
+488,Undecided,Male,49,45 to 64,Black,Democrat,Southeast,0.8021,Middle (50-85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,0.82156,0.74028
+489,Clinton,Female,84,65+,White,Democrat,Southeast,0.9938,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.12646,1.12296
+490,Clinton,Male,44,30 to 44,Hispanic,Republican,Southeast,0.9502,High (>85%),1,1,Hispanic,Bachelor's,College grad,Cuban,"Nonwhite, college grad",Independent/Other,1,Not at all likely,1.05643,1.03014
+491,Clinton,Male,57,45 to 64,White,Republican,Southeast,0.2408,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.53414,0.95177
+492,Clinton,Female,51,45 to 64,Hispanic,Democrat,Southeast,0.9605,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Somewhat likely,0.92872,0.91039
+493,Johnson,Female,30,30 to 44,White,Other,Southeast,0.7285,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.99865,0.86306
+494,Clinton,Female,75,65+,White,Republican,Southeast,0.9058,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.40022,1.33427
+495,Clinton,Male,84,65+,White,Democrat,Southeast,0.9529,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.93955,0.91743
+496,Clinton,Female,51,45 to 64,Hispanic,Democrat,Southeast,0.968,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.92872,0.91385
+497,Trump,Male,42,30 to 44,White,Republican,Southeast,0.9621,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.21803,1.19492
+498,Clinton,Female,56,45 to 64,White,Other,Southeast,0.773,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.9102,0.80688
+499,Johnson,Male,40,30 to 44,White,Other,Southeast,0.9432,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,0,Very likely,1.03192,0.48664
+500,Trump,Female,53,45 to 64,White,Republican,Southeast,0.9936,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.331,1.32672
+501,Trump,Male,48,45 to 64,White,Democrat,Southeast,0.7155,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.7209,0.61834
+502,Johnson,Female,90,65+,White,Republican,Southeast,0.9437,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.40022,1.36081
+503,Johnson,Female,60,45 to 64,White,Republican,Southeast,0.9962,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.331,1.32849
+504,Clinton,Male,90,65+,White,Democrat,Southeast,0.9904,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,0.93955,0.93503
+505,Clinton,Female,56,45 to 64,Black,Democrat,Southeast,0.9948,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.22029,1.21712
+506,Clinton,Female,80,65+,Hispanic,Democrat,Southeast,0.9972,High (>85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.97702,0.97567
+507,Clinton,Female,84,65+,White,Democrat,Southeast,0.9784,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Somewhat likely,1.12646,1.11431
+508,Clinton,Male,83,65+,White,Republican,Southeast,0.995,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.16789,1.16497
+509,Stein,Female,60,45 to 64,White,Other,Southeast,0.6979,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Somewhat likely,0.9102,0.31761
+510,Clinton,Male,87,65+,Black,Democrat,Southeast,0.9897,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.07075,1.06521
+511,Clinton,Female,65,65+,White,Other,Southeast,0.9663,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.18627,1.16628
+512,Johnson,Female,59,45 to 64,White,Other,Southeast,0.3047,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.55829,1.01653
+513,Trump,Female,80,65+,White,Republican,Southeast,0.9975,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.40022,1.39844
+514,Clinton,Male,64,45 to 64,Hispanic,Democrat,Southeast,0.9664,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.77462,0.7616
+515,Clinton,Male,63,45 to 64,White,Democrat,Southeast,0.9958,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.89311,0.89124
+516,Trump,Female,55,45 to 64,White,Republican,Southeast,0.9962,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.331,1.32848
+517,Clinton,Female,54,45 to 64,Other,Other,Southeast,0.7258,Middle (50-85%),1,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,0.67063,0.57868
+518,Clinton,Male,47,45 to 64,White,Democrat,Southeast,0.9706,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.89311,0.87997
+519,Clinton,Female,69,65+,White,Democrat,Central,0.9949,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.31235,1.30901
+520,Clinton,Male,45,45 to 64,White,Democrat,Southeast,0.996,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.89311,0.89131
+521,Trump,Female,65,65+,White,Republican,Central,0.9265,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.5713
+522,Clinton,Female,70,65+,White,Democrat,Central,0.9942,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.31235,1.30857
+523,Clinton,Male,43,30 to 44,Other,Other,Southeast,0.9427,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.76031,0.73853
+524,Trump,Male,60,45 to 64,White,Other,Central,0.2783,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.5142,0.96781
+525,Clinton,Male,36,30 to 44,Hispanic,Democrat,Bay Area,0.7341,Middle (50-85%),0,1,Hispanic,Postgrad,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,0.64513,0.55935
+526,Stein,Female,35,30 to 44,Hispanic,Democrat,North/Panhandle,0.7182,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.62943,0.54074
+527,Clinton,Female,39,30 to 44,Black,Democrat,Central,0.9923,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.5598,1.55376
+528,Stein,Male,34,30 to 44,White,Democrat,Central,0.7407,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Somewhat likely,0.92147,0.34127999999999997
+529,Johnson,Female,32,30 to 44,White,Democrat,Bay Area,0.9485,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,1.1048,1.07634
+530,Trump,Male,40,30 to 44,White,Republican,Central,0.8216,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.14542,1.04325
+531,Clinton,Female,30,30 to 44,Hispanic,Democrat,Southeast,0.7696,Middle (50-85%),0,1,Hispanic,Postgrad,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,0.82249,0.72773
+532,Clinton,Male,58,45 to 64,Hispanic,Democrat,Central,0.9899,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.90244,0.89787
+533,Clinton,Male,59,45 to 64,White,Democrat,Central,0.9943,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.04049,1.03755
+534,Won't vote,Female,29,18 to 29,Black,Democrat,Central,0.7585,Middle (50-85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,0,Don't know,1.05458,0.39993
+535,Undecided,Male,47,45 to 64,Black,Democrat,Central,0.9629,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,1.18577,1.16381
+536,Clinton,Male,81,65+,White,Other,Central,0.9643,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Very likely,1.15271,0.55576
+537,Trump,Female,59,45 to 64,White,Republican,Central,0.9946,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.55063,1.54643
+538,Trump,Male,61,45 to 64,White,Republican,Central,0.9951,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.29335,1.29019
+539,Clinton,Female,41,30 to 44,Black,Democrat,Central,0.718,Middle (50-85%),1,0,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,0,Somewhat likely,1.25905,0.45202
+540,Trump,Female,65,65+,White,Republican,Central,0.3491,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,2.2543,1.52061
+541,Clinton,Male,60,45 to 64,White,Democrat,Central,0.9934,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.04049,1.03706
+542,Clinton,Female,49,45 to 64,White,Republican,Central,0.9718,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.55063,1.52875
+543,Clinton,Female,57,45 to 64,Black,Democrat,Central,0.9888,High (>85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,1.42167,1.41373
+544,Johnson,Male,35,30 to 44,White,Other,Central,0.8051,Middle (50-85%),1,0,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,0,Somewhat likely,0.97039,0.39066
+545,Trump,Female,90,65+,White,Republican,Central,0.9947,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.62694
+546,Clinton,Female,71,65+,White,Democrat,Bay Area,0.9964,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.05932,1.05743
+547,Trump,Male,59,45 to 64,White,Democrat,Bay Area,0.9952,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.83988,0.83787
+548,Clinton,Male,71,65+,White,Democrat,Bay Area,0.9965,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.88356,0.88201
+549,Clinton,Male,42,30 to 44,White,Democrat,Bay Area,0.8025,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.74381,0.67034
+550,Trump,Female,46,45 to 64,White,Republican,Bay Area,0.9952,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.25167,1.24867
+551,Trump,Male,58,45 to 64,White,Republican,Bay Area,0.9905,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.04399,1.03901
+552,Johnson,Male,35,30 to 44,White,Democrat,Bay Area,0.9937,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.92149,0.91858
+553,Trump,Male,31,30 to 44,White,Republican,Bay Area,0.957,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.14544,1.12081
+554,Johnson,Male,31,30 to 44,Hispanic,Other,Bay Area,0.6848,Middle (50-85%),1,1,Hispanic,Postgrad,College grad,Puerto Rican,"Nonwhite, college grad",Independent/Other,1,Very likely,0.67938,0.5723
+555,Clinton,Female,50,45 to 64,White,Republican,Southeast,0.9316,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.331,1.28546
+556,Trump,Male,39,30 to 44,White,Other,Bay Area,0.5771,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.7833,0.61768
+557,Trump,Male,75,65+,White,Republican,Bay Area,0.9929,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.09828,1.09439
+558,Undecided,Female,74,65+,White,Other,Bay Area,0.8961,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.11557,1.05763
+559,Clinton,Female,71,65+,Other,Other,Bay Area,0.6335,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.66347,0.54188
+560,Johnson,Female,56,45 to 64,White,Democrat,North/Panhandle,0.8655,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.81943,0.76432
+561,Clinton,Female,36,30 to 44,Hispanic,Other,Southeast,0.5451,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.86616,0.66916
+562,Trump,Female,25,18 to 29,White,Republican,Southeast,0.5627,Middle (50-85%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,0,Not at all likely,0.98732,0.27778
+563,Clinton,Male,39,30 to 44,White,Democrat,Bay Area,0.512,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.74381,0.56232
+564,Clinton,Female,20,18 to 29,Black,Democrat,Southeast,0.5315,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.9052,0.69315
+565,Stein,Female,22,18 to 29,Other,Other,Central,0.5096,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Not at all likely,1.22924,0.3132
+566,Trump,Female,19,18 to 29,White,Republican,Central,0.5315,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.15025,0.88079
+567,Johnson,Male,88,65+,White,Republican,Central,0.4485,Low (<50%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.88025,1.36178
+568,Trump,Male,83,65+,White,Republican,Bay Area,0.9756,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.09828,1.0849
+569,Trump,Male,70,65+,White,Republican,Central,0.9855,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.36061,1.35075
+570,Clinton,Female,21,18 to 29,Black,Democrat,Southeast,0.1299,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Very likely,1.54973,0.10065
+571,Clinton,Male,46,45 to 64,White,Other,Bay Area,0.5611,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.71393,0.55724
+572,Johnson,Male,37,30 to 44,Black,Other,Southeast,0.5552,Middle (50-85%),0,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.94926,0.73812
+573,Trump,Male,43,30 to 44,White,Republican,Bay Area,0.9813,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Already voted,1.14544,1.13472
+574,Clinton,Male,34,30 to 44,Hispanic,Republican,Bay Area,0.5603,Middle (50-85%),0,0,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.80191,0.6256
+575,Clinton,Male,31,30 to 44,Hispanic,Democrat,Southeast,0.4934,Low (<50%),0,1,Hispanic,Postgrad,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,1.17448,0.87701
+576,Other,Male,29,18 to 29,Hispanic,Other,North/Panhandle,0.8439,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.46308,0.42692
+577,Clinton,Male,24,18 to 29,Hispanic,Democrat,Central,0.48,Low (<50%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,1.14607,0.8481
+578,Trump,Male,20,18 to 29,White,Democrat,Central,0.5315,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.77182,0.59101
+579,Clinton,Male,21,18 to 29,Black,Other,Southwest,0.4477,Low (<50%),0,0,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.12946,0.81757
+580,Clinton,Male,21,18 to 29,Hispanic,Democrat,Southeast,0.1299,Low (<50%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Not very likely,0.98374,0.06389
+581,Trump,Male,19,18 to 29,White,Other,Central,0.5315,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,0,Very likely,0.8128,0.21599
+582,Clinton,Male,18,18 to 29,White,Other,Bay Area,0.2545,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.12324,0.70453
+583,Johnson,Male,21,18 to 29,White,Republican,Bay Area,0.8596,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.77442,0.72005
+584,Undecided,Male,66,65+,Hispanic,Other,Southeast,0.8449,Middle (50-85%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.6927,0.63897
+585,Undecided,Male,41,30 to 44,Hispanic,Other,Central,0.5331,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Don't know,0.84166,0.22435
+586,Trump,Male,63,45 to 64,White,Democrat,North/Panhandle,0.6174,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.55168,0.44614
+587,Johnson,Female,20,18 to 29,Black,Other,North/Panhandle,0.5315,Middle (50-85%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Don't know,0.7295,0.19386
+588,Johnson,Female,22,18 to 29,White,Republican,North/Panhandle,0.8495,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.75557,0.6987
+589,Trump,Male,68,65+,White,Other,North/Panhandle,0.9,High (>85%),0,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.75718,0.71934
+590,Undecided,Female,25,18 to 29,Black,Democrat,North/Panhandle,0.5627,Middle (50-85%),0,0,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.69273,0.54126
+591,Trump,Female,38,30 to 44,Hispanic,Republican,Southeast,0.992,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.2666,1.26152
+592,Johnson,Male,29,18 to 29,White,Republican,Bay Area,0.9928,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Not very likely,0.95941,0.47623
+593,Clinton,Female,64,45 to 64,White,Democrat,Southwest,0.9201,High (>85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.88847,0.85296
+594,Stein,Female,79,65+,White,Republican,Central,0.9797,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.61469
+595,Stein,Female,55,45 to 64,White,Other,Southwest,0.9061,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.93564,0.89172
+596,Clinton,Female,42,30 to 44,Hispanic,Democrat,Southeast,0.554,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.82249,0.63907
+597,Clinton,Female,25,18 to 29,Hispanic,Democrat,North/Panhandle,0.9814,High (>85%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.65314,0.64707
+598,Clinton,Female,23,18 to 29,White,Other,Central,0.5356,Middle (50-85%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.97449,0.74819
+599,Johnson,Female,23,18 to 29,Hispanic,Democrat,Central,0.897,High (>85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.99432,0.94311
+600,Clinton,Female,20,18 to 29,Hispanic,Other,Central,0.5315,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Republican,1,Almost certain,0.84521,0.64721
+601,Undecided,Male,71,65+,White,Other,Southeast,0.6335,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Very likely,0.79866,0.25297
+602,Undecided,Male,73,65+,Hispanic,Republican,North/Panhandle,0.6424,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Republican,0,Somewhat likely,0.62571,0.20099
+603,Trump,Male,67,65+,White,Other,Bay Area,0.4897,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.28583,0.95778
+604,Undecided,Male,68,65+,Black,Other,North/Panhandle,0.6238,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,0.69653,0.56551
+605,Clinton,Male,75,65+,White,Democrat,Central,0.4991,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.51264,1.13377
+606,Trump,Male,61,45 to 64,White,Democrat,Central,0.9114,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.04049,0.99437
+607,Clinton,Male,67,65+,White,Democrat,North/Panhandle,0.839,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.58038,0.53366
+608,Johnson,Male,62,45 to 64,White,Republican,North/Panhandle,0.915,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Somewhat likely,0.84957,0.38868
+609,Clinton,Male,60,45 to 64,Hispanic,Democrat,Southwest,0.9202,High (>85%),0,1,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Democrat,1,Almost certain,0.64273,0.61708
+610,Trump,Male,40,30 to 44,White,Republican,Bay Area,0.6158,Middle (50-85%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.92458,0.74696
+611,Undecided,Male,24,18 to 29,White,Other,North/Panhandle,0.8337,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.53391,0.48951
+612,Johnson,Male,23,18 to 29,Hispanic,Other,Bay Area,0.8623,High (>85%),0,0,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.70498,0.65644
+613,Undecided,Female,29,18 to 29,White,Democrat,Southeast,0.4988,Low (<50%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,1.35985,1.01907
+614,Clinton,Male,34,30 to 44,White,Democrat,North/Panhandle,0.9812,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.74988,0.74283
+615,Trump,Male,19,18 to 29,White,Republican,Central,0.5315,Middle (50-85%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.95939,0.73464
+616,Clinton,Female,54,45 to 64,Black,Democrat,Southeast,0.937,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.22029,1.18184
+617,Stein,Male,28,18 to 29,White,Democrat,Southeast,0.3367,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.13421,0.75803
+618,Undecided,Male,49,45 to 64,Hispanic,Other,North/Panhandle,0.7722,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.5039,0.44651
+619,Clinton,Male,50,45 to 64,Hispanic,Other,Southeast,0.7388,Middle (50-85%),1,1,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.65846,0.57247
+620,Clinton,Male,45,45 to 64,Black,Democrat,Southeast,0.6221,Middle (50-85%),1,0,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.82156,0.66632
+621,Undecided,Female,63,45 to 64,White,Republican,Bay Area,0.9953,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.25167,1.24873
+622,Undecided,Female,45,45 to 64,Hispanic,Democrat,Bay Area,0.9372,High (>85%),1,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,0,Somewhat likely,0.87337,0.40927
+623,Clinton,Male,55,45 to 64,Hispanic,Democrat,Southeast,0.6821,Middle (50-85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.62526,0.52589
+624,Stein,Female,29,18 to 29,Black,Democrat,Southeast,0.9801,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Somewhat likely,1.12143,0.54956
+625,Trump,Female,74,65+,White,Republican,Central,0.9938,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.63127,1.62621
+626,Clinton,Female,64,45 to 64,Black,Democrat,North/Panhandle,0.308,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,1.29051,0.84401
+627,Johnson,Male,31,30 to 44,White,Republican,Central,0.9113,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.41902,1.35606
+628,Undecided,Female,77,65+,White,Other,Bay Area,0.7299,Middle (50-85%),1,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Almost certain,0.90047,0.32864
+629,Johnson,Male,44,30 to 44,Hispanic,Other,Southwest,0.7543,Middle (50-85%),1,0,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,0,Very likely,0.59944,0.22608
+630,Trump,Female,52,45 to 64,White,Republican,North/Panhandle,0.9905,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,0,Somewhat likely,1.01857,0.50443
+631,Clinton,Female,47,45 to 64,Hispanic,Democrat,Southeast,0.9934,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.92872,0.92566
+632,Trump,Male,57,45 to 64,White,Republican,Central,0.992,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.29335,1.2882
+633,Clinton,Female,68,65+,White,Other,Southwest,0.9639,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.9843,0.96653
+634,Trump,Female,27,18 to 29,Black,Democrat,Southeast,0.9111,High (>85%),1,0,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,1.12143,1.07157
+635,Trump,Female,30,30 to 44,White,Republican,Central,0.9452,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.70131,1.65474
+636,Clinton,Female,28,18 to 29,White,Other,Bay Area,0.7189,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.78661,0.67605
+637,Clinton,Female,55,45 to 64,White,Democrat,Bay Area,0.9954,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.00696,1.00464
+638,Trump,Male,55,45 to 64,Other,Republican,Southeast,0.8334,Middle (50-85%),1,0,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,0.66024,0.60526
+639,Clinton,Male,27,18 to 29,Black,Other,Bay Area,0.644,Middle (50-85%),1,1,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Very likely,0.7477,0.61461
+640,Clinton,Male,38,30 to 44,White,Democrat,Southeast,0.8069,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.79095,0.71458
+641,Trump,Female,48,45 to 64,Other,Republican,Central,0.9898,High (>85%),1,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,1.14251,1.13667
+642,Stein,Male,39,30 to 44,Black,Democrat,Southeast,0.2174,Low (<50%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Somewhat likely,1.54322,0.16772
+643,Johnson,Male,30,30 to 44,White,Republican,North/Panhandle,0.6843,Middle (50-85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.75239,0.63363
+644,Trump,Female,70,65+,White,Republican,North/Panhandle,0.2943,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,1.48078,0.95826
+645,Trump,Male,56,45 to 64,White,Republican,Central,0.7983,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.04397,0.93866
+646,Clinton,Female,71,65+,Black,Democrat,North/Panhandle,0.9955,High (>85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Somewhat likely,0.98242,0.98021
+647,Trump,Male,28,18 to 29,White,Republican,Southwest,0.9896,High (>85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.84652,0.84213
+648,Trump,Male,73,65+,White,Republican,Central,0.9954,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.36061,1.35751
+649,Trump,Male,49,45 to 64,White,Republican,Southeast,0.786,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.8961,0.80021
+650,Trump,Female,75,65+,White,Republican,Southeast,0.9918,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.40022,1.39449
+651,Johnson,Male,39,30 to 44,White,Republican,North/Panhandle,0.9895,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.93212,0.92721
+652,Undecided,Male,28,18 to 29,Black,Democrat,North/Panhandle,0.3202,Low (<50%),0,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.98918,0.65294
+653,Trump,Male,58,45 to 64,White,Other,Southwest,0.2202,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Somewhat likely,1.07844,0.11874
+654,Clinton,Female,75,65+,Other,Other,Central,0.9384,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.01827,0.9869
+655,Clinton,Female,42,30 to 44,White,Other,Bay Area,0.7205,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Somewhat likely,0.93913,0.33831
+656,Clinton,Female,69,65+,White,Democrat,Southwest,0.9914,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.93467,0.93065
+657,Clinton,Male,19,18 to 29,White,Democrat,Southeast,0.9158,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.82075,0.78619000000000006
+658,Clinton,Female,77,65+,White,Democrat,Southwest,0.9312,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93467,0.9025
+659,Trump,Female,80,65+,White,Republican,North/Panhandle,0.7461,Middle (50-85%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.86493,0.75513
+660,Clinton,Female,52,45 to 64,Black,Democrat,Southeast,0.9269,High (>85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.22029,1.17569
+661,Trump,Female,39,30 to 44,Other,Other,Central,0.5712,Middle (50-85%),0,1,Other,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Republican,1,Very likely,0.85722,0.67342
+662,Trump,Female,31,30 to 44,White,Other,Central,0.5529,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Somewhat likely,1.16344,0.32163
+663,Undecided,Female,33,30 to 44,Hispanic,Democrat,North/Panhandle,0.5742,Middle (50-85%),0,0,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.62943,0.49542
+664,Clinton,Female,18,18 to 29,Hispanic,Other,Central,0.3023,Low (<50%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.44702,0.94223
+665,Clinton,Male,65,65+,Other,Democrat,Southeast,0.6017,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Almost certain,0.55878,0.44751
+666,Trump,Male,54,45 to 64,Hispanic,Republican,Bay Area,0.6207,Middle (50-85%),0,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,0.73089,0.59228
+667,Clinton,Male,44,30 to 44,Black,Democrat,Central,0.6,Middle (50-85%),0,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.05014,0.84009
+668,Clinton,Male,44,30 to 44,White,Other,Central,0.2301,Low (<50%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.66135,1.02184
+669,Undecided,Male,18,18 to 29,Black,Democrat,Southeast,0.3023,Low (<50%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Almost certain,1.29259,0.19538
+670,Trump,Male,60,45 to 64,White,Other,Bay Area,0.6596,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.71393,0.59241
+671,Clinton,Female,19,18 to 29,Black,Democrat,North/Panhandle,0.5902,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.69273,0.55078
+672,Clinton,Female,30,30 to 44,Black,Democrat,Southeast,0.5831,Middle (50-85%),0,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,0,Very likely,1.08072,0.31508
+673,Clinton,Male,19,18 to 29,Other,Other,Southeast,0.5902,Middle (50-85%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Somewhat likely,0.51404,0.15169
+674,Clinton,Female,64,45 to 64,Hispanic,Democrat,Central,0.936,High (>85%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,1.08197,1.04733
+675,Johnson,Female,30,30 to 44,White,Other,Central,0.5831,Middle (50-85%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Not at all likely,1.16344,0.3392
+676,Trump,Male,26,18 to 29,Hispanic,Republican,Southeast,0.5848,Middle (50-85%),0,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Republican,1,Almost certain,0.71425,0.56598
+677,Johnson,Female,28,18 to 29,Other,Other,Southeast,0.5874,Middle (50-85%),0,0,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.6163,0.48916
+678,Clinton,Male,47,45 to 64,Black,Democrat,North/Panhandle,0.9618,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.7789,0.76404
+679,Clinton,Female,38,30 to 44,White,Democrat,Central,0.9937,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.36869,1.36435
+680,Johnson,Male,26,18 to 29,Hispanic,Democrat,Southeast,0.8828,High (>85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.71186,0.67016
+681,Clinton,Female,75,65+,Hispanic,Other,Southeast,0.9336,High (>85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.02889,0.99474
+682,Trump,Male,26,18 to 29,White,Republican,Southeast,0.2192,Low (<50%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.40986,0.85946
+683,Trump,Male,56,45 to 64,White,Republican,Central,0.9906,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.29335,1.2873000000000001
+684,Trump,Female,48,45 to 64,Black,Democrat,Southeast,0.2831,Low (<50%),0,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,0,Not very likely,1.68635,0.23874
+685,Clinton,Male,51,45 to 64,Black,Other,Southeast,0.9536,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,1.07185,1.047
+686,Undecided,Female,26,18 to 29,White,Democrat,Central,0.989,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.14641,1.14013
+687,Johnson,Male,27,18 to 29,White,Republican,Bay Area,0.9196,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.95941,0.92083
+688,Trump,Male,30,30 to 44,White,Democrat,Southeast,0.7478,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.79095,0.69121
+689,Clinton,Female,42,30 to 44,Hispanic,Other,North/Panhandle,0.2391,Low (<50%),0,0,Hispanic,Bachelor's,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Very likely,1.13481,0.70309
+690,Trump,Male,62,45 to 64,Black,Democrat,Southeast,0.7932,Middle (50-85%),1,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.82156,0.73663
+691,Clinton,Male,54,45 to 64,Hispanic,Democrat,Central,0.9508,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.90244,0.88023
+692,Clinton,Female,64,45 to 64,Hispanic,Other,Southeast,0.7592,Middle (50-85%),1,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.78945,0.69442
+693,Trump,Female,48,45 to 64,White,Other,Central,0.9138,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.3137,1.25707
+694,Clinton,Female,69,65+,Hispanic,Democrat,Southeast,0.3622,Low (<50%),0,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Almost certain,1.35016,0.91963
+695,Trump,Male,95,65+,White,Republican,Southwest,0.9856,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.96904,0.96208
+696,Clinton,Male,34,30 to 44,Black,Democrat,Southeast,0.9347,High (>85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.11672,1.08026
+697,Trump,Male,61,45 to 64,Other,Other,Bay Area,0.2562,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Not at all likely,0.90056,0.11537
+698,Won't vote,Male,35,30 to 44,Other,Democrat,Bay Area,0.243,Low (<50%),0,0,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Democrat,0,Not very likely,0.93826,0.114
+699,Undecided,Male,62,45 to 64,Black,Democrat,North/Panhandle,0.8016,Middle (50-85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,0,Very likely,0.62872,0.25198
+700,Clinton,Female,83,65+,White,Other,Central,0.198,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,0,Not very likely,1.90985,0.18909
+701,Clinton,Male,30,30 to 44,Black,Democrat,North/Panhandle,0.9826,High (>85%),1,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.85459,0.84716
+702,Trump,Male,64,45 to 64,White,Other,Central,0.9119,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.09573,1.04746
+703,Undecided,Male,71,65+,White,Democrat,Central,0.9888,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.09459,1.08849
+704,Undecided,Male,20,18 to 29,Other,Other,Bay Area,0.5902,Middle (50-85%),0,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.48341,0.38435
+705,Clinton,Female,54,45 to 64,Hispanic,Democrat,Bay Area,0.6207,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.70497,0.57126999999999994
+706,Clinton,Female,68,65+,White,Democrat,Southwest,0.6697,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.75445,0.62986
+707,Trump,Female,63,45 to 64,White,Republican,North/Panhandle,0.9393,High (>85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Very likely,1.01857,0.47837
+708,Clinton,Female,63,45 to 64,White,Democrat,North/Panhandle,0.9393,High (>85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.81943,0.79456
+709,Clinton,Female,64,45 to 64,White,Democrat,Central,0.936,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.24747,1.20752
+710,Trump,Female,58,45 to 64,Other,Other,Bay Area,0.5752,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.63066,0.49672
+711,Trump,Female,56,45 to 64,White,Republican,Southwest,0.9191,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.10439,1.05971
+712,Trump,Female,51,45 to 64,White,Republican,Southwest,0.931,High (>85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.10439,1.06627
+713,Undecided,Female,51,45 to 64,White,Democrat,Southwest,0.641,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.71716,0.58844
+714,Clinton,Female,52,45 to 64,Hispanic,Democrat,Central,0.9269,High (>85%),0,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,1.08197,1.04242
+715,Trump,Female,48,45 to 64,Hispanic,Other,Bay Area,0.5554,Middle (50-85%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.7424,0.57735
+716,Clinton,Female,46,45 to 64,Hispanic,Other,Southeast,0.6187,Middle (50-85%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.78945,0.63895
+717,Johnson,Female,43,30 to 44,White,Other,Southwest,0.907,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.02655,0.9788
+718,Clinton,Female,31,30 to 44,Other,Democrat,Southwest,0.9033,High (>85%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Not very likely,0.71823,0.68349
+719,Clinton,Female,29,18 to 29,Hispanic,Other,Southeast,0.5582,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Very likely,0.72549,0.20248
+720,Clinton,Female,23,18 to 29,White,Other,Central,0.5941,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.97449,0.77673
+721,Undecided,Female,18,18 to 29,Other,Other,Bay Area,0.2945,Low (<50%),0,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Very likely,0.99224,0.64223
+722,Clinton,Female,19,18 to 29,Hispanic,Republican,Southeast,0.5902,Middle (50-85%),0,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Democrat,0,Not very likely,0.85634,0.2527
+723,Trump,Male,70,65+,White,Democrat,Central,0.6666,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.88354,0.73627
+724,Trump,Male,70,65+,White,Republican,Central,0.6666,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.09827,0.9152
+725,Clinton,Male,66,65+,Hispanic,Democrat,Southeast,0.5601,Middle (50-85%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.65778,0.51309
+726,Clinton,Male,62,45 to 64,White,Democrat,Bay Area,0.6441,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.67794,0.55729
+727,Trump,Male,37,30 to 44,White,Republican,North/Panhandle,0.6131,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.75239,0.60682
+728,Trump,Male,37,30 to 44,White,Other,Bay Area,0.6131,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.7833,0.63175
+729,Stein,Female,45,45 to 64,White,Other,Southeast,0.6302,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.9102,0.74193
+730,Clinton,Male,22,18 to 29,Hispanic,Republican,Southeast,0.5596,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.71425,0.55698
+731,Trump,Male,23,18 to 29,White,Republican,Southwest,0.5941,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.68329,0.54463
+732,Undecided,Male,19,18 to 29,Black,Other,North/Panhandle,0.5902,Middle (50-85%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Very likely,0.60846,0.17955
+733,Clinton,Male,19,18 to 29,Hispanic,Democrat,Southwest,0.5902,Middle (50-85%),0,0,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,0,Very likely,0.47678,0.14069
+734,Clinton,Male,19,18 to 29,Hispanic,Democrat,Southeast,0.9129,High (>85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.71186,0.68085
+735,Won't vote,Male,19,18 to 29,White,Other,Southwest,0.5902,Middle (50-85%),0,0,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Not at all likely,0.57889,0.17083
+736,Clinton,Female,21,18 to 29,White,Democrat,Bay Area,0.5887,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Somewhat likely,0.74695,0.21986
+737,Undecided,Female,41,30 to 44,White,Other,Bay Area,0.5918,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93913,0.74744
+738,Clinton,Female,18,18 to 29,White,Democrat,Southeast,0.7659,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,0.79429,0.70133
+739,Undecided,Male,27,18 to 29,Hispanic,Other,Southeast,0.5253,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.60511,0.4615
+740,Clinton,Male,24,18 to 29,Black,Democrat,Central,0.5396,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.87959,0.6771
+741,Clinton,Female,48,45 to 64,White,Democrat,Southwest,0.9041,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.88847,0.84588
+742,Clinton,Male,31,30 to 44,White,Other,Southeast,0.5529,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.83295,0.64674
+743,Clinton,Female,49,45 to 64,White,Other,Southeast,0.6113,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.9102,0.73331
+744,Clinton,Female,37,30 to 44,Black,Democrat,Southeast,0.6131,Middle (50-85%),0,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,1.08072,0.87163
+745,Clinton,Male,19,18 to 29,Black,Other,Bay Area,0.5902,Middle (50-85%),0,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Very likely,0.7477,0.22064
+746,Clinton,Male,18,18 to 29,Hispanic,Democrat,Bay Area,0.3023,Low (<50%),0,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.92511,0.60239
+747,Clinton,Female,45,45 to 64,Hispanic,Democrat,Central,0.6338,Middle (50-85%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,0.87335,0.71343
+748,Clinton,Female,56,45 to 64,White,Other,Bay Area,0.6007,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.85596,0.68505
+749,Clinton,Female,76,65+,White,Other,Southeast,0.6327,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.95754,0.78168
+750,Trump,Male,19,18 to 29,Hispanic,Other,Bay Area,0.5902,Middle (50-85%),0,0,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.56905,0.45245
+751,Clinton,Female,57,45 to 64,Black,Democrat,Southeast,0.6019,Middle (50-85%),0,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.985,0.78893
+752,Stein,Male,24,18 to 29,White,Democrat,Bay Area,0.2249,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Not at all likely,1.06662,0.11993
+753,Trump,Female,24,18 to 29,White,Republican,North/Panhandle,0.6237,Middle (50-85%),1,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.75557,0.61342
+754,Clinton,Male,67,65+,White,Democrat,Bay Area,0.5985,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.71319,0.57002
+755,Clinton,Male,70,65+,White,Democrat,Central,0.991,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,1.09459,1.08967
+756,Stein,Female,24,18 to 29,White,Republican,North/Panhandle,0.6604,Middle (50-85%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.75557,0.62729
+757,Clinton,Female,51,45 to 64,Hispanic,Democrat,Southwest,0.706,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Very likely,0.62201,0.53056
+758,Trump,Male,25,18 to 29,White,Republican,Bay Area,0.992,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Very likely,0.95941,0.95555
+759,Clinton,Male,25,18 to 29,White,Democrat,Bay Area,0.6665,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.62301,0.51912
+760,Trump,Male,25,18 to 29,White,Republican,Central,0.3662,Low (<50%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.64251,1.12198
+761,Clinton,Female,58,45 to 64,White,Democrat,North/Panhandle,0.8787,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,0,Somewhat likely,0.81943,0.36002
+762,Trump,Male,45,45 to 64,White,Republican,Central,0.9886,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.29335,1.28599
+763,Clinton,Male,64,45 to 64,Other,Other,Southeast,0.3239,Low (<50%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,0,Don't know,0.95764,0.1551
+764,Trump,Female,55,45 to 64,Other,Republican,Central,0.9375,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.14251,1.10678
+765,Trump,Female,45,45 to 64,White,Republican,Bay Area,0.6792,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.01033,0.84827
+766,Clinton,Female,34,30 to 44,Hispanic,Other,Southeast,0.6643,Middle (50-85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.86616,0.72077
+767,Clinton,Female,24,18 to 29,White,Other,Bay Area,0.5891,Middle (50-85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.78661,0.625
+768,Clinton,Male,58,45 to 64,Hispanic,Democrat,Southwest,0.6236,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Cuban,"Nonwhite, college grad",Democrat,1,Almost certain,0.51881,0.42117
+769,Trump,Male,73,65+,White,Democrat,Southwest,0.9925,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.77959,0.77666
+770,Johnson,Female,29,18 to 29,White,Other,North/Panhandle,0.6072,Middle (50-85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.64012,0.51438
+771,Won't vote,Male,68,65+,Hispanic,Democrat,Southeast,0.9919,High (>85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,0,Not at all likely,0.8149,0.40414
+772,Clinton,Male,25,18 to 29,Hispanic,Democrat,Central,0.3543,Low (<50%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,0,Somewhat likely,1.14607,0.20302
+773,Clinton,Female,26,18 to 29,White,Democrat,Bay Area,0.7099,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.74695,0.6386
+774,Trump,Female,24,18 to 29,White,Republican,North/Panhandle,0.9829,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.93605,0.92806
+775,Trump,Male,58,45 to 64,White,Republican,Bay Area,0.919,High (>85%),1,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.04399,1.00169
+776,Trump,Male,82,65+,Hispanic,Republican,Southeast,0.9824,High (>85%),1,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Republican,1,Almost certain,1.01294,1.00405
+777,Clinton,Male,80,65+,Hispanic,Democrat,Central,0.994,High (>85%),1,0,Hispanic,Postgrad,College grad,Puerto Rican,"Nonwhite, college grad",Democrat,1,Almost certain,0.94938,0.94655
+778,Clinton,Male,23,18 to 29,Black,Other,North/Panhandle,0.6246,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.60846,0.49425
+779,Trump,Female,61,45 to 64,White,Other,Southeast,0.2844,Low (<50%),0,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,1.55829,1.00077
+780,Clinton,Male,58,45 to 64,Hispanic,Republican,Bay Area,0.9844,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Very likely,0.90549,0.89843
+781,Trump,Female,33,30 to 44,White,Other,Southwest,0.6052,Middle (50-85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,0,Very likely,0.82862,0.25073
+782,Trump,Female,22,18 to 29,White,Republican,North/Panhandle,0.6223,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.75557,0.61289
+783,Johnson,Male,55,45 to 64,White,Republican,Southeast,0.994,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.11016,1.10684
+784,Undecided,Female,44,30 to 44,Hispanic,Republican,Southeast,0.9859,High (>85%),1,1,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Republican,1,Very likely,1.2666,1.25767
+785,Clinton,Male,37,30 to 44,White,Democrat,Central,0.643,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Very likely,0.92147,0.75697
+786,Clinton,Male,24,18 to 29,Black,Democrat,Southeast,0.2123,Low (<50%),0,0,Black,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,1.29259,0.78352
+787,Undecided,Female,31,30 to 44,White,Other,North/Panhandle,0.9119,High (>85%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.94679,0.9051
+788,Clinton,Male,32,30 to 44,Hispanic,Republican,Southeast,0.2614,Low (<50%),0,0,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Somewhat likely,1.4599,0.92075
+789,Trump,Female,30,30 to 44,White,Republican,North/Panhandle,0.6139,Middle (50-85%),1,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,0,Not very likely,0.90207,0.27687
+790,Trump,Male,30,30 to 44,White,Republican,Southwest,0.2434,Low (<50%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.39663,0.86829
+791,Clinton,Female,69,65+,White,Other,Bay Area,0.9406,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,1.11557,1.08244
+792,Clinton,Female,26,18 to 29,Hispanic,Other,Southeast,0.9265,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.89879,0.86577
+793,Trump,Male,73,65+,White,Republican,Southeast,0.9915,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.16789,1.16293
+794,Johnson,Female,44,30 to 44,White,Republican,Southeast,0.9817,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Somewhat likely,1.46033,1.44699
+795,Clinton,Female,44,30 to 44,Hispanic,Democrat,Southeast,0.6303,Middle (50-85%),1,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.82249,0.67043
+796,Johnson,Female,25,18 to 29,Other,Republican,Central,0.7158,Middle (50-85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,0.8475,0.72708
+797,Trump,Male,48,45 to 64,Hispanic,Republican,Southeast,0.9887,High (>85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,0.96287,0.95744
+798,Trump,Female,71,65+,White,Republican,Southeast,0.9928,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.40022,1.39521
+799,Stein,Male,24,18 to 29,Hispanic,Democrat,Central,0.982,High (>85%),1,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Independent/Other,0,Somewhat likely,0.82933,0.40721
+800,Trump,Male,57,45 to 64,Hispanic,Other,Southeast,0.9064,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.81575,0.77758
+801,Johnson,Male,46,45 to 64,White,Republican,North/Panhandle,0.7381,Middle (50-85%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.68575,0.59597
+802,Clinton,Male,55,45 to 64,Other,Democrat,Southeast,0.7195,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.53116,0.45665
+803,Clinton,Male,39,30 to 44,Hispanic,Democrat,Southeast,0.2345,Low (<50%),0,0,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,0,Not at all likely,1.17448,0.13773
+804,Clinton,Female,26,18 to 29,Hispanic,Democrat,Central,0.9847,High (>85%),1,1,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,0,Almost certain,0.99432,0.48953
+805,Clinton,Female,21,18 to 29,White,Other,North/Panhandle,0.1544,Low (<50%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.0959,0.63255
+806,Trump,Female,20,18 to 29,Other,Republican,North/Panhandle,0.5811,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.5567,0.44011
+807,Trump,Female,76,65+,White,Other,Central,0.6327,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.11555,0.91068
+808,Clinton,Female,76,65+,White,Democrat,Central,0.9286,High (>85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.31235,1.26551
+809,Trump,Female,65,65+,White,Republican,Bay Area,0.5928,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Republican,1,Very likely,1.06287,0.84646
+810,Trump,Female,63,45 to 64,White,Republican,North/Panhandle,0.6637,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.82218,0.68393
+811,Clinton,Female,60,45 to 64,White,Other,North/Panhandle,0.6512,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.69655,0.57506
+812,Clinton,Female,52,45 to 64,White,Democrat,Bay Area,0.618,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.8128,0.65754
+813,Trump,Female,55,45 to 64,White,Republican,Southeast,0.6849,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.07436,0.90511
+814,Trump,Female,52,45 to 64,White,Republican,Central,0.618,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,1.25165,1.01256
+815,Undecided,Female,51,45 to 64,Hispanic,Other,Southeast,0.6324,Middle (50-85%),0,0,Hispanic,HS or less,No degree,Cuban,"Nonwhite, no degree",Independent/Other,1,Very likely,0.78945,0.64435
+816,Trump,Female,50,45 to 64,White,Republican,Bay Area,0.9219,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.25167,1.20276
+817,Clinton,Female,50,45 to 64,Black,Democrat,North/Panhandle,0.6097,Middle (50-85%),0,1,Black,Postgrad,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.75379,0.60669
+818,Johnson,Female,48,45 to 64,White,Democrat,Bay Area,0.5461,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,0.8128,0.62835
+819,Clinton,Female,45,45 to 64,Other,Other,Southwest,0.6251,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.55645,0.45214
+820,Clinton,Female,43,30 to 44,Hispanic,Other,Bay Area,0.6099,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,1,Almost certain,0.81454,0.65567
+821,Clinton,Female,38,30 to 44,Hispanic,Democrat,North/Panhandle,0.6229,Middle (50-85%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Democrat,0,Very likely,0.62943,0.19602
+822,Clinton,Female,31,30 to 44,Other,Democrat,Southeast,0.5437,Middle (50-85%),0,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,0.6987,0.53928
+823,Undecided,Female,32,30 to 44,Hispanic,Republican,North/Panhandle,0.5971,Middle (50-85%),0,0,Hispanic,Some college,No degree,Other Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.78239,0.62479
+824,Stein,Female,27,18 to 29,Other,Democrat,Southeast,0.516,Middle (50-85%),0,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.58523,0.44361
+825,Clinton,Female,22,18 to 29,Black,Democrat,Central,0.5596,Middle (50-85%),0,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,1.05458,0.82238
+826,Clinton,Male,72,65+,Hispanic,Other,Southeast,0.3038,Low (<50%),0,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Democrat,1,Almost certain,1.18592,0.77312
+827,Clinton,Female,19,18 to 29,White,Democrat,Central,0.5811,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Very likely,0.92536,0.73156
+828,Trump,Female,21,18 to 29,White,Republican,Central,0.1544,Low (<50%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,0,Somewhat likely,1.96925,0.15202
+829,Clinton,Female,19,18 to 29,Black,Democrat,North/Panhandle,0.5811,Middle (50-85%),0,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.69273,0.54765
+830,Johnson,Female,18,18 to 29,White,Republican,North/Panhandle,0.7592,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,0.75557,0.66459
+831,Trump,Female,19,18 to 29,White,Republican,North/Panhandle,0.9129,High (>85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.93605,0.89528
+832,Clinton,Male,63,45 to 64,Hispanic,Democrat,Southeast,0.6637,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.62526,0.52012
+833,Trump,Male,63,45 to 64,Hispanic,Republican,Bay Area,0.6637,Middle (50-85%),0,1,Hispanic,Some college,No degree,Puerto Rican,"Nonwhite, no degree",Republican,1,Almost certain,0.73089,0.60799
+834,Trump,Male,59,45 to 64,White,Other,Central,0.6342,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,0.88445,0.7227
+835,Trump,Male,58,45 to 64,White,Republican,North/Panhandle,0.5661,Middle (50-85%),0,1,Hispanic,Bachelor's,College grad,Other Hispanic,"Nonwhite, college grad",Independent/Other,1,Almost certain,0.68575,0.53698
+836,Trump,Female,27,18 to 29,White,Democrat,North/Panhandle,0.516,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Republican,1,Almost certain,0.60785,0.46075
+837,Trump,Male,53,45 to 64,White,Republican,Bay Area,0.6061,Middle (50-85%),0,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Republican,1,Almost certain,0.84269,0.67673
+838,Trump,Male,54,45 to 64,White,Republican,Central,0.6119,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.04397,0.84138
+839,Undecided,Female,24,18 to 29,Hispanic,Republican,Bay Area,0.5527,Middle (50-85%),1,1,Hispanic,Postgrad,College grad,Cuban,"Nonwhite, college grad",Republican,0,Very likely,0.8053,0.22256
+840,Stein,Male,43,30 to 44,White,Democrat,North/Panhandle,0.6099,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.60529,0.48724
+841,Trump,Male,23,18 to 29,Other,Republican,North/Panhandle,0.5851,Middle (50-85%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.46433,0.36801
+842,Clinton,Male,19,18 to 29,Hispanic,Other,Bay Area,0.5811,Middle (50-85%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.56905,0.44987
+843,Trump,Male,19,18 to 29,White,Republican,Central,0.9129,High (>85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.18857,1.13679
+844,Clinton,Male,19,18 to 29,Hispanic,Democrat,North/Panhandle,0.5811,Middle (50-85%),0,1,Hispanic,Some college,No degree,Cuban,"Nonwhite, no degree",Democrat,1,Almost certain,0.43973,0.34763
+845,Johnson,Male,30,30 to 44,White,Other,North/Panhandle,0.574,Middle (50-85%),0,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.63742,0.50165
+846,Trump,Male,75,65+,White,Republican,Bay Area,0.5492,Middle (50-85%),0,1,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,0.88652,0.68671
+847,Clinton,Female,25,18 to 29,White,Democrat,Central,0.6115,Middle (50-85%),0,0,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.92536,0.74559
+848,Clinton,Male,29,18 to 29,Black,Democrat,Central,0.549,Middle (50-85%),0,1,Black,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.87959,0.68123
+849,Trump,Female,19,18 to 29,Other,Other,Southeast,0.5811,Middle (50-85%),0,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,1,Almost certain,0.6163,0.48723
+850,Johnson,Female,19,18 to 29,Other,Democrat,Bay Area,0.5811,Middle (50-85%),0,0,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Democrat,0,Somewhat likely,0.55035,0.15991
+851,Clinton,Male,21,18 to 29,Black,Democrat,North/Panhandle,0.1544,Low (<50%),0,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,0,Not at all likely,0.98918,0.07636
+852,Clinton,Female,24,18 to 29,White,Other,North/Panhandle,0.5527,Middle (50-85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.64012,0.49697
+853,Johnson,Male,53,45 to 64,White,Other,Southeast,0.2542,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Almost certain,1.29973,0.81508
+854,Trump,Female,70,65+,White,Republican,Southwest,0.9866,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Republican,1,Almost certain,1.16182,1.15405
+855,Clinton,Male,23,18 to 29,Black,Democrat,Southeast,0.6069,Middle (50-85%),1,1,Black,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Democrat,1,Very likely,0.75501,0.60661
+856,Trump,Female,31,30 to 44,Hispanic,Republican,North/Panhandle,0.566,Middle (50-85%),1,1,Hispanic,Postgrad,College grad,Other Hispanic,"Nonwhite, college grad",Republican,1,Almost certain,0.78239,0.61261
+857,Won't vote,Male,64,45 to 64,White,Other,Southwest,0.9172,High (>85%),1,1,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Almost certain,0.78039,0.7481
+858,Johnson,Male,21,18 to 29,White,Republican,North/Panhandle,0.0389,Low (<50%),0,0,White,HS or less,No degree,Not Hispanic,"White, no degree",Independent/Other,0,Somewhat likely,1.07892,0.02097
+859,Stein,Female,21,18 to 29,White,Other,Bay Area,0.0389,Low (<50%),0,0,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,0,Very likely,1.34669,0.02618
+860,Trump,Male,21,18 to 29,Other,Other,Southeast,0.0389,Low (<50%),0,1,Other,Some college,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.88005,0.45713
+861,Undecided,Female,39,30 to 44,White,Other,Central,0.6069,Middle (50-85%),0,1,White,Some college,No degree,Not Hispanic,"White, no degree",Independent/Other,1,Very likely,1.16344,0.93476
+862,Other,Male,75,65+,Hispanic,Democrat,Southeast,0.8787,High (>85%),1,1,Hispanic,HS or less,No degree,Other Hispanic,"Nonwhite, no degree",Republican,0,Not at all likely,0.8149,0.35802
+863,Clinton,Male,70,65+,White,Democrat,Central,0.9891,High (>85%),1,1,White,Some college,No degree,Not Hispanic,"White, no degree",Democrat,1,Almost certain,1.09459,1.08865
+864,Trump,Male,23,18 to 29,Black,Democrat,Southeast,0.2381,Low (<50%),0,0,White,Postgrad,College grad,Not Hispanic,"White, college grad",Independent/Other,1,Very likely,1.29259,0.80015
+865,Clinton,Female,27,18 to 29,Other,Democrat,Southeast,0.9349,High (>85%),0,1,Other,Bachelor's,College grad,Not Hispanic,"Nonwhite, college grad",Democrat,1,Very likely,0.72503,0.70141
+866,Undecided,Male,50,45 to 64,Other,Democrat,Central,0.6482,Middle (50-85%),1,1,Other,HS or less,No degree,Not Hispanic,"Nonwhite, no degree",Independent/Other,1,Almost certain,0.61881,0.50997
+867,Clinton,Male,72,65+,White,Other,Bay Area,0.9562,High (>85%),1,1,White,Bachelor's,College grad,Not Hispanic,"White, college grad",Democrat,1,Almost certain,0.93047,0.9101

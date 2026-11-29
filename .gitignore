@@ -57,3 +57,11 @@ sections/week7/data/anes_timeseries_2024_stata_20260519.dta
 # 2024 CES Common Content source file for week 12 (~1 GB). prepare_data.R
 # turns it into the small committed CSV extract.
 slides/week12/data/CCES24_Common_OUTPUT_vv_topost_final.dta
+
+# Week 13 source files: the Upshot/Siena poll release (downloaded from GitHub)
+# and the CPS November 2012/2016 supplements (~147 MB each). prepare_data.R
+# downloads them and builds the small committed CSVs.
+slides/week13/data/fl-nyt-siena-0922.csv
+slides/week13/data/upshot-siena-polls.csv
+slides/week13/data/nov*pub.zip
+slides/week13/data/nov*pub.dat

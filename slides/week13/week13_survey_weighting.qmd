@@ -1,0 +1,982 @@
+---
+title: "Week 13: Survey weighting"
+subtitle: "PS 812 - Introduction to Statistical Methods in Political Science"
+author:
+  - name: "Anton Strezhnev"
+    affiliation: "University of Wisconsin-Madison"
+    email: strezhnev@wisc.edu
+date: "December 1, 2026"
+date-format: "MMMM D, YYYY"
+editor:
+  render-on-save: true
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    overview: true
+    navigation-mode: vertical
+    progress: false
+    controls: true
+    link-external-newwindow: true
+    footer: "PS 812 - University of Wisconsin-Madison"
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+execute:
+  cache: false
+  echo: true
+code:
+  execute:
+    - r
+    - python
+embed-resources: true
+bibliography: ../ps812.bib
+link-citations: true
+
+---
+
+## Welcome back! {.title-slide}
+
+<!-- MathJax macros for the whole deck. The reveal math plugin overwrites
+     window.MathJax, so a header config would be clobbered; defining them in
+     the first slide registers them before any later slide is typeset. The
+     wrapper takes up no space and renders nothing. -->
+::: {style="position:absolute;width:0;height:0;overflow:hidden;opacity:0"}
+$$
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Corr}{\text{Corr}}
+\newcommand{\indep}{\mathrel{\perp\mkern-10mu\perp}}
+\newcommand{\nindep}{\not\indep}
+$$
+:::
+
+```{r}
+#| label: setup
+#| include: false
+#| message: false
+
+library(tidyverse)
+library(survey)
+options(width = 110)    # the code font is small, so let printed output run wider
+# Paint the figure device the slide color, so plots with a fixed aspect ratio
+# (coord_equal) don't sit in a white box
+knitr::opts_chunk$set(dev.args = list(bg = "#F7F7F7"))
+
+# Running example: the NYT Upshot/Siena College poll of Florida, September
+# 10-14, 2016 (867 respondents), the poll Nate Cohn handed to four other
+# pollsters. data/prepare_data.R builds both files from the Upshot's public
+# release and the CPS November supplements.
+#   poll:    one row per respondent. Voter-file variables (gender, age4, race,
+#            party_reg, region, turnout3, turnout_score, voted12, voted16) and
+#            self-reported ones (educ, college, race_college, hisp_origin, race_self, party_id,
+#            likely_self, Siena's 1-10 scale screen; likely_q, the raw
+#            "how likely" answer); Siena's weights (siena_rv_weight, siena_lv_weight)
+#   targets: population shares (pct) by source, universe, year and variable.
+#            L2 voter file (Siena's targets), CPS 2012/2016 (citizens 18+,
+#            registered, voters)
+poll <- read_csv("data/fl_poll_2016.csv", show_col_types = FALSE) |>
+  mutate(lv_prob = (likely_self + turnout_score) / 2,     # Siena's likely-voter probability
+         gender_educ = paste(gender, educ, sep = " x "))
+targets <- read_csv("data/fl_targets.csv", show_col_types = FALSE)
+
+# Clinton minus Trump, in percentage points, under weights w. Use inside
+# summarize(), e.g. poll |> summarize(margin(vote, siena_lv_weight))
+margin <- function(vote, w = rep(1, length(vote))) {
+  100 * (weighted.mean(vote == "Clinton", w) - weighted.mean(vote == "Trump", w))
+}
+pm <- function(x) sprintf("%s%.1f", if_else(x >= 0, "Clinton +", "Trump +"), abs(x))
+
+# The actual 2016 result in Florida: Trump 49.02, Clinton 47.82
+truth <- 47.82 - 49.02
+
+theme_md <- theme_minimal(base_size = 18) +
+  theme(panel.grid = element_blank(),
+        axis.line = element_line(colour = "#333333"),
+        strip.text = element_text(face = "bold"),
+        plot.background = element_rect(fill = "#F7F7F7", colour = NA))
+```
+
+<!-- ============================================================
+     Recap and roadmap
+     ============================================================ -->
+
+## Last week
+
+::: {.incremental}
+
+- **Missing data**: we observe $Y_i$ only for **some** units
+  - Without assumptions, we can only get **bounds** on $\mathbb{E}[Y_i]$
+  - **Missing at random**: $R_i \indep Y_i \mid X_i$ lets us point-identify $\mathbb{E}[Y_i]$
+
+- **Inverse probability weighting**
+  - Weight each respondent by $1/\Pr(R_i = 1 \mid X_i)$
+  - **Horvitz-Thompson** and **Hájek** estimators
+
+- **Problems with weights**
+  - Extreme weights $\leadsto$ high variance
+  - Misspecified response models don't balance $X_i$
+
+:::
+
+## This week
+
+::: {.incremental}
+
+- **Survey weighting as a solution to a missing data problem**
+  - Even if we draw a **random sample**, whether or not a respondent actually **answers** is non-random
+  - Non-response is correlated with the outcome - MCAR doesn't hold!
+  - **Solution**: Assume **MAR** and re-weight the sample to match the population on **observed** covariates.
+  - Two challenges: Figure out **which** variables to weight on and **what** their values are in the target population.
+
+- **Running example**: NYT-Siena's 2016 Poll Weighting Challenge
+  - Why did **different pollsters** analyzing the **same data** come to different conclusions?
+
+:::
+
+<!-- ============================================================
+     Survey sampling
+     ============================================================ -->
+
+## Surveys
+
+::: {.incremental}
+
+- We've spent a lot of time this semester talking about using **surveys** to estimate features of a target **population**
+  - What share of Florida voters plan to vote for Hillary Clinton in the 2016 election?
+  - What share of adults in each U.S. county are vaccinated?
+  - What share of Wisconsin residents plan to vote in the next general election?
+
+- Historically, two approaches to recruitment into surveys.
+  - **Quota sampling**: define a set of known demographic targets and recruit respondents to match
+  - **Probability sampling**: select respondents from a **sampling frame** at random with a known probability
+
+- **Probability sampling** dominated the late 20th century
+  - Random digit dialing allowed for (near-)simple random samples of the U.S. adult population
+  - High response rates
+
+:::
+
+## Decline of pure probability samples
+
+::: {.incremental}
+
+- Two big factors have led to the decline of purely probability-based sampling
+  - Declining population **coverage**: fewer people have landlines!
+  - Extremely high **non-response**: phone polls now have response rates in the single digits
+
+- Non-random non-response can **bias** our estimates
+  - Non-responders differ from responders in ways that may be correlated with the quantity of interest
+  - A major concern in recent election polling - specifically around **Trump voters** in the U.S.
+
+- Modern polling
+  - Combines probability and quota approaches
+  - Weights **ex post** to match population targets
+
+:::
+
+## Survey inference
+
+::: {.incremental}
+
+- Our goal is to estimate some parameter $\theta_y$ of a population outcome $y$ (a proportion, mean, median, etc.)
+
+- In addition to the outcome, we observe **auxiliary** variables $\mathbf{x}$
+  - Units come from some target population with distribution $f_{\mathcal{U}}(y, \mathbf{x})$
+  - The **responders** have a possibly different distribution, $g_{\mathcal{R}}(y, \mathbf{x})$
+
+- We know some **features** of the target distribution of $\mathbf{x}$
+  - We use them to construct **targets** $\tilde{T}_{\mathbf{x}} = \{\tilde{T}_{\mathbf{x}1}, \dotsc, \tilde{T}_{\mathbf{x}K}\}$
+  - (e.g.) the share of registered voters who are women, 18-29, registered Democrats...
+
+- Sometimes the targets come straight from the auxiliary data, but often we have to **estimate** them [@caughey2020target]
+  - We don't know who will turn out to **vote** before the election
+  - "Likely voter models" are a **target estimation** problem
+
+:::
+
+## From IPW to survey weights
+
+::: {.incremental}
+
+- Last week: weight each respondent by $1/\Pr(R_i = 1 \mid X_i)$ and use an IPW estimator.
+  - We fit a model for $\Pr(R_i = 1 \mid X_i)$ using $X_i$ for respondents **and** non-respondents
+
+- In a survey, we usually **don't observe** $X_i$ for the people who didn't respond
+  - Even if the pollster knows each person's chance of being *selected*, nobody knows their chance of *responding*
+  - What we do have are **population targets** $\tilde{T}_{\mathbf{x}}$: the distribution of $\mathbf{x}$ in the population.
+
+- So we construct **adjustment weights** $\tilde{w}_i$ so that the weighted sample matches the targets, and plug them into the Hájek estimator
+
+  $$\hat{\theta}_y^{\text{W}} = \frac{\sum_{i=1}^n \tilde{w}_i Y_i}{\sum_{i=1}^n \tilde{w}_i}$$
+
+- **Key assumption** is the same as last week: within the groups defined by $\mathbf{x}$, respondents are the same as non-respondents (**MAR** given $\mathbf{x}$)
+
+:::
+
+<!-- ============================================================
+     Running example
+     ============================================================ -->
+
+## How do different pollsters reach different conclusions.
+
+::: {.incremental}
+
+- September 2016: *New York Times* Upshot/Siena College poll of Florida with 867 likely voters [@cohn2016four]
+  - NYT writer Nate Cohn sent the **same raw data** to four other teams of pollsters and asked each to produce its own estimate
+
+::: {.fragment .est-table}
+
+| Who | Estimate |
+|:--|--:|
+| Charles Franklin (Marquette Law School Poll) | Clinton +3 |
+| Patrick Ruffini (Echelon Insights) | Clinton +1 |
+| Margie Omero, Robert Green, Adam Rosenblatt (Penn Schoen Berland) | Clinton +4 |
+| Sam Corbett-Davies, Andrew Gelman, David Rothschild | Trump +1 |
+| NYT Upshot/Siena College | Clinton +1 |
+
+:::
+
+- A **5-point spread** entirely separate from sampling error (it's the same data!)
+  - What actually happened? Trump won Florida by **1.2 points**
+
+:::
+
+## What each team did {.smaller}
+
+| Who | Targets | Weighting variables | Likely voters | Est. |
+|:--|:--|:--|:--|--:|
+| Franklin | Census | age, sex, educ., race | "Almost certain" | C +3 |
+| Ruffini | Voter file | age, race, gender, party reg., turnout | Vote history | C +1 |
+| Omero et al. | Voter file | party reg., gender, race | All but self-reported unlikely | C +4 |
+| Corbett-Davies et al. | Voter file | a model (MrP) | Vote history | T +1 |
+| Siena | Voter file | age, race, gender, party reg., region, turnout | Self-report + turnout score | C +1 |
+
+::: {.incremental}
+
+- Two kinds of choices: **what the population looks like** (source, variables) and **who will vote**
+
+:::
+
+## The data
+
+::: {.incremental}
+
+- The Upshot released the respondent-level data, Siena's weights **and** the targets Siena weighted to
+  - [github.com/TheUpshot/2016-upshot-siena-polls](https://github.com/TheUpshot/2016-upshot-siena-polls)
+
+- The sample was drawn from the **voter file**, so for every respondent we know:
+  - gender, age, race, party registration, region, and a modeled turnout score (from the file)
+  - education, race, party ID, and self-reported likelihood of voting (from the interview)
+  - whether they **actually voted** in 2016 (matched to the file after the election)
+
+:::
+
+::: {.fragment}
+
+```{r}
+#| label: glimpse
+poll |> select(vote, gender, age4, race, party_reg, region, turnout3, educ, party_id, likely_self) |> head(4)
+```
+
+:::
+
+## Unweighted estimates
+
+```{r}
+#| label: unweighted
+unweighted <- poll |>
+  summarize(all_respondents = margin(vote),
+            likely_voters   = margin(vote, lv_prob),     # weight by the likely voter probability
+            siena_published = margin(vote, siena_lv_weight))
+unweighted
+```
+
+::: {.incremental}
+
+- Unweighted, Clinton leads by `r sprintf("%.1f", unweighted$likely_voters)` points among likely voters
+  - Siena's published estimate is Clinton +`r sprintf("%.1f", unweighted$siena_published)`
+
+- Why the difference?
+
+:::
+
+## Sample vs. population: the voter file
+
+```{r}
+#| label: sample-vs-target
+#| include: false
+l2 <- targets |> filter(source == "L2 voter file")
+labels <- c(party_reg = "Party reg.", turnout3 = "Turnout", region = "Region", race = "Race",
+            age4 = "Age", gender = "Gender")
+level_order <- c("Democrat", "Republican", "White", "Black", "Hispanic", "Other",
+                 "High (>85%)", "Middle (50-85%)", "Low (<50%)")
+short <- c("High (>85%)" = ">85%", "Middle (50-85%)" = "50-85%", "Low (<50%)" = "<50%",
+           "North/Panhandle" = "North")
+compare_table <- function(vars) {
+  map(vars, \(v) poll |> count(level = .data[[v]]) |> mutate(variable = v, sample = 100 * n / sum(n))) |>
+    list_rbind() |>
+    left_join(l2 |> select(variable, level, target = pct), by = c("variable", "level")) |>
+    arrange(match(variable, vars), match(level, level_order), level) |>
+    mutate(across(c(sample, target), \(x) sprintf("%.0f%%", x)),
+           level = coalesce(short[level], level),
+           variable = if_else(row_number() == 1, labels[variable], ""), .by = variable) |>
+    select(variable, level, sample, target) |>
+    knitr::kable(col.names = c("", "", "Sample", "Target"), align = "llrr")
+}
+```
+
+:::: {.columns}
+
+::: {.column .bench-table width="50%"}
+
+```{r}
+#| echo: false
+compare_table(c("party_reg", "turnout3", "region"))
+```
+
+:::
+
+::: {.column .bench-table width="50%"}
+
+```{r}
+#| echo: false
+compare_table(c("race", "age4", "gender"))
+```
+
+:::
+
+::::
+
+::: {.attribution}
+Targets: L2 voter file, active registered voters
+:::
+
+## Sample vs. population: the Census
+
+::: {.bench-table}
+
+```{r}
+#| echo: false
+# Self-reported variables against each CPS 2012 universe: the benchmark
+# depends on who we think the population is
+cps_vars <- c(educ = "Education", race_college = "Race x educ.", hisp_origin = "Hispanic origin")
+cps_order <- c("HS or less", "Some college", "Bachelor's", "Postgrad", "White, no degree", "White, college grad",
+               "Nonwhite, no degree", "Nonwhite, college grad", "Not Hispanic", "Cuban", "Puerto Rican", "Other Hispanic")
+names(cps_vars) |>
+  map(\(v) poll |> count(level = .data[[v]]) |> mutate(variable = v, sample = 100 * n / sum(n))) |>
+  list_rbind() |>
+  left_join(targets |>
+              filter(source == "CPS", year == 2012) |>
+              select(universe, variable, level, pct) |>
+              pivot_wider(names_from = universe, values_from = pct),
+            by = c("variable", "level")) |>
+  arrange(match(variable, names(cps_vars)), match(level, cps_order)) |>
+  mutate(variable = if_else(row_number() == 1, cps_vars[variable], ""), .by = variable) |>
+  select(variable, level, sample, `Citizens 18+`, `Registered voters`, Voters) |>
+  mutate(across(where(is.numeric), \(x) sprintf("%.0f%%", x))) |>
+  knitr::kable(col.names = c("", "", "Sample", "Citizens", "Registered", "Voters"), align = "llrrrr")
+```
+
+:::
+
+::: {.attribution}
+Targets: CPS November 2012 Voting and Registration Supplement, Florida
+:::
+
+<!-- ============================================================
+     Post-stratification
+     ============================================================ -->
+
+## Post-stratification
+
+::: {.incremental}
+
+- The simplest adjustment: weight to match the **known joint** distribution of $\mathbf{x}$ in the population
+  - This requires a lot of auxiliary information, typically from high-quality census data or a voter file
+  - (e.g.) What share of Florida's registered voters are Black, registered Democrats, aged 30-44?
+
+- Divide the sample into $C$ **cells** $c$ that are mutually exclusive and exhaustive
+  - $\tilde{T}_{\mathbf{x}} = \{\tilde{P}_1, \tilde{P}_2, \dotsc, \tilde{P}_C\}$ is the population distribution over cells
+
+- **Sampling/response model**: *within* each cell, the respondents are a simple random sample of that stratum of the population
+  - Over- or under-representation happens only **across** cells
+  - "Post"-stratification: as if we had sampled separately within each cell, at a rate we know after the fact
+
+- **Measurement model**: we observe the joint distribution of $\mathbf{x}$ in the target population
+  - Difficult in many cases!
+
+:::
+
+## Post-stratification
+
+::: {.incremental}
+
+- **First view**: let $\hat{\theta}_y^{c}$ be our estimate of the mean **within** cell $c$. Then
+
+  $$\hat{\theta}_y^{\text{PS}} = \sum_{c=1}^C \tilde{P}_c \, \hat{\theta}_y^{c}$$
+
+  - Fixed weights on the within-cell estimates
+
+- **Second view**: weight each observation. If $c(i)$ is the cell unit $i$ belongs to,
+
+  $$\tilde{w}^{\text{PS}}_i = \frac{\tilde{P}_{c(i)}}{\hat{P}^{S}_{c(i)}}$$
+
+  where $\hat{P}^{S}_{c(i)}$ is the share of the **sample** in cell $c(i)$
+
+- **Intuition**
+  - **Up-weight** observations that are under-represented in the sample relative to the target population
+  - **Down-weight** observations that are over-represented
+
+:::
+
+## Post-stratifying on party registration
+
+```{r}
+#| label: ps-party
+ps_party <- poll |> count(party_reg) |> mutate(sample = n / sum(n)) |>
+  left_join(l2 |> filter(variable == "party_reg") |> transmute(party_reg = level, pop = pct / 100),
+            by = "party_reg") |>
+  mutate(weight = pop / sample)
+ps_party
+```
+
+::: {.fragment}
+
+```{r}
+#| label: ps-party-est
+poll <- poll |> left_join(ps_party |> select(party_reg, w_party = weight), by = "party_reg")
+poll |> summarize(registered_voters = margin(vote, w_party),
+                  likely_voters     = margin(vote, w_party * lv_prob))
+```
+
+:::
+
+::: {.incremental}
+
+- One variable takes us most of the way from Clinton +`r sprintf("%.1f", unweighted$likely_voters)` to Siena's estimate
+
+:::
+
+## Post-stratifying on more variables
+
+::: {.incremental}
+
+- Siena weighted on **six** variables: gender, age, race, party registration, region, and turnout score
+
+- How many cells is that?
+
+:::
+
+::: {.fragment}
+
+```{r}
+#| label: cells
+siena_vars <- c("gender", "age4", "race", "party_reg", "region", "turnout3")
+tibble(cells       = poll |> summarize(across(all_of(siena_vars), n_distinct)) |> prod(),
+       occupied    = poll |> distinct(across(all_of(siena_vars))) |> nrow(),
+       respondents = nrow(poll))
+```
+
+:::
+
+::: {.incremental}
+
+- Most cells are **empty**. The rest have only a handful of respondents.
+- And Siena only published the **marginal** distribution of each variable, not the full joint distribution!
+
+:::
+
+<!-- ============================================================
+     Raking
+     ============================================================ -->
+
+## Raking
+
+::: {.incremental}
+
+- Post-stratification with many covariates is challenging!
+  - The number of cells grows rapidly as we add covariates
+  - (e.g.) gender $\times$ age $\times$ race $\times$ party $\times$ region $\times$ turnout = 1,440 cells
+
+- Often our population data only give us the **marginal** distributions, not the joint
+
+- **Raking** weights are designed to match the marginal distribution of each auxiliary variable **in-sample**
+  - No closed-form expression, but a simple iterative algorithm: **iterative proportional fitting** [@deming1940least]
+  - Post-stratify on the first variable, then the second, ..., then the last, and repeat until nothing changes
+
+- **Intuition**
+  - Raking works well when the response process is **additive** in the covariates
+  - It does not work as well when the response process is **interactive**
+
+:::
+
+## Raking by hand
+
+```{r}
+#| label: ipf
+poll <- poll |> mutate(w_rake = 1)
+for (iter in 1:50) {
+  for (v in siena_vars) {
+    tgt <- l2 |> filter(variable == v) |> transmute(!!v := level, share = pct / sum(pct))
+    poll <- poll |>
+      left_join(tgt, by = v) |>                        # population share of each level
+      mutate(total = sum(w_rake)) |>
+      mutate(w_rake = w_rake * share / (sum(w_rake) / total), .by = all_of(v)) |>   # post-stratify on v
+      select(-share, -total)
+  }
+}
+poll <- poll |> mutate(w_rake = w_rake / mean(w_rake))
+poll |> summarize(registered_voters = margin(vote, w_rake),
+                  likely_voters     = margin(vote, w_rake * lv_prob))
+```
+
+::: {.incremental}
+
+- Matches Siena's published estimate (Clinton +`r sprintf("%.1f", unweighted$siena_published)`)
+
+:::
+
+## Raking with the `survey` package
+
+```{r}
+#| label: rake-survey
+pop_margin <- function(v, tgts, n = nrow(poll)) {      # the format rake() wants
+  tgts |> filter(variable == v) |> transmute(!!v := level, Freq = n * pct / sum(pct))
+}
+poll_des <- svydesign(ids = ~1, weights = ~1, data = poll)
+siena_rake <- rake(poll_des, sample.margins = map(siena_vars, reformulate),
+                   population.margins = map(siena_vars, pop_margin, tgts = l2))
+poll <- poll |> mutate(w_rake_svy = weights(siena_rake) / mean(weights(siena_rake)))
+poll |> summarize(max_abs_diff = max(abs(w_rake_svy - w_rake)))
+```
+
+## Did we replicate Siena?
+
+```{r}
+#| label: rake-vs-siena
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| fig-align: center
+poll |> ggplot(aes(x = w_rake, y = siena_rv_weight)) +
+  geom_abline(intercept = 0, slope = 1, colour = "grey60", linetype = "dashed") +
+  geom_point(alpha = 0.5) +
+  labs(x = "Our raking weight", y = "Siena's published weight") +
+  theme_md
+```
+
+
+## Raking doesn't match the joint distribution
+
+- Rake to the **marginal** distributions of gender and education among registered voters (CPS 2012)
+
+```{r}
+#| label: rake-joint
+cps_reg <- targets |> filter(source == "CPS", universe == "Registered voters", year == 2012)
+ge_rake <- rake(poll_des, list(~gender, ~educ), map(c("gender", "educ"), pop_margin, tgts = cps_reg))
+poll <- poll |> mutate(w_ge = weights(ge_rake))
+```
+
+::: {.fragment .est-table}
+
+```{r}
+#| label: rake-joint-table
+#| echo: false
+poll |>
+  summarize(sample = n(), raked = sum(w_ge), .by = gender_educ) |>
+  arrange(gender_educ) |>
+  mutate(across(c(sample, raked), \(x) 100 * x / sum(x))) |>
+  left_join(cps_reg |> filter(variable == "gender_educ") |> select(gender_educ = level, target = pct),
+            by = "gender_educ") |>
+  mutate(across(where(is.numeric), \(x) sprintf("%.1f%%", x))) |>
+  knitr::kable(col.names = c("Gender x education", "Sample", "Raked", "Population (CPS)"), align = "lrrr")
+```
+
+:::
+
+<!-- ============================================================
+     Calibration
+     ============================================================ -->
+
+## Calibration
+
+::: {.incremental}
+
+- The choice of weights can be framed more generally as a **calibration** problem [@deville1992calibration]
+
+- Find the weights $\tilde{w}_i$ that are as close as possible to **equal weights** $1/n$
+
+  $$L(\tilde{w}) = \sum_{i=1}^n D\left(\tilde{w}_i, \tfrac{1}{n}\right)$$
+
+  subject to $K$ **balance constraints**
+
+  $$\sum_{i=1}^n \tilde{w}_i z_{ik} = \tilde{T}_{\mathbf{x}k}, \quad k = 1, \dotsc, K$$
+
+  and $\sum_{i=1}^n \tilde{w}_i = 1$, $\tilde{w}_i \ge 0$
+
+- $z_{ik}$ is some function of the auxiliary variables $x_i$
+  - Typically indicators for categories, but we could match means, variances, interactions...
+
+- **Intuition**: generalizing raking to any set of **sample moments** we want to match to **population moments**
+
+:::
+
+## Choosing the distance
+
+::: {.incremental}
+
+- Many different sets of weights satisfy the constraints.
+
+- A popular distance metric is the **entropy loss**
+
+  $$L(\tilde{w}) = \sum_{i=1}^n \tilde{w}_i \log\left(\frac{\tilde{w}_i}{1/n}\right)$$
+
+  - Without any constraints, it is minimized at $\tilde{w}_i = 1/n$: the unweighted sample
+  - Raking is calibration with this loss: **entropy balancing** [@hainmueller2012entropy]
+
+- **Intuition**: among the weights that satisfy the constraints, prefer those closest to equal weights.
+
+:::
+
+## Effective sample size
+
+::: {.incremental}
+
+- Weighting leads to **efficiency loss** - we can think of this in terms of an "effective sample size" [@kish1965survey]
+
+  $$n_{\text{eff}} = \frac{\left(\sum_{i=1}^n \tilde{w}_i\right)^2}{\sum_{i=1}^n \tilde{w}_i^2}$$
+
+- Maximized at uniform weights. Shrinks as the weights become more unequal
+  - Extremely large weights on a few observations mean a **huge** loss of efficiency
+  - Weights are often **trimmed** (capped) to avoid these losses, at the cost of balance (more bias!)
+
+:::
+
+::: {.fragment}
+
+```{r}
+#| label: ess
+ess <- function(w) sum(w)^2 / sum(w^2)
+poll |> summarize(siena_rv = ess(siena_rv_weight), siena_lv = ess(siena_lv_weight), n = n())
+```
+
+:::
+
+## Example: calibrating to two sources
+
+::: {.incremental}
+
+- No single source has everything we want to weight on
+  - **Voter file**: gender, age, party registration, region, turnout score
+  - **CPS 2012, registered voters**: the **joint** distribution of race $\times$ college degree
+
+- Calibration only needs the constraints, so we can *mix* targets from different sources (or estimate them ourselves!)
+  - YouGov's CCES is a good example: they rake to race $\times$ education and 2012 vote using targets from the 2012 CPS and NEP exit poll imputed onto the ACS
+
+:::
+
+::: {.fragment}
+
+```{r}
+#| label: calibrate
+N <- nrow(poll)
+totals <- function(tgts, v) {      # population totals for every level but the first
+  tgts |> filter(variable == v) |> arrange(level) |>
+    transmute(name = paste0(v, level), total = N * pct / sum(pct)) |>
+    slice(-1)
+}
+cps_reg <- targets |> filter(source == "CPS", universe == "Registered voters", year == 2012)
+pop <- bind_rows(tibble(name = "(Intercept)", total = N),
+                 map(c("gender", "age4", "party_reg", "region", "turnout3"), \(v) totals(l2, v)),
+                 totals(cps_reg, "race_college")) |>
+  deframe()                          # calibrate() wants a named vector
+cal <- calibrate(poll_des, ~gender + age4 + party_reg + region + turnout3 + race_college,
+                 population = pop, calfun = "raking")
+poll |> mutate(w_cal = weights(cal)) |> summarize(margin = margin(vote, w_cal * lv_prob), ess = ess(w_cal))
+```
+
+:::
+
+<!-- ============================================================
+     Sensitivity
+     ============================================================ -->
+
+## How does changing the target change the results?
+
+```{r}
+#| label: rake-helper
+#| include: false
+# Rake the registered voter sample to a named list of targets (variable ->
+# rows of the targets table), then return normalized weights
+rake_to <- function(tgts) {
+  r <- rake(poll_des, map(names(tgts), reformulate),
+            imap(tgts, \(t, v) t |> transmute(!!v := level, Freq = nrow(poll) * pct / sum(pct))),
+            control = list(maxit = 200, epsilon = 1e-6))
+  weights(r) / mean(weights(r))
+}
+get_target <- function(src, univ, yr, v) {
+  targets |> filter(source == src, universe == univ, year == yr, variable == v)
+}
+L2 <- siena_vars |> set_names() |> map(\(v) get_target("L2 voter file", "Registered voters", 2016, v))
+cps12 <- \(v, univ = "Registered voters") get_target("CPS", univ, 2012, v)
+```
+
+**Which variables?** All targets fixed; likely voters as Siena defined them
+
+```{r}
+#| label: which-vars
+#| echo: false
+specs <- list(
+  "Siena's six variables"              = L2,
+  "... minus party registration"       = L2[setdiff(siena_vars, "party_reg")],
+  "... minus party reg. and turnout"   = L2[setdiff(siena_vars, c("party_reg", "turnout3"))],
+  "... plus college degree"            = c(L2, list(college = cps12("college"))),
+  "... plus education (4 categories)"  = c(L2, list(educ = cps12("educ"))),
+  "... race x college instead of race" = c(L2[setdiff(siena_vars, "race")], list(race_college = cps12("race_college"))),
+  "... race x college and education"   = c(L2[setdiff(siena_vars, "race")],
+                                           list(race_college = cps12("race_college"), educ = cps12("educ"))))
+specs |>
+  map(\(t) poll |> mutate(w = rake_to(t)) |> summarize(margin = margin(vote, w * lv_prob), ess = ess(w))) |>
+  list_rbind(names_to = "Weighting variables") |>
+  mutate(margin = pm(margin), ess = round(ess)) |>
+  knitr::kable(col.names = c("Weighting variables", "Estimate", "Effective n"), align = "lrr")
+```
+
+## What do the weights do? {.wt-slide}
+
+```{r}
+#| label: weights-anim
+#| echo: false
+#| output: asis
+# Squares for the weights animation (weights-anim/weights.js): Siena's six
+# variables plus 4-category education (CPS 2012, registered voters), then
+# times the likely voter probability. Weights are scaled to mean 1 in each stage
+w_rv <- rake_to(c(L2, list(educ = cps12("educ"))))
+wa <- poll |>
+  mutate(w1 = w_rv / mean(w_rv), w2 = w_rv * lv_prob / mean(w_rv * lv_prob),
+         grp = case_when(vote == "Clinton" ~ 0L, vote == "Trump" ~ 2L, TRUE ~ 1L)) |>
+  arrange(grp, desc(w2))
+wa_data <- jsonlite::toJSON(list(
+  grp = wa$grp, vote = wa$vote, gender = wa$gender, age = wa$age, race = wa$race,
+  party = wa$party_reg, region = wa$region, educ = wa$educ, ts = wa$turnout_score,
+  likely = wa$likely_self,
+  w = list(rep(1, nrow(wa)), round(wa$w1, 4), round(wa$w2, 4)),
+  label = c("Unweighted: every respondent counts the same",
+            "Raked to Siena's six variables + education",
+            "... times the probability of voting"),
+  truth = truth
+), auto_unbox = TRUE, digits = NA)
+cat("```{=html}",
+    '<div class="wt-anim"></div>',
+    "<script>",
+    "(", readLines("weights-anim/weights.js"), ")(document.currentScript.previousElementSibling,",
+    wa_data, ");",
+    "</script>",
+    rep('<span class="fragment wt-step"></span>', 2),
+    "```", sep = "\n")
+```
+
+## Which targets?
+
+::: {.incremental}
+
+- The voter file doesn't record education. Where do we get the targets?
+  - The Census Bureau's **Current Population Survey** asks about voting and registration after each November election
+
+:::
+
+::: {.fragment}
+
+```{r}
+#| label: which-targets
+#| echo: false
+educ_specs <- list(
+  "CPS 2012, citizens 18+"           = cps12("educ", "Citizens 18+"),
+  "CPS 2012, registered voters"      = cps12("educ"),
+  "CPS 2012, voters"                 = cps12("educ", "Voters"),
+  "CPS 2016, voters (hindsight!)"    = get_target("CPS", "Voters", 2016, "educ"))
+educ_specs |>
+  map(\(t) poll |>
+        mutate(w = rake_to(c(L2, list(educ = t)))) |>
+        summarize(postgrad = t |> filter(level == "Postgrad") |> pull(pct),
+                  hs       = t |> filter(level == "HS or less") |> pull(pct),
+                  margin   = pm(margin(vote, w * lv_prob)))) |>
+  list_rbind(names_to = "Education targets") |>
+  add_row(poll |>
+            mutate(w = rake_to(L2)) |>
+            summarize(`Education targets` = "Sample (unweighted)", postgrad = 100 * mean(educ == "Postgrad"),
+                      hs = 100 * mean(educ == "HS or less"), margin = pm(margin(vote, w * lv_prob))),
+          .before = 1) |>
+  mutate(across(c(postgrad, hs), \(x) sprintf("%.0f%%", x))) |>
+  knitr::kable(col.names = c("Education targets", "Postgrad", "HS or less", "Estimate"), align = "lrrr")
+```
+
+:::
+
+::: {.incremental}
+
+- Postgraduates are the most pro-Clinton group in the sample and are **massively** over-represented in the sample.
+- Not weighting on education was one of the big polling misses of 2016 [@kennedy2018evaluation]
+
+:::
+
+## Who is a likely voter?
+
+::: {.incremental}
+
+- The target population is the **electorate**, which doesn't exist yet
+  - We need to **estimate** our target population based on what we know + assumptions about who is likely to vote [@caughey2020target]
+  - Siena averaged a self-reported likely voter screen and the voter-file turnout score to define its "likely voters"
+
+:::
+
+::: {.fragment}
+
+```{r}
+#| label: likely-voters
+lv_estimates <- poll |>
+  mutate(w = rake_to(c(L2, list(educ = cps12("educ"))))) |>      # Siena's six variables + education
+  summarize(almost_certain = margin(vote, w * (likely_q %in% c("Almost certain", "Already voted"))),
+            not_unlikely   = margin(vote, w * !(likely_q %in% c("Not very likely", "Not at all likely"))),
+            self_report    = margin(vote, w * likely_self),
+            turnout_score  = margin(vote, w * turnout_score),
+            average        = margin(vote, w * lv_prob),
+            actual_voters  = margin(vote, w * voted16))   # known only after the election
+lv_estimates
+```
+
+:::
+
+::: {.incremental}
+
+- With education in the weights, the people who **actually voted** give `r pm(lv_estimates$actual_voters)`: almost exactly the result (`r pm(truth)`)
+  - Once we weight on education, what's left is mostly a question of **who votes**
+
+:::
+
+## The garden of forking weights
+
+```{r}
+#| label: multiverse
+#| include: false
+# Every combination of defensible choices, using only information available
+# before the election (the voter file and the 2012 CPS)
+grid <- expand_grid(demog = c("Voter file", "CPS registered", "CPS citizens"),
+                    region = c(FALSE, TRUE), party_reg = c(FALSE, TRUE), turnout = c(FALSE, TRUE),
+                    educ = c("none", "college", "educ"), race_college = c(FALSE, TRUE))
+multiverse <- grid |>
+  mutate(w = pmap(list(demog, region, party_reg, turnout, educ, race_college), \(demog, region, party_reg, turnout, educ, race_college) {
+    univ <- if (demog == "CPS citizens") "Citizens 18+" else "Registered voters"
+    t <- if (demog == "Voter file") L2[c("gender", "age4", "race")] else
+      list(gender = cps12("gender", univ), age4 = cps12("age4", univ), race_self = cps12("race_self", univ))
+    if (region)    t$region    <- L2$region
+    if (party_reg) t$party_reg <- L2$party_reg
+    if (turnout)   t$turnout3  <- L2$turnout3
+    if (educ != "none") t[[educ]] <- cps12(educ, univ)
+    if (race_college) {            # race x college degree replaces race
+      t$race <- NULL; t$race_self <- NULL
+      t$race_college <- cps12("race_college", univ)
+    }
+    rake_to(t)
+  })) |>
+  crossing(lv = c("likely_self", "turnout_score", "lv_prob")) |>     # three likely voter definitions
+  mutate(margin = map2_dbl(w, lv, \(w, l) margin(poll$vote, w * poll[[l]]))) |>
+  select(-w)
+```
+
+```{r}
+#| label: multiverse-plot
+#| echo: false
+#| fig-width: 10
+#| fig-height: 4.6
+#| fig-align: center
+multiverse |>
+  mutate(educ = factor(educ, c("none", "college", "educ"), c("None", "College degree", "4 categories"))) |>
+  ggplot(aes(x = margin, fill = educ)) +
+  annotate("rect", xmin = -1, xmax = 4, ymin = -Inf, ymax = Inf, fill = "grey85") +
+  annotate("text", x = 1.5, y = Inf, vjust = 1.5, label = "The four pollsters", size = 5) +
+  geom_histogram(binwidth = 0.5, boundary = 0, colour = "#F7F7F7") +
+  geom_vline(xintercept = truth, linewidth = 1) +
+  annotate("text", x = truth, y = Inf, hjust = 1.05, vjust = 3.5, label = "Actual result", size = 5) +
+  scale_fill_manual(values = c("#9ecae1", "#4292c6", "#08306b"), name = "Education weighting") +
+  labs(x = "Clinton - Trump margin (percentage points)", y = "Specifications") +
+  theme_md + theme(legend.position = "bottom")
+```
+
+- `r nrow(multiverse)` possible speciations: estimates run from `r pm(min(multiverse$margin))` to `r pm(max(multiverse$margin))`
+
+## Which choices matter?
+
+```{r}
+#| label: multiverse-forks
+#| echo: false
+#| fig-width: 10
+#| fig-height: 5.2
+#| fig-align: center
+# Average estimate across the specifications that make each choice. The grid
+# is balanced, so these are the main effects of each choice
+forks <- multiverse |>
+  mutate(across(c(region, party_reg, turnout, race_college), \(x) if_else(x, "Yes", "No")),
+         educ = recode(educ, none = "None", college = "College degree", educ = "4 categories"),
+         race_college = recode(race_college, No = "Race only", Yes = "Race x college"),
+         lv = recode(lv, likely_self = "Self-report", turnout_score = "Turnout score", lv_prob = "Average (Siena)")) |>
+  pivot_longer(c(demog, region, party_reg, turnout, educ, race_college, lv), names_to = "choice", values_to = "option") |>
+  summarize(margin = mean(margin), .by = c(choice, option)) |>
+  mutate(range = diff(range(margin)), .by = choice) |>
+  mutate(choice = recode(choice, party_reg = "Party\nregistration", educ = "Education", lv = "Likely\nvoters",
+                         race_college = "Race x\neducation", region = "Region", demog = "Source for\ngender/age/race",
+                         turnout = "Turnout\nscore"),
+         choice = fct_reorder(choice, -range))
+forks |>
+  ggplot(aes(x = margin, y = fct_reorder(option, margin))) +
+  geom_vline(xintercept = truth, linewidth = 1) +
+  geom_line(aes(group = choice), colour = "grey60", linewidth = 1) +
+  geom_point(size = 3.5, colour = "#0479a8") +
+  facet_grid(choice ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  geom_text(data = tibble(choice = factor(last(levels(forks$choice)), levels(forks$choice))),
+            aes(x = truth, y = -Inf), label = "Actual result", hjust = -0.05, vjust = -0.6, size = 4.5,
+            inherit.aes = FALSE) +
+  labs(x = "Average Clinton - Trump margin across specifications", y = NULL) +
+  theme_md + theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1),
+                   panel.spacing = unit(0.3, "lines"), axis.text.y = element_text(size = 13),
+                   strip.text = element_text(size = 13, face = "bold"))
+```
+
+
+## Summary
+
+::: {.incremental}
+
+- Solving **non-response** by weighting on **observables**
+  - Which variables make non-response ignorable? (**MAR** given $\mathbf{x}$)
+  - What does the target population look like on those variables? (**targets**)
+
+- Post-stratification, raking, calibration weighting
+  - More constraints $\leadsto$ more uneven weights $\leadsto$ smaller effective sample size $\leadsto$ less precision
+  - Can **trim** the weights to improve variance at the cost of potential bias.
+
+- Results can be **very sensitive** to modelling choices
+  - The "margin of error" is just sampling variance - does not capture the **bias** from mis-specified weights.
+
+:::
+
+<!-- ============================================================
+     Wrap-up
+     ============================================================ -->
+
+## Next week
+
+::: {.incremental}
+
+- **Causal inference**: the potential outcomes framework
+  - Causal inference as a missing data problem
+  - The centrality of **research design** - what's the missingness mechanism?
+  - The **credibility revolution**
+
+:::
+
+## References {.refs-slide}
+
+::: {#refs}
+:::

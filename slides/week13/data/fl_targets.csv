@@ -1,0 +1,214 @@
+source,universe,year,variable,level,pct
+CPS,Citizens 18+,2012,age4,18 to 29,18.49
+CPS,Citizens 18+,2012,age4,30 to 44,21.5
+CPS,Citizens 18+,2012,age4,45 to 64,36.12
+CPS,Citizens 18+,2012,age4,65+,23.88
+CPS,Citizens 18+,2012,college,College grad,28.58
+CPS,Citizens 18+,2012,college,No degree,71.42
+CPS,Citizens 18+,2012,educ,Bachelor's,19.47
+CPS,Citizens 18+,2012,educ,HS or less,40.49
+CPS,Citizens 18+,2012,educ,Postgrad,9.1
+CPS,Citizens 18+,2012,educ,Some college,30.93
+CPS,Citizens 18+,2012,gender,Female,52.38
+CPS,Citizens 18+,2012,gender,Male,47.62
+CPS,Citizens 18+,2012,gender_educ,Female x Bachelor's,10.45
+CPS,Citizens 18+,2012,gender_educ,Female x HS or less,20.76
+CPS,Citizens 18+,2012,gender_educ,Female x Postgrad,4.54
+CPS,Citizens 18+,2012,gender_educ,Female x Some college,16.64
+CPS,Citizens 18+,2012,gender_educ,Male x Bachelor's,9.03
+CPS,Citizens 18+,2012,gender_educ,Male x HS or less,19.73
+CPS,Citizens 18+,2012,gender_educ,Male x Postgrad,4.56
+CPS,Citizens 18+,2012,gender_educ,Male x Some college,14.3
+CPS,Citizens 18+,2012,hisp_origin,Cuban,6.35
+CPS,Citizens 18+,2012,hisp_origin,Not Hispanic,83.12
+CPS,Citizens 18+,2012,hisp_origin,Other Hispanic,5.74
+CPS,Citizens 18+,2012,hisp_origin,Puerto Rican,4.8
+CPS,Citizens 18+,2012,race_college,"Nonwhite, college grad",7.85
+CPS,Citizens 18+,2012,race_college,"Nonwhite, no degree",26.33
+CPS,Citizens 18+,2012,race_college,"White, college grad",20.72
+CPS,Citizens 18+,2012,race_college,"White, no degree",45.1
+CPS,Citizens 18+,2012,race_self,Black,13.51
+CPS,Citizens 18+,2012,race_self,Hispanic,16.88
+CPS,Citizens 18+,2012,race_self,Other,3.79
+CPS,Citizens 18+,2012,race_self,White,65.82
+CPS,Citizens 18+,2016,age4,18 to 29,17.22
+CPS,Citizens 18+,2016,age4,30 to 44,21.88
+CPS,Citizens 18+,2016,age4,45 to 64,35.29
+CPS,Citizens 18+,2016,age4,65+,25.6
+CPS,Citizens 18+,2016,college,College grad,30.42
+CPS,Citizens 18+,2016,college,No degree,69.58
+CPS,Citizens 18+,2016,educ,Bachelor's,19.55
+CPS,Citizens 18+,2016,educ,HS or less,38.67
+CPS,Citizens 18+,2016,educ,Postgrad,10.87
+CPS,Citizens 18+,2016,educ,Some college,30.91
+CPS,Citizens 18+,2016,gender,Female,52.4
+CPS,Citizens 18+,2016,gender,Male,47.6
+CPS,Citizens 18+,2016,gender_educ,Female x Bachelor's,9.98
+CPS,Citizens 18+,2016,gender_educ,Female x HS or less,19.93
+CPS,Citizens 18+,2016,gender_educ,Female x Postgrad,5.29
+CPS,Citizens 18+,2016,gender_educ,Female x Some college,17.2
+CPS,Citizens 18+,2016,gender_educ,Male x Bachelor's,9.57
+CPS,Citizens 18+,2016,gender_educ,Male x HS or less,18.73
+CPS,Citizens 18+,2016,gender_educ,Male x Postgrad,5.58
+CPS,Citizens 18+,2016,gender_educ,Male x Some college,13.71
+CPS,Citizens 18+,2016,hisp_origin,Cuban,6.19
+CPS,Citizens 18+,2016,hisp_origin,Not Hispanic,80.1
+CPS,Citizens 18+,2016,hisp_origin,Other Hispanic,8.23
+CPS,Citizens 18+,2016,hisp_origin,Puerto Rican,5.48
+CPS,Citizens 18+,2016,race_college,"Nonwhite, college grad",9.63
+CPS,Citizens 18+,2016,race_college,"Nonwhite, no degree",27.53
+CPS,Citizens 18+,2016,race_college,"White, college grad",20.79
+CPS,Citizens 18+,2016,race_college,"White, no degree",42.05
+CPS,Citizens 18+,2016,race_self,Black,13.75
+CPS,Citizens 18+,2016,race_self,Hispanic,19.9
+CPS,Citizens 18+,2016,race_self,Other,3.51
+CPS,Citizens 18+,2016,race_self,White,62.84
+CPS,Registered voters,2012,age4,18 to 29,15.1
+CPS,Registered voters,2012,age4,30 to 44,20.54
+CPS,Registered voters,2012,age4,45 to 64,38.16
+CPS,Registered voters,2012,age4,65+,26.19
+CPS,Registered voters,2012,college,College grad,32.57
+CPS,Registered voters,2012,college,No degree,67.43
+CPS,Registered voters,2012,educ,Bachelor's,22
+CPS,Registered voters,2012,educ,HS or less,36.37
+CPS,Registered voters,2012,educ,Postgrad,10.57
+CPS,Registered voters,2012,educ,Some college,31.05
+CPS,Registered voters,2012,gender,Female,53.49
+CPS,Registered voters,2012,gender,Male,46.51
+CPS,Registered voters,2012,gender_educ,Female x Bachelor's,11.64
+CPS,Registered voters,2012,gender_educ,Female x HS or less,18.83
+CPS,Registered voters,2012,gender_educ,Female x Postgrad,5.41
+CPS,Registered voters,2012,gender_educ,Female x Some college,17.61
+CPS,Registered voters,2012,gender_educ,Male x Bachelor's,10.37
+CPS,Registered voters,2012,gender_educ,Male x HS or less,17.54
+CPS,Registered voters,2012,gender_educ,Male x Postgrad,5.15
+CPS,Registered voters,2012,gender_educ,Male x Some college,13.45
+CPS,Registered voters,2012,hisp_origin,Cuban,7.39
+CPS,Registered voters,2012,hisp_origin,Not Hispanic,82.18
+CPS,Registered voters,2012,hisp_origin,Other Hispanic,5.81
+CPS,Registered voters,2012,hisp_origin,Puerto Rican,4.63
+CPS,Registered voters,2012,race_college,"Nonwhite, college grad",8.89
+CPS,Registered voters,2012,race_college,"Nonwhite, no degree",24.76
+CPS,Registered voters,2012,race_college,"White, college grad",23.68
+CPS,Registered voters,2012,race_college,"White, no degree",42.67
+CPS,Registered voters,2012,race_self,Black,12.87
+CPS,Registered voters,2012,race_self,Hispanic,17.82
+CPS,Registered voters,2012,race_self,Other,2.96
+CPS,Registered voters,2012,race_self,White,66.35
+CPS,Registered voters,2016,age4,18 to 29,14.39
+CPS,Registered voters,2016,age4,30 to 44,21.01
+CPS,Registered voters,2016,age4,45 to 64,35.88
+CPS,Registered voters,2016,age4,65+,28.71
+CPS,Registered voters,2016,college,College grad,35.1
+CPS,Registered voters,2016,college,No degree,64.9
+CPS,Registered voters,2016,educ,Bachelor's,22.01
+CPS,Registered voters,2016,educ,HS or less,32.49
+CPS,Registered voters,2016,educ,Postgrad,13.09
+CPS,Registered voters,2016,educ,Some college,32.41
+CPS,Registered voters,2016,gender,Female,54.42
+CPS,Registered voters,2016,gender,Male,45.58
+CPS,Registered voters,2016,gender_educ,Female x Bachelor's,11.33
+CPS,Registered voters,2016,gender_educ,Female x HS or less,17.95
+CPS,Registered voters,2016,gender_educ,Female x Postgrad,6.21
+CPS,Registered voters,2016,gender_educ,Female x Some college,18.93
+CPS,Registered voters,2016,gender_educ,Male x Bachelor's,10.68
+CPS,Registered voters,2016,gender_educ,Male x HS or less,14.54
+CPS,Registered voters,2016,gender_educ,Male x Postgrad,6.89
+CPS,Registered voters,2016,gender_educ,Male x Some college,13.48
+CPS,Registered voters,2016,hisp_origin,Cuban,6.28
+CPS,Registered voters,2016,hisp_origin,Not Hispanic,81.47
+CPS,Registered voters,2016,hisp_origin,Other Hispanic,7.89
+CPS,Registered voters,2016,hisp_origin,Puerto Rican,4.36
+CPS,Registered voters,2016,race_college,"Nonwhite, college grad",10.69
+CPS,Registered voters,2016,race_college,"Nonwhite, no degree",22.34
+CPS,Registered voters,2016,race_college,"White, college grad",24.41
+CPS,Registered voters,2016,race_college,"White, no degree",42.56
+CPS,Registered voters,2016,race_self,Black,11.56
+CPS,Registered voters,2016,race_self,Hispanic,18.53
+CPS,Registered voters,2016,race_self,Other,2.94
+CPS,Registered voters,2016,race_self,White,66.97
+CPS,Voters,2012,age4,18 to 29,13.91
+CPS,Voters,2012,age4,30 to 44,20.35
+CPS,Voters,2012,age4,45 to 64,38.33
+CPS,Voters,2012,age4,65+,27.41
+CPS,Voters,2012,college,College grad,34.58
+CPS,Voters,2012,college,No degree,65.42
+CPS,Voters,2012,educ,Bachelor's,23.05
+CPS,Voters,2012,educ,HS or less,34.01
+CPS,Voters,2012,educ,Postgrad,11.53
+CPS,Voters,2012,educ,Some college,31.41
+CPS,Voters,2012,gender,Female,54.02
+CPS,Voters,2012,gender,Male,45.98
+CPS,Voters,2012,gender_educ,Female x Bachelor's,12.14
+CPS,Voters,2012,gender_educ,Female x HS or less,17.95
+CPS,Voters,2012,gender_educ,Female x Postgrad,5.87
+CPS,Voters,2012,gender_educ,Female x Some college,18.06
+CPS,Voters,2012,gender_educ,Male x Bachelor's,10.91
+CPS,Voters,2012,gender_educ,Male x HS or less,16.06
+CPS,Voters,2012,gender_educ,Male x Postgrad,5.66
+CPS,Voters,2012,gender_educ,Male x Some college,13.35
+CPS,Voters,2012,hisp_origin,Cuban,7.25
+CPS,Voters,2012,hisp_origin,Not Hispanic,82.74
+CPS,Voters,2012,hisp_origin,Other Hispanic,5.87
+CPS,Voters,2012,hisp_origin,Puerto Rican,4.14
+CPS,Voters,2012,race_college,"Nonwhite, college grad",9.36
+CPS,Voters,2012,race_college,"Nonwhite, no degree",23.65
+CPS,Voters,2012,race_college,"White, college grad",25.22
+CPS,Voters,2012,race_college,"White, no degree",41.77
+CPS,Voters,2012,race_self,Black,12.71
+CPS,Voters,2012,race_self,Hispanic,17.26
+CPS,Voters,2012,race_self,Other,3.04
+CPS,Voters,2012,race_self,White,66.99
+CPS,Voters,2016,age4,18 to 29,12.35
+CPS,Voters,2016,age4,30 to 44,20.62
+CPS,Voters,2016,age4,45 to 64,36.97
+CPS,Voters,2016,age4,65+,30.06
+CPS,Voters,2016,college,College grad,36.44
+CPS,Voters,2016,college,No degree,63.56
+CPS,Voters,2016,educ,Bachelor's,22.34
+CPS,Voters,2016,educ,HS or less,31.19
+CPS,Voters,2016,educ,Postgrad,14.1
+CPS,Voters,2016,educ,Some college,32.37
+CPS,Voters,2016,gender,Female,54.3
+CPS,Voters,2016,gender,Male,45.7
+CPS,Voters,2016,gender_educ,Female x Bachelor's,11.5
+CPS,Voters,2016,gender_educ,Female x HS or less,17.2
+CPS,Voters,2016,gender_educ,Female x Postgrad,6.55
+CPS,Voters,2016,gender_educ,Female x Some college,19.06
+CPS,Voters,2016,gender_educ,Male x Bachelor's,10.85
+CPS,Voters,2016,gender_educ,Male x HS or less,13.99
+CPS,Voters,2016,gender_educ,Male x Postgrad,7.55
+CPS,Voters,2016,gender_educ,Male x Some college,13.31
+CPS,Voters,2016,hisp_origin,Cuban,6.42
+CPS,Voters,2016,hisp_origin,Not Hispanic,81.91
+CPS,Voters,2016,hisp_origin,Other Hispanic,7.67
+CPS,Voters,2016,hisp_origin,Puerto Rican,4.01
+CPS,Voters,2016,race_college,"Nonwhite, college grad",10.61
+CPS,Voters,2016,race_college,"Nonwhite, no degree",22
+CPS,Voters,2016,race_college,"White, college grad",25.83
+CPS,Voters,2016,race_college,"White, no degree",41.56
+CPS,Voters,2016,race_self,Black,11.86
+CPS,Voters,2016,race_self,Hispanic,18.09
+CPS,Voters,2016,race_self,Other,2.65
+CPS,Voters,2016,race_self,White,67.4
+L2 voter file,Registered voters,2016,age4,18 to 29,15.8
+L2 voter file,Registered voters,2016,age4,30 to 44,20.3
+L2 voter file,Registered voters,2016,age4,45 to 64,35.2
+L2 voter file,Registered voters,2016,age4,65+,28.7
+L2 voter file,Registered voters,2016,gender,Female,53.9
+L2 voter file,Registered voters,2016,gender,Male,46.1
+L2 voter file,Registered voters,2016,party_reg,Democrat,38.1
+L2 voter file,Registered voters,2016,party_reg,Other,25.8
+L2 voter file,Registered voters,2016,party_reg,Republican,36.1
+L2 voter file,Registered voters,2016,race,Black,13.2
+L2 voter file,Registered voters,2016,race,Hispanic,15.2
+L2 voter file,Registered voters,2016,race,Other,6.2
+L2 voter file,Registered voters,2016,race,White,65.4
+L2 voter file,Registered voters,2016,region,Bay Area,20.5
+L2 voter file,Registered voters,2016,region,Central,25.3
+L2 voter file,Registered voters,2016,region,North/Panhandle,18.5
+L2 voter file,Registered voters,2016,region,Southeast,27.3
+L2 voter file,Registered voters,2016,region,Southwest,8.4
+L2 voter file,Registered voters,2016,turnout3,High (>85%),53.8
+L2 voter file,Registered voters,2016,turnout3,Low (<50%),19.2
+L2 voter file,Registered voters,2016,turnout3,Middle (50-85%),27
