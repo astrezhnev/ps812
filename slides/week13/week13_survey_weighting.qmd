@@ -638,6 +638,58 @@ poll |>
 
 :::
 
+## Raking is a regression estimator
+
+::: {.incremental}
+
+- Regress $Y_i$ on $z_i$ (with an intercept) by weighted least squares, using the raking weights: $Y_i = z_i^{\prime}\hat{\beta} + e_i$
+
+- Two features
+  - The weighted residuals sum to zero: $\sum_{i=1}^n \tilde{w}_i e_i = 0$
+  - The weighted sample hits the targets: $\sum_{i=1}^n \tilde{w}_i z_i = \tilde{T}_{\mathbf{x}}$ (the balance constraints)
+
+- So the raking estimate **is** a regression prediction
+
+  $$\hat{\theta}_y^{\text{W}} = \sum_{i=1}^n \tilde{w}_i \left(z_i^{\prime}\hat{\beta} + e_i\right) = \tilde{T}_{\mathbf{x}}^{\prime}\hat{\beta}$$
+
+  - Known as the **generalized regression** (GREG) estimator
+
+
+:::
+
+## Weighting *is* modeling
+
+::: {.incremental}
+
+- Choosing $z_i$ is choosing an outcome model
+  - Raking on margins: **main effects** only
+  - Indicators for every **joint** cell: post-stratification, the **stratified** estimator
+  - We'll cover this in 813 when we talk about regression adjustment in experiments [@lin2013agnostic]
+
+- So raking is consistent if **either**...
+  - ...the outcome model is right, $\mathbb{E}[Y_i \mid X_i] = z_i^{\prime}\beta$: then $\hat{\beta}$ is right whatever the weights, **or**
+  - ...the response model is right, $1 / \Pr(R_i = 1 \mid X_i) \propto \exp(z_i^{\prime}\lambda)$, the form the entropy loss gives the weights: then the weighted mean is right whatever the outcome
+  - ...Two chances to get it right: **double robustness** [@zhao2017entropy]
+
+:::
+
+## Raking as a regression
+
+```{r}
+#| label: greg
+X <- model.matrix(reformulate(siena_vars), poll)              # z_i: an intercept + indicators
+t_x <- map(siena_vars, \(v) pop_margin(v, l2, n = 1) |> transmute(name = paste0(v, .data[[v]]), Freq)) |>
+  list_rbind() |> deframe()                                   # population share of each level
+t_x <- c(`(Intercept)` = 1, t_x)[colnames(X)]                 # ...in the order of the columns of X
+poll <- poll |> mutate(lead = 100 * ((vote == "Clinton") - (vote == "Trump")))
+w <- weights(siena_rake)
+fit <- lm(lead ~ X - 1, data = poll, weights = w)            # weighted regression of the lead on z_i
+tibble(weighted_mean  = weighted.mean(poll$lead, w),
+       regression     = sum(coef(fit) * t_x),                 # T'beta: predict for the population
+       residual_sum   = format(sum(w * resid(fit)), digits = 2)) |>
+  results_table(margins = c(weighted_mean, regression))
+```
+
 ## Effective sample size
 
 ::: {.incremental}
@@ -667,33 +719,38 @@ poll |> summarize(siena_rv = ess(siena_rv_weight), siena_lv = ess(siena_lv_weigh
 
 ::: {.incremental}
 
-- Treat the weights as **fixed** and linearize the Hájek estimator
+- A common shortcut to estimating the **variance** is to treat the weights as **fixed** and linearize the Hájek estimator
 
   $$\widehat{\text{Var}}\left(\hat{\theta}_y^{\text{W}}\right) \approx \frac{\sum_{i=1}^n \tilde{w}_i^2 \left(Y_i - \hat{\theta}_y^{\text{W}}\right)^2}{\left(\sum_{i=1}^n \tilde{w}_i\right)^2}$$
 
   - If the spread of $Y_i$ is unrelated to the weights, this is about $\sigma^2 / n_{\text{eff}}$
-  - Pollsters' shortcut: inflate the SRS variance by the **design effect** $n / n_{\text{eff}}$
+  - Pollsters will often just inflate the SRS variance by the **design effect** $n / n_{\text{eff}}$
 
-- But the weights are **estimated**: they depend on which respondents we happened to get
-  - Calibrating forces the weighted sample to hit the targets, which removes the variation in $Y_i$ that $z_i$ explains
-  - Replace $Y_i - \hat{\theta}_y^{\text{W}}$ with the residuals from a weighted regression of $Y_i$ on $z_i$ [@deville1992calibration]
-  - Or **bootstrap**: resample respondents and redo the weighting in every replicate
+- But the weights are **estimated**
+  - Recall that raking is a regression estimator: $\hat{\theta}_y^{\text{W}} = \tilde{T}_{\mathbf{x}}^{\prime}\hat{\beta}$
+  - The targets $\tilde{T}_{\mathbf{x}}$ are fixed, so what $z_i$ explains doesn't vary across samples
+  - Only the residuals do: replace $Y_i - \hat{\theta}_y^{\text{W}}$ with $e_i = Y_i - z_i^{\prime}\hat{\beta}$ [@deville1992calibration]
+  - The variance shrinks by about a factor of $1 - R^2$ from that regression
+  - Or **bootstrap**: resample respondents and redo the weighting in every iteration
 
 :::
 
-## How does Siena report uncertainty?
+## Calibration residuals by hand
+
+```{r}
+#| label: greg-resid
+se <- \(e) sqrt(sum(w^2 * e^2) / sum(w)^2)                    # linearized SE from any set of residuals
+tibble(r_squared       = summary(fit)$r.squared,
+       weights_fixed   = se(poll$lead - weighted.mean(poll$lead, w)),   # deviations from the mean
+       regression_residuals = se(resid(fit)),
+       survey_raked    = as.numeric(SE(svymean(~lead, update(siena_rake, lead = poll$lead))))) |>
+  results_table(digits = 2)
+```
 
 ::: {.incremental}
 
-- For this poll, the Upshot didn't report a margin of error at all [@cohn2016four]
-  - Poll aggregators listed $\pm 3.3$: that's $1.96 \sqrt{0.25 / 867}$, the SRS margin of error for **one candidate's share**
-
-- NYT/Siena polls now report $1.96 \sqrt{\text{deff} \times 0.25 / n}$, with the design effect coming from the weights
-  - (e.g.) a June 2024 national poll: $n = 1{,}532$ and deff $= 1.22$ give $\pm 2.8$ instead of $\pm 2.5$ [@dominitz2024total]
-
-- Two problems
-  - We care about the **lead**, a difference of two shares: its margin of error is roughly **twice** as large
-  - The design effect treats the weights as **fixed**
+- Siena's six weighting variables explain `r round(100 * summary(fit)$r.squared)`% of the variance in the lead among registered voters
+- $\sqrt{1 - R^2} \approx$ `r round(sqrt(1 - summary(fit)$r.squared), 2)`
 
 :::
 
@@ -757,9 +814,8 @@ ses |>
 
 ::: {.incremental}
 
-- The margin of error on the **lead** is about $\pm 6$ if we treat the weights as fixed, not $\pm 3.3$
-- Accounting for the raking **shrinks** it to $\pm 5$: party registration and turnout strongly predict the vote
-- None of these intervals reflect the **choice** of weights, or of who is a likely voter
+- The margin of error on the **lead** is about $\pm 6$ if we treat the weights as fixed.
+- Accounting for the raking **shrinks** it to $\pm 5$: party registration and turnout strongly predict vote choice.
 
 :::
 
