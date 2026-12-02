@@ -135,7 +135,7 @@ theme_md <- theme_minimal(base_size = 18) +
 
 ::: {.incremental}
 
-- **Survey weighting as a solution to a missing data problem**
+- **Survey weighting as a solution to another missing data problem**
   - Even if we draw a **random sample**, whether or not a respondent actually **answers** is non-random
   - Non-response is correlated with the outcome - MCAR doesn't hold!
   - **Solution**: Assume **MAR** and re-weight the sample to match the population on **observed** covariates.
@@ -652,11 +652,11 @@ poll |>
   - The weighted residuals sum to zero: $\sum_{i=1}^n \tilde{w}_i e_i = 0$
   - The weighted sample hits the targets: $\sum_{i=1}^n \tilde{w}_i z_i = \tilde{T}_{\mathbf{x}}$ (the balance constraints)
 
-- So the raking estimate **is** a regression prediction
+- So the raking estimate can be written as a regression prediction
 
   $$\hat{\theta}_y^{\text{W}} = \sum_{i=1}^n \tilde{w}_i \left(z_i^{\prime}\hat{\beta} + e_i\right) = \tilde{T}_{\mathbf{x}}^{\prime}\hat{\beta}$$
 
-  - Known as the **generalized regression** (GREG) estimator
+- We can use this approach to estimate the variance of $\hat{\theta}_y^W$ taking into account the fact that the estimator is **designed** to match the calibration targets.
 
 
 :::
@@ -667,12 +667,12 @@ poll |>
 
 - Choosing $z_i$ is choosing an outcome model
   - Raking on margins: **main effects** only
-  - Indicators for every **joint** cell: post-stratification, the **stratified** estimator
+  - Indicators for every **joint** cell: post-stratification
   - We'll cover this in 813 when we talk about regression adjustment in experiments [@lin2013agnostic]
 
 - So raking is consistent if **either**...
-  - ...the outcome model is right, $\mathbb{E}[Y_i \mid X_i] = z_i^{\prime}\beta$: then $\hat{\beta}$ is right whatever the weights, **or**
-  - ...the response model is right, $1 / \Pr(R_i = 1 \mid X_i) \propto \exp(z_i^{\prime}\lambda)$, the form the entropy loss gives the weights: then the weighted mean is right whatever the outcome
+  - ...the outcome model is right, $\mathbb{E}[Y_i \mid X_i] = z_i^{\prime}\beta$: **or**
+  - ...the response model is right, $1 / \Pr(R_i = 1 \mid X_i) \propto \exp(z_i^{\prime}\lambda)$ (the form the entropy loss gives the weights)
   - ...Two chances to get it right: **double robustness** [@zhao2017entropy]
 
 :::
@@ -733,7 +733,7 @@ poll |> summarize(siena_rv = ess(siena_rv_weight), siena_lv = ess(siena_lv_weigh
 - But the weights are **estimated**
   - Recall that raking is a regression estimator: $\hat{\theta}_y^{\text{W}} = \tilde{T}_{\mathbf{x}}^{\prime}\hat{\beta}$
   - The targets $\tilde{T}_{\mathbf{x}}$ are fixed, so what $z_i$ explains doesn't vary across samples
-  - Only the residuals do: replace $Y_i - \hat{\theta}_y^{\text{W}}$ with $e_i = Y_i - z_i^{\prime}\hat{\beta}$ [@deville1992calibration]
+  - Only the residuals vary: Use our **regression** intuition and replace $Y_i - \hat{\theta}_y^{\text{W}}$ with $e_i = Y_i - z_i^{\prime}\hat{\beta}$ [@deville1992calibration]
   - The variance shrinks by about a factor of $1 - R^2$ from that regression
   - Or **bootstrap**: resample respondents and redo the weighting in every iteration
 
