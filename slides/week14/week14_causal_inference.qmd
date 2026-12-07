@@ -1,0 +1,450 @@
+---
+title: "Week 14: Preview: Causal Inference"
+subtitle: "PS 812 - Introduction to Statistical Methods in Political Science"
+author:
+  - name: "Anton Strezhnev"
+    affiliation: "University of Wisconsin-Madison"
+    email: strezhnev@wisc.edu
+date: "December 8, 2026"
+date-format: "MMMM D, YYYY"
+editor:
+  render-on-save: true
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    overview: true
+    navigation-mode: vertical
+    progress: false
+    controls: true
+    link-external-newwindow: true
+    footer: "PS 812 - University of Wisconsin-Madison"
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+execute:
+  cache: false
+  echo: false
+embed-resources: true
+bibliography: ../ps812.bib
+link-citations: true
+
+---
+
+## Research Design {.title-slide}
+
+<!-- MathJax macros for the whole deck. The reveal math plugin overwrites
+     window.MathJax, so a header config would be clobbered; defining them in
+     the first slide registers them before any later slide is typeset. The
+     wrapper takes up no space and renders nothing. -->
+::: {style="position:absolute;width:0;height:0;overflow:hidden;opacity:0"}
+$$
+\newcommand{\indep}{\mathrel{\perp\mkern-10mu\perp}}
+$$
+:::
+
+```{r}
+#| label: setup
+#| include: false
+#| message: false
+
+library(tidyverse)
+library(estimatr)
+library(causalsens)   # LaLonde data: lalonde.exp (NSW experiment), lalonde.psid (NSW treated + PSID)
+
+knitr::opts_chunk$set(dev.args = list(bg = "#F7F7F7"))
+
+theme_md <- theme_minimal(base_size = 18) +
+  theme(panel.grid = element_blank(),
+        axis.line = element_line(colour = "#333333"),
+        strip.text = element_text(face = "bold"),
+        plot.background = element_rect(fill = "#F7F7F7", colour = NA))
+```
+
+## Week overview
+
+::: {.incremental}
+
+- **Research design**: the data do not speak for themselves
+- A (brief!) **recap** of potential outcomes from Week 5
+  - Selection into treatment and the assumptions that rule it out
+- The **credibility revolution**
+  - How empirical social science stopped trusting regression on observational data
+  - Design-based vs. model-based inference
+- A **tour of research designs**: a preview of PS 813
+
+:::
+
+<!-- ============================================================
+     Research design
+     ============================================================ -->
+
+## Major debates in the study of politics are **debates about methodology**!
+
+::: {.incremental}
+
+![](assets/jain_war.png){fig-align="center" width=400}
+
+![](assets/morris_war.png){fig-align="center" width=400}
+
+![](assets/bonica_grumbach_war.png){fig-align="center" width=400}
+
+:::
+
+## How to think about research design
+
+![Architecture](assets/architecture.png){fig-align="center" width=200} ![Construction](assets/construction.png){fig-align="center" width=200} ![Plumbing](assets/plumbing.png){fig-align="center" width=200}
+
+## How to think about research design
+
+::: {.incremental}
+
+- **Architecture**  - How to design a study that will allow us to infer something meaningful from the data?
+  - Are we trying to estimate a causal effect of something? What's the "treatment"?
+  - What do we know about the *data generating process*
+  - The data **does not** speak for itself.
+- **Construction** - Given our design, how do we actually estimate an effect and conduct inference?
+  - This is where the *statistics* and **math** is.
+  - But the fanciest statistical/econometric/machine learning techniques won't save a bad design.
+- **Plumbing** - Actually implementing the method in code and reporting the results.
+  - Statistical computing and data visualization
+  - Not the most glamorous part, but takes up a  **lot** of research time.
+  - Probably the place where modern LLM tools are most helpful.
+
+:::
+
+## What is a "research design"?
+
+::: {.incremental}
+
+- A central theme of PS 813 is the importance of a research design in causal inquiry.
+  - What is your "treatment" and how was it assigned?
+  - All good empirical causal studies should have an answer to this question.
+
+- **Randomized experiments** directly control the assignment process.
+- **Observational designs** tell a clear story for why a particular treatment is "as-good-as-randomly" assigned.
+
+:::
+
+## The perils of raw data
+
+::: {.incremental}
+
+- How do we live longer?
+  - Researchers noticed a lot of areas in the world with extremely high rates of "supercentarians" (people older than 100).
+  - What is it about the people in these "blue zones"?
+
+- Diet? Lifestyle?
+
+  ![](assets/blue_zones.jpg){width=200}
+
+:::
+
+## 2024 Ig Nobel Prize
+
+![](assets/ig_nobel.png){width=700}
+
+## Think about selection!
+
+::: {.incremental}
+
+- "In the United States, supercentenarian status is predicted by the **absence of vital registration**. The state-specific introduction of birth certificates is associated with a 69-82% fall in the number of supercentenarian records."
+- "In Italy, which has more uniform vital registration, remarkable longevity is instead predicted by **low per-capita incomes and a short life expectancy**."
+- "Finally, the designated 'blue zones' of Sardinia, Okinawa, and Ikaria corresponded to regions with low incomes, low literacy, high crime rate and short life expectancy relative to their national average. As such, **relative poverty and short lifespan constitute unexpected predictors of centenarian and supercentenarian status**, and support a primary role of **fraud and error** in generating remarkable human age records."
+
+:::
+
+
+## The Credibility Revolution {.title-slide}
+
+## Thinking about causal effects
+
+::: {.incremental}
+
+- Two types of causal questions [@gelman2013why]
+
+- **Causes of effects**
+  - What are the factors that generate some outcome $Y$?
+  - "Why?" questions: Why do states go to war? Why do politicians get re-elected?
+
+- **Effects of causes**
+  - If $X$ were to change, what might happen to $Y$?
+  - **"What if?"** questions: If a politician were an incumbent, would they be more likely to be re-elected compared to if they were a non-incumbent?
+
+- Our focus in PS 813 will be on **effects of causes**
+  - Why? We can connect them to well-defined statistical quantities of interest (e.g. an "average treatment effect")
+  - "Causes of effects" are still important questions, but they're more questions of **theory**
+
+:::
+
+## "Let's take the con out of econometrics"
+
+::: {.incremental}
+
+- By the early 1980s, observational regressions were standard in empirical social science.
+
+> Hardly anyone takes data analyses seriously. Or perhaps more accurately, hardly anyone takes anyone else's data analyses seriously.
+
+--- @leamer1983lets
+
+- Most of these analyses were typical regressions with a variable of interest and a bunch of controls
+  - The estimates can hinge on **which controls** the researcher chose to include
+  - Different, potentially equally defensible specifications give very different answers
+  - Unclear how much _choice_ researchers had behind the scenes to present the most favorable specifications.
+
+:::
+
+## LaLonde (1986): does observational data reproduce experimental results?
+
+::: {.incremental}
+
+- The **National Supported Work Demonstration** (NSW), mid-1970s
+  - A job-training program for disadvantaged workers
+  - Eligible applicants were **randomly assigned** to training or control
+  - The experiment gives a **benchmark**: the effect of training on 1978 earnings
+- @lalonde1986evaluating: throw away the experimental control group
+  - Replace it with a **comparison group** drawn from a national survey (the PSID)
+  - Apply the standard observational regression toolkit to the observational data
+- Do the observational methods recover the experimental answer?
+
+:::
+
+## LaLonde (1986): does observational data reproduce experimental results?
+
+```{r}
+#| label: lalonde-estimates
+
+data(lalonde.exp)
+data(lalonde.psid)
+
+demo <- "age + I(age^2) + education + black + hispanic + married + nodegree"
+specs <- c("Difference in means"                     = "re78 ~ treat",
+           "+ demographics"                          = paste("re78 ~ treat +", demo),
+           "+ 1975 earnings"                         = paste("re78 ~ treat +", demo, "+ re75"),
+           "+ 1974 earnings, unemployment"           = paste("re78 ~ treat +", demo, "+ re74 + re75 + u74 + u75"))
+
+treat_est <- function(fit) tibble(est = coef(fit)[["treat"]], se = fit$std.error[["treat"]])
+
+lalonde_est <- bind_rows(
+  tibble(model = "Experiment (NSW controls)",
+         treat_est(lm_robust(re78 ~ treat, data = lalonde.exp, se_type = "HC2"))),
+  imap(specs, \(f, nm) tibble(model = nm,
+                              treat_est(lm_robust(as.formula(f), data = lalonde.psid, se_type = "HC2")))) |>
+    list_rbind()
+) |>
+  mutate(design = if_else(model == "Experiment (NSW controls)", "Experiment", "Observational (PSID controls)"))
+
+benchmark <- lalonde_est$est[lalonde_est$design == "Experiment"]
+```
+
+```{r}
+#| label: lalonde-plot
+#| fig-width: 11
+#| fig-height: 5
+#| fig-align: center
+
+lalonde_est |>
+  mutate(model = fct_rev(fct_inorder(model))) |>
+  ggplot(aes(x = est, y = model, colour = design)) +
+  geom_vline(xintercept = 0, colour = "grey60", linetype = "dashed") +
+  geom_vline(xintercept = benchmark, colour = "#0479a8", linewidth = 1) +
+  geom_pointrange(aes(xmin = est - 1.96 * se, xmax = est + 1.96 * se), linewidth = 1, size = 0.6) +
+  # Each estimate printed just past the right end of its interval, clear of the benchmark line
+  # (on a slide-coloured box, so a label that reaches the benchmark sits over it)
+  geom_label(aes(x = est + 1.96 * se, label = scales::dollar(round(est))),
+             hjust = -0.1, size = 4.5, fill = "#F7F7F7", label.size = 0, show.legend = FALSE) +
+  scale_colour_manual(values = c("Experiment" = "#0479a8", "Observational (PSID controls)" = "#c5050c"),
+                      guide = "none") +
+  scale_x_continuous(labels = scales::dollar, expand = expansion(mult = c(0.03, 0.1))) +
+  labs(x = "Estimated effect of training on 1978 earnings, with 95% interval", y = NULL) +
+  theme_md + theme(axis.text.y = element_text(size = 14),
+                   plot.margin = margin(5.5, 25, 5.5, 5.5))    # room for the last x-axis label
+```
+
+::: {.attribution}
+Data: the @dehejia1999causal subsample of @lalonde1986evaluating's NSW and PSID samples (185 treated men)
+:::
+
+## Who is in the comparison group?
+
+```{r}
+#| label: lalonde-balance
+
+# Pre-treatment covariate means for the trainees, the experimental controls,
+# and the PSID comparison group LaLonde swapped in for them
+covs <- c("Age"                   = "age",
+          "Years of education"    = "education",
+          "Black"                 = "black",
+          "Hispanic"              = "hispanic",
+          "Married"               = "married",
+          "No high school degree" = "nodegree",
+          "Unemployed in 1974"    = "u74",
+          "Unemployed in 1975"    = "u75",
+          "1974 earnings"         = "re74",
+          "1975 earnings"         = "re75")
+
+balance <- bind_rows(
+  lalonde.exp  |> filter(treat == 1) |> mutate(group = "NSW trainees"),
+  lalonde.exp  |> filter(treat == 0) |> mutate(group = "NSW experimental controls"),
+  lalonde.psid |> filter(treat == 0) |> mutate(group = "PSID comparison group")
+) |>
+  mutate(group = fct_inorder(group)) |>
+  group_by(group) |>
+  summarize(across(all_of(unname(covs)), mean), n = n())
+
+# Shares as percentages, earnings in dollars, age and education to one decimal
+fmt <- function(var, x) {
+  case_when(str_starts(var, "re") ~ scales::dollar(round(x)),
+            var %in% c("age", "education") ~ sprintf("%.1f", x),
+            TRUE ~ scales::percent(x, accuracy = 1))
+}
+
+balance_tab <- balance |>
+  select(-n) |>
+  pivot_longer(-group, names_to = "var") |>
+  mutate(value = fmt(var, value),
+         Covariate = names(covs)[match(var, covs)]) |>
+  pivot_wider(id_cols = Covariate, names_from = group) |>
+  bind_rows(tibble(Covariate = "Number of men",
+                   !!!set_names(as.list(scales::comma(balance$n)), balance$group)))
+```
+
+::: {.est-table}
+```{r}
+knitr::kable(balance_tab, align = "lrrr")
+```
+:::
+
+::: {.attribution}
+Data: the @dehejia1999causal subsample of @lalonde1986evaluating's NSW and PSID samples
+:::
+
+## What went wrong?
+
+::: {.incremental}
+
+- The PSID comparison group looks **nothing** like the people who signed up for job training
+- Massive **selection into treatment**: the people who enroll in job training have much lower $Y_i(0)$
+- Adding controls moves the estimate by **thousands of dollars**. 
+  - Which specification should we believe?
+  - **Nothing** in the observational data tells us the **"right"** controls.
+- The problem is **identification**, not estimation.
+  - A better model can't fix a control group that is unrepresentative on the unobservables.
+
+:::
+
+## The credibility revolution
+
+::: {.incremental}
+
+- The response: put **research design** first [@angrist2010credibility]
+  - Stop asking "which model is right?"
+  - Start asking "**how was the treatment assigned?**"
+- Look for settings where we **know** (or can credibly argue) why some units were treated and others were not
+  - **Randomized experiments**: lab, survey, field
+  - **Natural experiments**: lotteries, weather, arbitrary rules and cutoffs, policy changes
+- More generally: **Tell the story**
+
+
+:::
+
+## Model-based vs. design-based inference
+
+::: {.incremental}
+
+- **Model-based**: write down a model of $Y_i$ given $D_i$ and covariates $X_i$
+  - The causal claim rests on the **model** being right: the right controls, the right functional form
+  - "Control for everything you can think of"
+- **Design-based**: start from the **assignment mechanism**
+  - The causal claim rests on an argument about **how $D_i$ was assigned**
+  - Ideally one with testable implications (balance on pre-treatment covariates, placebo outcomes)
+- @samii2016causal: "causal empiricism"; @keele2015statistics
+
+:::
+
+## The 2019 Nobel Prize in Economics
+
+![](assets/nobel_2019.jpg){fig-align="center" width=700}
+
+## The 2019 Nobel Prize in Economics
+
+> This year’s Laureates have introduced a new approach to obtaining reliable answers about the best ways to fight global poverty. In brief, it involves dividing this issue into **smaller, more manageable, questions** – for example, the most effective interventions for improving educational outcomes or child health. They have shown that these smaller, more precise, questions are often best answered via carefully designed experiments among the people who are most affected.
+
+## 2021 Nobel Prize in Economics
+
+![](assets/nobel_2021.jpg){fig-align="center" width=700}
+
+## 2021 Nobel Prize in Economics
+
+> Many of the big questions in the social sciences deal with cause and effect. How does immigration affect pay and employment levels? How does a longer education affect someone’s future income? These questions are difficult to answer because we have nothing to use as a comparison. We do not know what would have happened if there had been less immigration or if that person had not continued studying.
+
+> However, this year’s Laureates have shown that it is possible to answer these and similar questions using natural experiments. **The key is to use situations in which chance events or policy changes result in groups of people being treated differently, in a way that resembles clinical trials in medicine.**
+
+## The credibility revolution in political science
+
+![](assets/credibility_1.png){fig-align="center"}
+
+## Most explanatory work is still model-based...
+
+![](assets/credibility_2.png){fig-align="center"}
+
+::: {.attribution}
+@torreblanca2026credibility
+:::
+
+## ...but design-based work is catching up
+
+![](assets/credibility_3.png){fig-align="center"}
+
+::: {.attribution}
+@torreblanca2026credibility
+:::
+
+<!-- ============================================================
+     A tour of research designs
+     ============================================================ -->
+
+## A Tour of Research Designs {.title-slide}
+
+## Every design is a story about missingness
+
+::: {.incremental}
+
+- To fix missing data, we need to know **why** it's missing
+- Causal inference: **treatment** decides which potential outcome is missing
+- A research design is an argument about **why treatment is as-good-as-random**, at least for some units or some comparison
+
+:::
+
+::: {.fragment .design-table}
+
+Design                     | What assigns treatment?                            | Key assumption
+:--------------------------|:---------------------------------------------------|:--------------------------------------------------------
+Randomized experiment      | The researcher using a random process                        | None beyond SUTVA: ignorability holds by construction
+Selection on observables   | Unknown, but explained by observed covariates $X_i$ | Ignorability **conditional on** $X_i$
+Instrumental variables     | An as-if random "nudge" $Z_i$              | $Z_i$ is as-if random and affects $Y_i$ **only** through $D_i$
+Regression discontinuity   | Crossing a cutoff on a running variable            | Units just above and just below the cutoff are comparable
+Difference-in-differences  | A policy that switches on for some units           | Parallel trends
+Synthetic control          | A policy that switches on for some (or one) units  | A weighted mix of untreated units matches the trend in the treated unit
+
+:::
+
+
+## Which designs do political scientists use?
+
+![](assets/credibility_4.png){fig-align="center"}
+
+::: {.attribution}
+@torreblanca2026credibility
+:::
+
+<!-- ============================================================
+     Wrap-up
+     ============================================================ -->
+
+## Thanks everyone!
+
+## References {.refs-slide}
+
+::: {#refs}
+:::
