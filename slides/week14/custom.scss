@@ -397,3 +397,55 @@ strong {
     white-space: nowrap;
   }
 }
+
+// Opening "debates" slide: the original claim spans the top row, the two
+// replies sit side by side beneath it, each appearing as a fragment.
+
+.reveal .debate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em 1.2em;
+  align-items: start;
+  margin-top: 0.3em;
+
+  .debate-claim {
+    grid-column: 1 / -1;
+    text-align: center;
+    img { height: 320px; }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: none;
+    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  p { margin: 0; }
+}
+
+.reveal .debate-grid .debate-claim img {
+  width: auto;
+}
+
+// Architecture / construction / plumbing: three equal-height icons, evenly
+// spaced across the slide with a label under each.
+
+.reveal .design-trio {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  margin-top: 2.5em;
+  text-align: center;
+  font-weight: 600;
+
+  img {
+    height: 260px;
+    width: auto;
+    max-height: none;
+    margin: 0 auto 0.3em;
+  }
+
+  p { margin: 0; }
+}

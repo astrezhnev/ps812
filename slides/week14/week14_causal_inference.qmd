@@ -66,10 +66,8 @@ theme_md <- theme_minimal(base_size = 18) +
 ::: {.incremental}
 
 - **Research design**: the data do not speak for themselves
-- A (brief!) **recap** of potential outcomes from Week 5
-  - Selection into treatment and the assumptions that rule it out
 - The **credibility revolution**
-  - How empirical social science stopped trusting regression on observational data
+  - How empirical social science became more skeptical of regression on observational data
   - Design-based vs. model-based inference
 - A **tour of research designs**: a preview of PS 813
 
@@ -79,21 +77,47 @@ theme_md <- theme_minimal(base_size = 18) +
      Research design
      ============================================================ -->
 
-## Major debates in the study of politics are **debates about methodology**!
+## Debates in the study of politics are **debates about methodology**!
 
-::: {.incremental}
+::: {.debate-grid}
 
-![](assets/jain_war.png){fig-align="center" width=400}
+::: {.fragment .debate-claim}
+![](assets/jain_war.png)
+:::
 
-![](assets/morris_war.png){fig-align="center" width=400}
+::: {.fragment}
+![](assets/morris_war.png)
+:::
 
-![](assets/bonica_grumbach_war.png){fig-align="center" width=400}
+::: {.fragment}
+![](assets/bonica_grumbach_war.png)
+:::
 
 :::
 
 ## How to think about research design
 
-![Architecture](assets/architecture.png){fig-align="center" width=200} ![Construction](assets/construction.png){fig-align="center" width=200} ![Plumbing](assets/plumbing.png){fig-align="center" width=200}
+::: {.design-trio}
+
+::: {}
+![](assets/architecture.png)
+
+Architecture
+:::
+
+::: {}
+![](assets/construction.png)
+
+Construction
+:::
+
+::: {}
+![](assets/plumbing.png)
+
+Plumbing
+:::
+
+:::
 
 ## How to think about research design
 
@@ -136,13 +160,15 @@ theme_md <- theme_minimal(base_size = 18) +
 
 - Diet? Lifestyle?
 
-  ![](assets/blue_zones.jpg){width=200}
+:::
 
+::: {.fragment}
+![](assets/blue_zones.jpg){fig-align="center" height=280}
 :::
 
 ## 2024 Ig Nobel Prize
 
-![](assets/ig_nobel.png){width=700}
+![](assets/ig_nobel.png){fig-align="center" height=560}
 
 ## Think about selection!
 
@@ -372,7 +398,7 @@ Data: the @dehejia1999causal subsample of @lalonde1986evaluating's NSW and PSID 
 
 ## 2021 Nobel Prize in Economics
 
-![](assets/nobel_2021.jpg){fig-align="center" width=700}
+![](assets/nobel_2021.jpg){fig-align="center" height=540}
 
 ## 2021 Nobel Prize in Economics
 
@@ -382,7 +408,7 @@ Data: the @dehejia1999causal subsample of @lalonde1986evaluating's NSW and PSID 
 
 ## The credibility revolution in political science
 
-![](assets/credibility_1.png){fig-align="center"}
+![](assets/credibility_1.png){fig-align="center" height=540}
 
 ## Most explanatory work is still model-based...
 
